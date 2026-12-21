@@ -374,13 +374,14 @@ body.h5 .result-heading p{margin-top:4px;font-size:12px;text-align:left}
 /* A compact sidebar and a cover list on the discovery screen. */
 .hot-panel{min-width:0}.hot-title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hot-state{flex:none}
 #hot-tip{position:fixed;z-index:110;max-width:min(344px,calc(100vw - 32px));border-radius:8px;box-shadow:0 5px 18px #183b3821;background:var(--night);color:white;pointer-events:none;padding:10px 14px;line-height:1.6;font-size:13px;overflow-wrap:anywhere}
-.trend-table .hot-row,.trend-fields{display:grid;grid-template-columns:22px 74px minmax(0,1fr) 54px 34px;align-items:center;gap:10px}
+.trend-table .hot-row,.trend-fields{display:grid;grid-template-columns:22px 74px minmax(0,1fr) 62px 42px;align-items:center;gap:10px}
 .trend-table .hot-row img{width:100%;aspect-ratio:1.65;object-fit:cover;border-radius:5px}
 .trend-fields{color:var(--muted);font-size:12px;border-bottom:1px solid var(--line);padding:8px 0}
+.trend-badges{display:inline-flex;gap:3px;align-items:center;justify-content:center;flex:none;justify-self:center}
 .trend-table .hot-state{justify-self:center}.trend-table .hot-heat,.trend-fields span:nth-last-child(-n+2){text-align:center}
 body.h5 .trend-table{padding-left:11px;padding-right:48px}
-body.h5 .trend-table :is(.hot-row,.trend-fields){grid-template-columns:16px 44px minmax(0,1fr) 43px 24px;gap:5px}
-@media(max-width:350px){body.h5 .trend-table :is(.hot-row,.trend-fields){grid-template-columns:16px minmax(0,1fr) 42px 24px;gap:4px}body.h5 .trend-table .hot-row img,body.h5 .trend-fields span:nth-child(2){display:none}}
+body.h5 .trend-table :is(.hot-row,.trend-fields){grid-template-columns:16px 44px minmax(0,1fr) 48px 40px;gap:5px}
+@media(max-width:350px){body.h5 .trend-table :is(.hot-row,.trend-fields){grid-template-columns:16px minmax(0,1fr) 48px 40px;gap:4px}body.h5 .trend-table .hot-row img,body.h5 .trend-fields span:nth-child(2){display:none}}
 body.h5 .trend-table .hot-title{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 body.h5 .trend-table .hot-rank{font-size:12px}body.h5 .trend-fields{font-size:11px}
 
@@ -2475,7 +2476,7 @@ document.addEventListener('click',e=>{
  }
  if(key==='demo-login'){finishLogin('已进入体验账号');return}
  if(key==='shift-period'){navigate('ranking',{period:d.period,date:d.date});return}
- if(key==='shuffle'){state.hotBatch=(state.hotBatch+1)%3;updateTrends();return}if(key==='page'){const n=Number(d.page);if(n<1)return;const params=Object.fromEntries(q);params.page=n;navigate(route,params);return}
+ if(key==='shuffle'){state.hotBatch++;updateTrends();return}if(key==='page'){const n=Number(d.page);if(n<1)return;const params=Object.fromEntries(q);params.page=n;navigate(route,params);return}
 
   if(key==='author-sort'){state.sort=d.value;q.delete('page');history.replaceState(history.state,'',href('author',q));render(true);return}
  if(key==='like'||key==='community-like'||key==='comment-like'){const on=toggleList('likes',d.id);if(key==='comment-like')refreshThread();else render(true);toast(on?'点赞成功':'已取消点赞');return}
@@ -2643,31 +2644,35 @@ function home(){
 
 // Use the post itself as the source for the title, preview and destination.
 
-let trendTick=0;
-function trendStatus(p,rank,change){
-  // Freeze new entries at the demo snapshot while heat and rankings change.
-  const age=trendSnapshot-p.firstRankedAt;
-  if(age>=0&&age<10*60000)return '<span class="hot-state new" title="近 10 分钟首次上榜" aria-label="近 10 分钟首次上榜">新</span>';
-  if(rank<=3)return '<span class="hot-state" title="近 1 小时热度前三" aria-label="近 1 小时热度前三">热</span>';
+function trendStatus(p,rank,change,heat,now){
+  const age=now-p.firstRankedAt;
+  const hot=rank<=3&&heat>=trendRules.hot;
+  const fresh=age>=0&&age<trendRules.newMinutes*60000;
+  const badges=[];
+  if(hot)badges.push('<span class="hot-state" title="前 3 名且热度达到 12 万" aria-label="前 3 名且热度达到 12 万">热</span>');
+  if(fresh)badges.push('<span class="hot-state new" title="首次上榜未满 10 分钟" aria-label="首次上榜未满 10 分钟">新</span>');
+  if(badges.length)return '<span class="trend-badges">'+badges.join('')+'</span>';
+  if(change===0)return '<span class="trend-steady" title="热度持平" aria-label="热度持平">→</span>';
   return change>0?'<span class="trend-steady trend-up" title="热度上升" aria-label="热度上升">↗</span>':'<span class="trend-steady" title="热度回落" aria-label="热度回落">↘</span>';
 }
 function hotPanel(table=false){
-  const start=state.hotBatch*10;
-  return `<aside class="panel hot-panel${table?' trend-table':''}" aria-label="实时热点"><div class="between"><h3><i class="live-dot"></i>实时热点</h3>${action('shuffle',glyph('RefreshCw')+'换一换','text-btn')}</div>
-    ${table?'<div class="trend-key"><span><b>热</b>近 1 小时热度前三</span><span><b>新</b>近 10 分钟首次上榜</span></div><div class="trend-fields"><span>序</span><span>封面</span><span>标题</span><span>热度</span><span>趋势</span></div>':''}
-    ${liveTopics().map(({p,heat,change},i)=>{
-      const rank=start+i+1,status=trendStatus(p,rank,change);
+  const now=Date.now(),rows=rankedTopics(now);
+  if(state.hotBatch*10>=rows.length)state.hotBatch=0;
+  const start=state.hotBatch*10,batch=liveTopics(rows);
+  return `<aside class="panel hot-panel${table?' trend-table':''}" aria-label="实时热点"><div class="between"><h3><i class="live-dot"></i>实时热点</h3>${rows.length>10?action('shuffle',glyph('RefreshCw')+'换一换','text-btn'):''}</div>
+    ${table?'<div class="trend-key"><span><b>热</b>前 3 名且热度 ≥ 12 万</span><span><b>新</b>首次上榜未满 10 分钟</span></div><div class="trend-fields"><span>序</span><span>封面</span><span>标题</span><span>热度</span><span>趋势</span></div>':''}
+    ${batch.map(({p,heat,change},i)=>{
+      const rank=start+i+1,status=trendStatus(p,rank,change,heat,now);
       return link('detail',`<span class="hot-rank ${rank<=3?'top':''}">${rank}</span>${table?`<img src="${p.cover}" alt="">`:''}<span class="hot-title">${esc(p.title)}</span>
-        ${table?'':status}<span class="hot-heat">${heat.toFixed(1)}万</span>${table?status:''}`,'hot-row',{id:p.id});
-    }).join('')}
-    <div class="between hot-range"><span>${start+1}–${start+10} / ${trendPosts.length}</span><span class="trend-period">近 1 小时热度</span></div></aside>`;
+        ${table?'':status}<span class="hot-heat">${(Math.floor(heat/100)/100).toFixed(2)}万</span>${table?status:''}`,'hot-row',{id:p.id});
+    }).join('')||'<div class="empty">暂时没有符合条件的热点</div>'}
+    <div class="between hot-range"><span>${rows.length?`${start+1}–${start+batch.length} / ${rows.length}`:'0 条'}</span><span class="trend-period">近 1 小时热度 · 模拟数据</span></div></aside>`;
 }
-function updateTrends(refresh=false){
-  if(refresh)trendTick++;
+function updateTrends(){
   const live=$('.hot-panel');
   if(live){hideHotTip();live.outerHTML=hotPanel(live.classList.contains('trend-table'))}
 }
-setInterval(()=>updateTrends(true),60000);
+setInterval(updateTrends,60000);
 
 // Render outside the scrollable ranking panel so a long title is never clipped.
 function hideHotTip(){ $('#hot-tip')?.remove() }
@@ -4588,13 +4593,55 @@ const trendPosts=topicStories.map(([title,cover,channel,summary,topics,minutesOn
     heat:Number((38.6-i*1.08).toFixed(1)),comments:149-i*4,body:[title,summary,['把画面停在最后几秒，还能看到许多第一次观看时容易忽略的细节。','这段影像发布后，大家把不同的解读留在评论里。你注意到了哪一处？','打开声音再看一次，现场的细微变化也被完整记录了下来。'][i%3]]};
   POSTS.push(story);return story;
 });
-function liveTopics(){
-  const batch=state.hotBatch*10;
+// The static preview uses five-minute cohorts of simulated, deduplicated users.
+// The five counts are views, saves, new author follows, commenters and referred shares.
+const trendRules={base:100000,hot:120000,newMinutes:10,minViews:20,points:[100,500,800,600,1000]};
+const trendSamples=[
+  [180,14,8,11,6],[150,12,7,8,5],[100,8,5,5,4],[104,7,4,6,3],[98,8,3,5,3],
+  [95,6,4,5,3],[88,7,4,4,3],[90,7,3,5,2],[89,5,3,4,3],[80,6,3,4,2],
+  [78,7,2,5,2],[80,6,2,4,2],[75,6,2,3,2],[76,5,2,3,2],[70,4,3,4,1],
+  [72,4,2,3,1],[63,5,2,3,1],[60,4,2,3,1],[54,4,2,3,1],[55,4,2,2,1],
+  [51,3,2,2,1],[52,3,1,2,1],[46,3,1,2,1],[44,3,1,1,1],[43,2,1,2,0],
+  [42,2,1,1,0],[37,2,1,1,0],[32,2,1,1,0],[29,2,1,0,0],[27,1,0,1,0]
+];
+function trendScore(cohorts){
+  let views=0,recent=0,points=0;
+  for(const {minutes,counts} of cohorts){
+    if(minutes<0||minutes>=60)continue;
+    const weight=minutes<15?10:minutes<30?7:4;
+    views+=counts[0];
+    if(minutes<15)recent+=counts[0];
+    points+=counts.reduce((sum,count,i)=>sum+count*trendRules.points[i],0)*weight/10;
+  }
+  return {views,recent,heat:trendRules.base+points};
+}
+function sampleTrend(i,cycle){
+  const initial=trendSamples[i],cohorts=[];
+  // The first qualifying visitors arrive by the first ranking. The rest can arrive later.
+  const age=(trendSnapshot-trendPosts[i].firstRankedAt)/60000;
+  const firstViews=Math.min(trendRules.minViews,initial[0]);
+  cohorts.push({minutes:age+cycle*5,counts:[firstViews,0,0,0,0]});
+  const later=initial.slice();
+  later[0]-=firstViews;
+  cohorts.push({minutes:Math.min(age,(i%4)*5)+cycle*5,counts:later});
+  for(let step=Math.max(1,cycle-11);step<=cycle;step++){
+    const demand=8+(step*7+i*13)%15;
+    const counts=initial.map((value,j)=>Math.floor((value*demand+(step*17+i*29+j*23)%100)/100));
+    cohorts.push({minutes:(cycle-step)*5,counts});
+  }
+  return trendScore(cohorts);
+}
+function rankedTopics(now=Date.now()){
+  const cycle=Math.floor((now-trendSnapshot)/300000);
   return trendPosts.map((p,i)=>{
-    const movement=Math.sin((trendTick+i)*1.8)*1.55;
-    const heat=p.heat+movement,change=movement-Math.sin((trendTick+i-1)*1.8)*1.55;
-    return {p,heat,change};
-  }).sort((a,b)=>b.heat-a.heat).slice(batch,batch+10);
+    const {heat,views,recent}=sampleTrend(i,cycle);
+    return {p,heat,views,recent,change:heat-sampleTrend(i,cycle-1).heat};
+  }).filter(row=>row.views>=trendRules.minViews)
+    .sort((a,b)=>b.heat-a.heat||b.recent-a.recent||a.p.id-b.p.id).slice(0,30);
+}
+function liveTopics(rows=rankedTopics()){
+  const start=state.hotBatch*10;
+  return rows.slice(start,start+10);
 }
 
 </script>
@@ -5795,7 +5842,7 @@ const notices=[
   ['社区精选浏览指南','「社区精选」收录了 51视频 App 社区里的原创故事、图片和视频。','点击作品可查看全文、评论或收藏。下载 51视频 App，在社区里看更多作品，也能发布自己的动态。'],
   ['如何整理收藏夹','在个人中心打开「我的收藏」，新建收藏夹，为喜欢的作品分组。','点击「批量管理」，选中作品后即可移动到指定收藏夹。'],
   ['每日推荐栏目更新说明','每天为你选出十条值得看的作品，每一条都附有编辑推荐理由。','从首页进入「每日推荐」，按喜好挑选今天的内容。'],
-  ['实时热点与榜单的区别','实时热点按近一小时的热度排序。「新」表示近 10 分钟首次上榜，「热」表示热度前三，同时满足时优先显示「新」。箭头表示热度上升或回落。榜单按日、周或月统计作品热度。','点击热点标题可直接查看帖子详情，在榜单内可以切换日榜、周榜、月榜并选择时间。'],
+  ['实时热点与榜单的区别','实时热点每 5 分钟更新。近 1 小时有效浏览达到 20 人的合格帖子按热度取前 30。热度含 10 万基础分，浏览、收藏、关注作者、评论和有效分享分别加 100、500、800、600 和 1000 分。同一人每帖每项只计一次。满 15 分钟按 70% 计，满 30 分钟按 40% 计，满 60 分钟不再计分。','前 3 名且热度达到 12 万显示「热」，首次上榜未满 10 分钟显示「新」，两个标签可以同时出现。箭头表示与上一轮相比的热度变化。日榜、周榜和月榜独立统计。'],
   ['收藏与浏览记录使用说明','在帖子详情点击收藏，即可在个人中心找回喜欢的作品。','浏览历史支持按日期查看，清空记录不会影响已经收藏的作品。'],
   ['社区交流公约','请尊重其他用户，围绕作品和话题本身交流。','请勿发布无关推广、泄露他人隐私或冒用他人身份。'],
   ['原创作品投稿说明','欢迎记录生活、分享创作手记和有趣的幕后故事。','请使用自己的作品，配上清晰的标题和相关话题，通过 App 社区发布。'],
