@@ -2157,7 +2157,7 @@ body.admin-view .admin-main{max-width:1120px;padding:28px 24px 52px}
 .compact-inner .nav-menu>summary{display:flex;align-items:center;gap:3px;min-height:36px;padding:7px 5px;list-style:none;white-space:nowrap;border-radius:8px;cursor:pointer;color:var(--ink);font-size:12px}
 .compact-inner .nav-menu>summary::-webkit-details-marker{display:none}
 .compact-inner .nav-menu>summary:hover,.compact-inner .nav-menu[open]>summary{background:var(--soft);color:var(--brand)}
-.compact-inner .nav-menu>summary .glyph{width:13px;height:13px}
+.compact-inner .nav-menu>summary .glyph{width:13px;height:13px;transform:rotate(90deg)}
 .nav-menu-popover{position:absolute;z-index:40;top:calc(100% + 9px);left:0;display:none;grid-template-columns:repeat(2,minmax(145px,1fr));gap:14px;min-width:370px;max-width:min(620px,90vw);max-height:70vh;overflow:auto;padding:16px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 16px 42px #143a3921}
 .nav-menu[open]>.nav-menu-popover{display:grid}
 .nav-menu-section h3{margin:0 0 6px;color:var(--night);font-size:12px}
@@ -4657,6 +4657,14 @@ const trendPosts=topicStories.map(([title,cover,channel,summary,topics,minutesOn
   POSTS.push(story);return story;
 });
 // Synthetic five-minute cohorts model a live hourly ranking. They are not production event data.
+const trendSamples=[
+  [180,14,8,11,6],[150,12,7,8,5],[100,8,5,5,4],[104,7,4,6,3],[98,8,3,5,3],
+  [95,6,4,5,3],[88,7,4,4,3],[90,7,3,5,2],[89,5,3,4,3],[80,6,3,4,2],
+  [78,7,2,5,2],[80,6,2,4,2],[75,6,2,3,2],[76,5,2,3,2],[70,4,3,4,1],
+  [72,4,2,3,1],[63,5,2,3,1],[60,4,2,3,1],[54,4,2,3,1],[55,4,2,2,1],
+  [51,3,2,2,1],[52,3,1,2,1],[46,3,1,2,1],[44,3,1,1,1],[43,2,1,2,0],
+  [42,2,1,1,0],[37,2,1,1,0],[32,2,1,1,0],[29,2,1,0,0],[27,1,0,1,0]
+];
 const trendDefaults={base:100000,points:[1000,5000,8000,6000,10000],minViews:20,refreshMinutes:60,listLimit:30,batchSize:10,hotGrowthPercent:30,newCycles:3};
 const storedTrendRules=read('adminTrends',{});const trendRules={...trendDefaults,...storedTrendRules,points:Array.isArray(storedTrendRules.points)&&storedTrendRules.points.length===5?storedTrendRules.points.slice():trendDefaults.points.slice()};
 let adminMode=false,adminCycleShift=0;function trendNow(){return Date.now()+(adminMode?adminCycleShift*trendRules.refreshMinutes*60000:0)}function trendGrowthPct(current,previous){return previous>0?(current-previous)/previous*100:0}function trendFormatHeat(score){return (Math.floor(score/100)/100).toFixed(2)+'万'}
@@ -5874,7 +5882,7 @@ const notices=[
   ['社区精选浏览指南','「社区精选」收录了 51视频 App 社区里的原创故事、图片和视频。','点击作品可查看全文、评论或收藏。下载 51视频 App，在社区里看更多作品，也能发布自己的动态。'],
   ['如何整理收藏夹','在个人中心打开「我的收藏」，新建收藏夹，为喜欢的作品分组。','点击「批量管理」，选中作品后即可移动到指定收藏夹。'],
   ['每日推荐栏目更新说明','每天为你选出十条值得看的作品，每一条都附有编辑推荐理由。','从首页进入「每日推荐」，按喜好挑选今天的内容。'],
-  ['实时热点与榜单的区别','实时热点每 5 分钟更新。近 1 小时有效浏览达到 20 人的合格帖子按热度取前 30。热度含 10 万基础分，浏览、收藏、关注作者、评论和有效分享分别加 100、500、800、600 和 1000 分。同一人每帖每项只计一次。满 15 分钟按 70% 计，满 30 分钟按 40% 计，满 60 分钟不再计分。','前 3 名且热度达到 12 万显示「热」，首次上榜未满 10 分钟显示「新」，两个标签可以同时出现。箭头表示与上一轮相比的热度变化。日榜、周榜和月榜独立统计。'],
+  ['实时热点与榜单的区别','实时热点每小时更新。最近 60 分钟的有效浏览至少达到 20 人后，帖子进入候选池。热度以 10 万为统一基础分，浏览、收藏、关注作者、评论和有效分享分别计 1,000、5,000、8,000、6,000 和 10,000 分。最近 15 分钟计 100%，15 至 30 分钟计 70%，30 至 60 分钟计 40%，满 60 分钟移除。','实时热点按完整热度排序取前 30 条。「热」表示较上一轮上涨达到默认 30% 涨幅门槛，不受名次限制。「新」从首次上榜起显示，并在之后 3 次更新中继续保留。涨幅和续留轮数可在 Admin 配置。两个标签可以同时出现。实时榜按小时更新，日、周、月榜按周期互动分累计排名。'],
   ['收藏与浏览记录使用说明','在帖子详情点击收藏，即可在个人中心找回喜欢的作品。','浏览历史支持按日期查看，清空记录不会影响已经收藏的作品。'],
   ['社区交流公约','请尊重其他用户，围绕作品和话题本身交流。','请勿发布无关推广、泄露他人隐私或冒用他人身份。'],
   ['原创作品投稿说明','欢迎记录生活、分享创作手记和有趣的幕后故事。','请使用自己的作品，配上清晰的标题和相关话题，通过 App 社区发布。'],
@@ -5948,9 +5956,9 @@ function header(){
   const channels=NAV.filter(d=>d.page==='category'&&d.items&&d.name!=='官方信息'&&d.name!=='每日推荐');
   const groups=channels.map(d=>'<section class=nav-menu-section><h3>'+esc(d.name)+'</h3><div>'+d.items.map(t=>link(d.page,esc(t),'nav-menu-link'+(route==='category'&&q.get('name')===d.name&&q.get('sub')===t?' active':''),navParams(d,t))).join('')+'</div></section>');
   const drama=NAV.find(d=>d.key==='AI短剧');if(drama)groups.push('<section class=nav-menu-section><h3>AI短剧</h3><div>'+link(drama.page,'AI短剧','nav-menu-link'+(isNavActive(drama)?' active':''),navParams(drama))+'</div></section>');
-  const categoryMenu='<details class=nav-menu><summary>分类浏览'+glyph('ChevronDown')+'</summary><div class=nav-menu-popover aria-label=分类浏览>'+groups.join('')+'</div></details>';
+  const categoryMenu='<details class=nav-menu><summary>分类浏览'+glyph('ChevronRight')+'</summary><div class=nav-menu-popover aria-label=分类浏览>'+groups.join('')+'</div></details>';
   const extras=NAV.filter(d=>d.name==='官方信息'||d.name==='精品导航').map(d=>link(d.page,esc(d.name),'nav-menu-link'+(isNavActive(d)?' active':''),navParams(d))).join('');
-  const moreMenu='<details class=nav-menu><summary>更多'+glyph('ChevronDown')+'</summary><div class=nav-menu-popover nav-menu-extra aria-label=更多导航>'+extras+'</div></details>';
+  const moreMenu='<details class=nav-menu><summary>更多'+glyph('ChevronRight')+'</summary><div class="nav-menu-popover nav-menu-extra" aria-label="更多导航">'+extras+'</div></details>';
   const links=primaryLinks+liveLink+categoryMenu+moreMenu;
   return `<header class="compact-header"><div class="compact-inner">${logo}<nav aria-label="快捷分类">${links}</nav>${searchBox}${me}</div></header>`;
 }
