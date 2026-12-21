@@ -1667,59 +1667,10 @@ body.h5 #phone-tools.over-player>*{visibility:hidden}
 
 </style>
   <style>
-/* The daily channel is a player-first experiment, distinct from normal articles. */
-body:not(.h5) .daily-video{padding-top:17px}
-.daily-video .article{padding:0 20px 24px;gap:18px}
-.daily-video .article>.video-player{width:auto;align-self:stretch;margin:0 -20px;border-radius:0;border:0;border-bottom:1px solid var(--line)}
-.daily-video .article h1{font-size:22px;line-height:1.45;text-wrap:pretty}
-.daily-title .article-meta{margin-top:12px;gap:10px;font-size:12px}
-.daily-author{display:flex;align-items:center;gap:8px;color:var(--ink);font-size:14px}
-.daily-author:hover{color:var(--brand)}
-.daily-author .avatar{width:34px;height:34px;font-size:15px}
-.daily-summary{display:grid;gap:12px;min-width:0}
-.daily-summary summary,.daily-note{font-size:14px;line-height:1.8}
-.daily-summary summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between}
-.daily-summary summary::-webkit-details-marker{display:none}
-.daily-summary summary b{font-size:16px}
-.daily-summary summary span:not(.daily-preview),.daily-note b{color:#00816d;font-size:13px}
-.daily-summary summary span:not(.daily-preview):after{content:'展开全文 ﹀'}
-.daily-summary[open] summary span:not(.daily-preview):after{content:'收起 ︿'}
-.daily-note{color:#465d64;padding:12px 14px;border-radius:10px;background:#eff9f6}
-.daily-note b{margin-right:10px}
-.daily-summary:not([open]) .daily-note{display:none}
-.daily-summary[open] .daily-note,.daily-summary .article-figure{margin-block:12px}
-.daily-summary summary{flex-wrap:wrap}
-.daily-preview{flex:0 0 100%;display:block;font-size:14px;line-height:1.7;color:#566873;margin:6px 0 0}
-.daily-summary[open] .daily-preview{display:none}
 .resume-hint{position:absolute;left:12px;top:12px;max-width:calc(100% - 24px);display:flex;align-items:center;gap:10px;border-radius:7px;background:#091f24d9;padding:0 10px;color:#fff;font-size:12px;z-index:2}
 .resume-hint button{min-height:32px;color:#77f2d2;padding:0;font-weight:600}
-.resume-hint[hidden],.close-comments{display:none}
+.resume-hint[hidden]{display:none}
 .video-stage:has(.resume-hint:not([hidden])) .player-note{visibility:hidden}
-body.h5 main.daily-video{padding:0;width:100%;margin:0}
-body.h5 .daily-video .breadcrumb{display:none}
-body.h5 .daily-video .article{padding:0 14px 20px;border:none;gap:14px;border-radius:0}
-body.h5 .daily-video .article>.video-player{margin:0 -14px;border-radius:0}
-body.h5 .daily-video .article h1{font-size:19px;line-height:1.45}
-body.h5 .daily-video .article-meta{gap:6px;font-size:11px;margin-top:10px}
-body.h5 .daily-author{font-size:13px;gap:5px}
-body.h5 .daily-author .avatar{width:30px;height:30px}
-body.h5 .daily-video .article .post-ad{margin:0;min-height:var(--post-height)}
-body.h5 .daily-video .article-topics h2{display:none}
-body.h5 #viewport:has(.phone-spot) .daily-video :is(.daily-summary,.daily-title,.article-topics){padding-right:48px}
-body.h5 .daily-title .article-meta>span{order:7;flex-basis:100%;padding-left:35px;margin-top:-5px}
-body.h5 .daily-video .daily-title .daily-author{max-width:100%}
-body.h5 .daily-video .daily-title h1{overflow-wrap:anywhere}
-body.h5 .comments-open{position:static}
-body.h5 .comments-open #comments{position:absolute;inset:auto 0 0;height:var(--sheet-space);border:0;background:#fff;z-index:56;overflow:auto;overscroll-behavior:contain;box-shadow:0 -10px 26px #09272825;margin:0;padding:0 14px;border-radius:16px 16px 0 0;scroll-padding-block:54px 72px}
-body.h5 #app-scroll:has(.comments-open){overflow:hidden}
-body.h5 #app-scroll:has(.comments-open)~:is(#phone-tools,#phone-bar){visibility:hidden}
-body.h5 .comments-open #comments>.between{position:sticky;top:0;z-index:4;padding:8px 0;gap:8px;background:white;border-bottom:1px solid var(--line)}
-body.h5 .comments-open .close-comments{display:block;order:3;font-size:22px;color:var(--muted);padding:0;width:32px;height:32px}
-body.h5 .comments-open #comments h2{font-size:15px;margin-right:auto}
-body.h5 .comments-open .comment-form{display:flex;align-items:center;flex-direction:row;gap:8px;position:sticky;bottom:0;padding:10px 0 calc(10px + env(safe-area-inset-bottom));background:white;border-top:1px solid var(--line);margin:0;z-index:3}
-body.h5 .comments-open .comment-form :is(strong,small,input){display:none}
-body.h5 .comments-open .comment-form textarea{flex:1;min-height:38px;height:40px;padding:10px;resize:none}
-body.h5 .comments-open .comment-form .btn{min-height:38px;padding:6px 10px;white-space:nowrap}
 /* Main destinations and account access */
 .avatar-access,.message-shortcut,.explore-grid a,.explore-group{display:flex;align-items:center;justify-content:center}
 .avatar-access{gap:10px;flex:none}
@@ -1873,8 +1824,6 @@ body.h5 .creator-tags{margin-top:0}
 body.h5 .profile-main .similar-authors{order:1}
 body.h5 #viewport:has(.phone-spot) .pinned-work .work-row{padding-right:54px}
 body.h5 .profile-main .work-row .grow{min-width:0}
-body.h5 .daily-video .daily-summary{gap:0}
-body.h5 .daily-video .article .post-ad{padding-right:50px}
 body.h5 .mobile-compact,.mobile-default{min-width:0}
 body.h5 .mobile-header .header-search{min-width:0}
 body.h5 #viewport:has(.phone-spot) .feed-list .editor-note{padding-right:55px}
@@ -1882,7 +1831,6 @@ body.h5 .matched-result .video-info h3{display:-webkit-box;-webkit-line-clamp:3;
 body.h5 .matched-result .video-info mark{padding:0 1px}
 body.h5 #viewport:has(.phone-spot) .result-reason{padding-right:54px}
 @media(max-width:355px){body.h5 .mobile-rank-top{gap:7px}body.h5 .mobile-rank .rank-thumb{width:76px}body.h5 .rank-mobile-heat{font-size:11px}}
-body.h5 .daily-video .article .post-ad .promo-cta{white-space:nowrap}
 body.h5 .phone-actions{padding-bottom:calc(6px + env(safe-area-inset-bottom))}
 body.h5 .creator-kinds a{padding:6px 10px;font-size:12px}
 
@@ -1937,19 +1885,6 @@ body.h5 .mobile-header.search-header .visitor-name{display:none}
   body.h5 .mobile-header .guest-access{gap:4px}
   body.h5 .mobile-header .mobile-compact:has(.icon-back) .visitor-name{display:none}
 }
-
-/* A separate slim placement above daily players; feed ad sizing stays independent. */
-.daily-video .article>.post-ad.daily-banner{width:auto;align-self:stretch;margin:0 -20px -18px;border-radius:14px 14px 0 0;display:grid;grid-template-columns:auto auto 1fr auto;gap:2px 12px;align-items:center;justify-items:start;text-align:left;min-height:72px;padding:12px 20px;background:linear-gradient(105deg,var(--pale),#fff9),var(--pale)}
-.daily-banner .product-mark{grid-area:1/1/3;width:44px;height:44px;border-radius:12px}
-.article .daily-banner>b{grid-area:1/2;align-self:center;font-size:16px;line-height:1.3}
-.article .daily-banner>small{grid-area:1/3;position:static;font-size:10px;border:1px solid currentColor;border-radius:4px;padding:0 4px;opacity:.8}
-.daily-banner>span:nth-last-child(2){grid-area:2/2/3/4;font-size:13px;line-height:1.5}
-.daily-banner .promo-cta{grid-area:1/4/3;background:var(--accent);color:white;white-space:nowrap;margin:0;gap:4px;border-radius:20px}
-body.h5 .daily-video .article>.post-ad.daily-banner{margin:0 -14px -14px;gap:1px 8px;padding:9px 12px;min-height:58px;border-radius:0}
-body.h5 .daily-banner .product-mark{width:36px;height:36px;border-radius:10px}
-body.h5 .article .daily-banner>b{font-size:14px}
-body.h5 .daily-banner>span:nth-last-child(2){font-size:11px}
-body.h5 .daily-banner .promo-cta{padding:6px 10px;gap:1px}
 
 body.h5 .subnav:has(+ .official-main),body.h5 .subnav:has(+ .ih-main){position:sticky;top:var(--phone-header-height);z-index:24}
 
@@ -2437,7 +2372,7 @@ body.d-web[data-layout=sidebar] .wl-promo{margin-top:18px}
     <label class="demo-pages"><span>页面</span><select id="page-jump" aria-label="快速切换演示页面">
       <option value="home" selected>首页</option><option value="category?name=每日推荐">每日推荐</option>
       <option value="discover">发现</option><option value="tags">标签云</option><option value="search">搜索</option><option value="search?q=城柿夜航">搜索无结果</option>
-      <option value="search?trends=1">实时热点</option><option value="ranking">榜单</option><option value="detail?from=daily">每日推荐 · 视频详情</option><option value="detail?id=1">帖子详情</option><option value="author">发帖人主页</option>
+      <option value="search?trends=1">实时热点</option><option value="ranking">榜单</option><option value="detail?from=daily">每日推荐 · 帖子详情</option><option value="detail?id=1">帖子详情</option><option value="author">发帖人主页</option>
       <option value="community">社区精选</option><option value="discussion?id=c2">社区精选 · 详情</option><option value="category?name=AI短剧">AI短剧</option><option value="acg?type=小说">小说精选</option><option value="acg?type=漫画">漫画精选</option>
       <option value="category?name=官方信息&sub=官方公告">官方公告</option><option value="category?name=官方信息&sub=官方活动">官方活动</option><option value="category?name=官方信息&sub=回家的路">回家的路</option><option value="category?name=官方信息&sub=最新地址">最新地址</option><option value="category?name=官方信息&sub=关于我们">关于我们</option><option value="category?name=官方信息&sub=加入我们">加入我们</option><option value="category?name=官方信息&sub=求瓜投稿">求瓜投稿</option>
       <option value="category?name=官方信息&sub=求瓜心愿墙">求瓜心愿墙</option><option value="products">精品导航</option>
@@ -2480,7 +2415,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const sharedKeys=new Set(['mode','login','comments','sampleCommentDeleted','official-events-v1']);
 const sessionProfiles=new Map();
 let identityKey='guest';
-function storedKey(key){return '51-demo-'+(identityKey==='guest'&&!sharedKeys.has(key)?'guest-':'')+key}
+function storedKey(key){return '51-v2-demo-'+(identityKey==='guest'&&!sharedKeys.has(key)?'guest-':'')+key}
 function read(key,fallback){
   try{
     const profile=sessionProfiles.get(identityKey);
@@ -2803,7 +2738,7 @@ document.addEventListener('click',e=>{
   if(key==='author-sort'){state.sort=d.value;q.delete('page');history.replaceState(history.state,'',href('author',q));render(true);return}
  if(key==='like'||key==='community-like'||key==='comment-like'){const on=toggleList('likes',d.id);if(key==='comment-like')refreshThread();else render(true);toast(on?'点赞成功':'已取消点赞');return}
  if(key==='favorite'||key==='remove-favorite'){changeFavorite(d.id);return}
- if(key==='carousel-next'||key==='carousel-prev'){$('#related-flow')?.scrollBy({left:key==='carousel-next'?280:-280,behavior:'smooth'});return}if(key==='comments'){if(state.mode==='h5'&&dailyDetail())showVideoComments();else scrollToEl('#comments');return}if(key==='share'){share();return}if(key==='copy-share'){copy(location.href);return}if(key==='copy-domain'){copy('https://51sptv.com');return}
+ if(key==='carousel-next'||key==='carousel-prev'){$('#related-flow')?.scrollBy({left:key==='carousel-next'?280:-280,behavior:'smooth'});return}if(key==='comments'){scrollToEl('#comments');return}if(key==='share'){share();return}if(key==='copy-share'){copy(location.href);return}if(key==='copy-domain'){copy('https://51sptv.com');return}
  if(key==='plan'){state.plan=Number(d.index);if(!walletBonus())state.coupon='';render(true);return}if(key==='payment'){state.pay=d.value;render(true);return}if(key==='recharge'){recharge();return}if(key==='confirm-recharge'){confirmRecharge();return}
  if(key==='read-message'||key==='read-all'){if(key==='read-all'){state.readMessages=messageIds.slice();save('readMessages',state.readMessages);toast('全部消息已标为已读')}else markRead(Number(d.index));render(true);return}
  if(key==='clear-history'){confirmClear('history','清空浏览历史');return}if(key==='manage-favorites'){resetExperience();redrawFavorites();confirmClear('favorites','清空收藏');return}if(key==='confirm-clear'){clearRecords(d.key);closeModal();render(true);toast('已清空');return}if(key==='delete-history'){removeRecord('history',d.id);render(true);return}
@@ -3498,8 +3433,7 @@ function detail(){const p=currentPost(),isArticle=articleIds.has(p.id),city=p.id
   const drama=dramaPicks.includes(p),daily=dailyDetail(),{related:matches,popular}=similarWorks(p);
   const screening=()=>`${videoDemo.markup(video)}<h1>${esc(p.title)}</h1><div class="article-meta">${link('author',esc(p.author),'brand',{name:p.author})}<span>${p.heat.toFixed(1)}万热度</span></div><div class="article-copy"><p>${esc(p.summary)}</p></div>${pickPrompt()}${postAd(p.id)}`;
   const standard=()=>`<h1>${esc(p.detailTitle||p.title)}</h1><div class="article-meta">${articleIds.has(p.id)?'<span class="chip">文章</span>':''}${link('author',p.author,'brand',{name:p.author})}${identity(p.author)}<time>${p.time}</time><span>2.8万阅读</span></div><div class="article-copy"><h3>${p.body[0]}</h3><p>${p.body[1]}</p><p>${p.body[2]}</p></div>${postAd(p.id)}<figure class="article-figure">${action('image',`<img src="${figure}" alt="${esc(p.summary)}">`,'',`data-src="${figure}" aria-label="放大正文图片" style="padding:0;width:100%"`)}<figcaption>图 / ${city?'城市夜色与街角光影':'原创内容精选'}，示例图片</figcaption></figure><div class="article-copy"><p>${isArticle?esc(p.afterword):city?'从远景的城市轮廓，到近处的一束暖光，画面中的每一个转场，都在回应同一个问题：我们熟悉的地方，是否还有从未认真看过的一面？点击下方视频，跟随镜头完整走过这段夜行路线。':'每一个值得记录的瞬间，都有属于它的故事。点击下方视频，继续探索镜头背后的创作过程。'}</p></div>${isArticle?'':videoDemo.markup(video)}${articleTopics(p)}`;
-  const story=daily?`<div class="article-copy"><h3>${p.body[0]}</h3><p>${p.body[1]}</p><p>${p.body[2]}</p></div><figure class="article-figure">${action('image',`<img src="${figure}" alt="${esc(p.summary)}">`,'',`data-src="${figure}" aria-label="放大正文图片" style="padding:0;width:100%"`)}<figcaption>图 / ${city?'城市夜色与街角光影':'原创内容精选'}，示例图片</figcaption></figure><div class="article-copy"><p>${isArticle?esc(p.afterword):city?'从远景的城市轮廓，到近处的一束暖光，画面中的每一个转场，都在回应同一个问题：我们熟悉的地方，是否还有从未认真看过的一面？':'每一个值得记录的瞬间，都有属于它的故事。'}</p></div>`:'';
-  return `<main class="main detail-main ${daily?'daily-video':''}"><div class="breadcrumb">${drama?pickReturn('‹ AI短剧'):(daily?link('category','‹ 每日推荐','brand',{name:'每日推荐'}):link('home','首页'))+' &gt; '+link('category',p.category.split('·')[0],'',{name:p.category.split('·')[0]})+' &gt; '+esc(p.category.split('·')[1])}</div><article class="panel article">${drama?screening():daily?dailyBody(p,video,story):standard()}${state.mode==='h5'?mobileRelated(p,popular,matches):''}<div class="adjacent">${adjacentLinks(p,daily)}</div><div class="copyright"><strong>版权声明</strong>本文内容由作者发布，版权归原作者所有。未经授权请勿转载或用于商业用途。如涉及权利问题，请通过官方渠道联系处理。</div><div class="notice-box"><h3>官方公告 · 记得收藏回家的路</h3>${[['最新地址','https://51sptv.com','访问地址 →'],['永久地址','https://51sptv.com','复制地址 →'],['邮件获取最新地址','官方邮箱待配置','邮件获取 →'],['下载51视频APP','体验更多精彩内容','立即下载 →'],['官方微信','官方微信入口','查看微信 →'],['官方QQ群','官方QQ群入口','加入QQ群 →']].map(([t,d,b],i)=>`<div class="notice-line"><span>${t}</span><span class="muted">${d}</span>${action(i===1?'copy-domain':i===3?'download':'service',b,'btn '+(i===3?'':'soft'),`data-label="${t}"`)}</div>`).join('')}</div>${state.mode==='h5'?authorMini(p):''}</article>${comments(p)}<aside class="detail-actions" aria-label="帖子互动">${actionButtons(p)}</aside><aside class="detail-side">${authorMini(p)}${popular.length?`<div class="panel"><h3>他的热门作品</h3>${popular.map((w,i)=>link('detail',`<span class="brand">${i+1}</span><img src="${w.cover}" alt=""><div><b>${w.title}</b><small>热度 ${w.heat.toFixed(1)}万</small></div>`,'mini-work',{id:w.id})).join('')}${link('author','查看更多作品 →','btn soft compact',{name:p.author})}</div>`:''}<div class="panel related-works"><h3>相关推荐</h3>${matches.slice(0,3).map(v=>link('detail',`<img src="${v.cover}" alt=""><div><b>${v.title}</b><small>${esc(v.why)}</small></div>`,'mini-work',{id:v.id})).join('')}</div></aside></main>`;}
+  return `<main class="main detail-main"><div class="breadcrumb">${drama?pickReturn('‹ AI短剧'):(daily?link('category','‹ 每日推荐','brand',{name:'每日推荐'}):link('home','首页'))+' &gt; '+link('category',p.category.split('·')[0],'',{name:p.category.split('·')[0]})+' &gt; '+esc(p.category.split('·')[1])}</div><article class="panel article">${drama?screening():standard()}${state.mode==='h5'?mobileRelated(p,popular,matches):''}<div class="adjacent">${adjacentLinks(p,daily)}</div><div class="copyright"><strong>版权声明</strong>本文内容由作者发布，版权归原作者所有。未经授权请勿转载或用于商业用途。如涉及权利问题，请通过官方渠道联系处理。</div><div class="notice-box"><h3>官方公告 · 记得收藏回家的路</h3>${[['最新地址','https://51sptv.com','访问地址 →'],['永久地址','https://51sptv.com','复制地址 →'],['邮件获取最新地址','官方邮箱待配置','邮件获取 →'],['下载51视频APP','体验更多精彩内容','立即下载 →'],['官方微信','官方微信入口','查看微信 →'],['官方QQ群','官方QQ群入口','加入QQ群 →']].map(([t,d,b],i)=>`<div class="notice-line"><span>${t}</span><span class="muted">${d}</span>${action(i===1?'copy-domain':i===3?'download':'service',b,'btn '+(i===3?'':'soft'),`data-label="${t}"`)}</div>`).join('')}</div>${state.mode==='h5'?authorMini(p):''}</article>${comments(p)}<aside class="detail-actions" aria-label="帖子互动">${actionButtons(p)}</aside><aside class="detail-side">${authorMini(p)}${popular.length?`<div class="panel"><h3>他的热门作品</h3>${popular.map((w,i)=>link('detail',`<span class="brand">${i+1}</span><img src="${w.cover}" alt=""><div><b>${w.title}</b><small>热度 ${w.heat.toFixed(1)}万</small></div>`,'mini-work',{id:w.id})).join('')}${link('author','查看更多作品 →','btn soft compact',{name:p.author})}</div>`:''}<div class="panel related-works"><h3>相关推荐</h3>${matches.slice(0,3).map(v=>link('detail',`<img src="${v.cover}" alt=""><div><b>${v.title}</b><small>${esc(v.why)}</small></div>`,'mini-work',{id:v.id})).join('')}</div></aside></main>`;}
 function authorMini(p){
   return `<div class="panel author-mini">${link('author',avatar(p.author)+'<h3>'+esc(p.author)+'</h3>','',{name:p.author})}${identity(p.author)}<p>${esc(profileDetails(p.author,worksBy(p.author))[0])}</p></div>`;
 }
@@ -4762,10 +4696,10 @@ function commentRow(c,p,parent){
 }
 function comments(p){
   const entries=makeThread(p),more=entries.length-threads.limit;
-  return `<section class="panel comments" id="comments"><div class="between"><button type="button" class="close-comments" aria-label="关闭评论">×</button><h2>评论 ${totalComments(p)}</h2><div class="tab-buttons">${['最热','最新'].map(t=>action('comment-sort',t,t===state.commentSort?'active':'',`data-value="${t}"`)).join('')}</div></div>
+  return `<section class="panel comments" id="comments"><div class="between"><h2>评论 ${totalComments(p)}</h2><div class="tab-buttons">${['最热','最新'].map(t=>action('comment-sort',t,t===state.commentSort?'active':'',`data-value="${t}"`)).join('')}</div></div>
     <div id="comment-list">${entries.slice(0,threads.limit).map(c=>commentRow(c,p)).join('')}</div>
     ${more>0?action('more-comments','查看更多评论 · 还有 '+more+' 条','more-comments'):'<div class="all-comments">已显示全部评论</div>'}
-    <form class="comment-form" data-form="comment"><strong>发表评论</strong><input name="nickname" maxlength="20" placeholder="昵称（选填）" aria-label="评论昵称"><textarea name="content" required maxlength="1000" placeholder="${state.mode==='h5'&&dailyDetail()?'说说你的看法…':'说说你的看法，友善交流，从你开始…'}" aria-label="评论内容"></textarea><div class="between"><small class="muted">请勿发布无关内容</small><button class="btn" type="submit">发布评论</button></div></form></section>`;
+    <form class="comment-form" data-form="comment"><strong>发表评论</strong><input name="nickname" maxlength="20" placeholder="昵称（选填）" aria-label="评论昵称"><textarea name="content" required maxlength="1000" placeholder="说说你的看法，友善交流，从你开始…" aria-label="评论内容"></textarea><div class="between"><small class="muted">请勿发布无关内容</small><button class="btn" type="submit">发布评论</button></div></form></section>`;
 }
 function locateComment(id){
   requestAnimationFrame(()=>{
@@ -4775,8 +4709,7 @@ function locateComment(id){
 }
 function refreshThread(){
   const form=$('.comment-form'),draft=form.elements.content.value,name=form.elements.nickname.value;
-  const sheetOffset=$('#comments').scrollTop;
-  $('#comments').outerHTML=comments(commentPost());$('#comments').scrollTop=sheetOffset;if(q.get('task')==='comment')growth.focusTask(false);syncNavigation();
+  $('#comments').outerHTML=comments(commentPost());if(q.get('task')==='comment')growth.focusTask(false);syncNavigation();
   $('.comment-form').elements.content.value=draft;$('.comment-form').elements.nickname.value=name;
   for(const item of document.querySelectorAll('.detail-actions [data-action=comments] span,#phone-bar [data-action=comments] span,.expanded .community-meta [data-action=comments]'))item.textContent='评论 '+totalComments(commentPost());
 }
@@ -5661,7 +5594,7 @@ function chapterData(b,ch){
 </script>
   <script>
 'use strict';
-// Only links from the daily selection opt into the player-first layout.
+// Keep the daily selection as navigation context for standard post details.
 function dailyDetail(){
   if(route!=='detail'||q.get('from')!=='daily')return false;
   const p=currentPost();return !!p&&editorPicks().some(v=>v.id===p.id);
@@ -5684,14 +5617,6 @@ function similarWorks(p){
   const popular=worksBy(p.author).filter(v=>v.id!==p.id&&!sameStory(v)&&!related.some(r=>r.id===v.id)).sort((a,b)=>b.heat-a.heat).slice(0,5);
   return {related,popular};
 }
-function dailyBody(p,video,story){
-  const [theme,note]=editorNotes[p.id];
-  return `${postAd(p.id+1,'daily-banner')}${videoDemo.markup(video)}<div class="daily-title"><h1>${esc(p.detailTitle||p.title)}</h1>
-    <div class="article-meta">${link('author',avatar(p.author)+'<strong>'+esc(p.author)+'</strong>','daily-author',{name:p.author})}
-    <span>${postTime(p)} · ${p.heat.toFixed(1)}万热度</span></div></div>
-    ${postAd(p.id)}<details class="daily-summary"><summary><b>视频简介</b><span></span><span class="daily-preview">${esc(p.summary||p.body[1])}</span></summary>
-    <div class="daily-note"><b>${esc(theme)}</b>${esc(note)}</div>${story}</details>${articleTopics(p)}`;
-}
 function adjacentLinks(p,daily){
   const drama=dramaPicks.includes(p),list=daily?editorPicks():drama?dramaPicks:[],i=list.findIndex(v=>v.id===p.id);
   return [-1,1].map(step=>{
@@ -5699,24 +5624,6 @@ function adjacentLinks(p,daily){
     return link('detail',`<small>${step<0?'上一':'下一'}${daily?'条推荐':drama?'部短剧':'篇'}</small><strong>${esc(v.title)}</strong>`,'',daily?{id:v.id,from:'daily'}:{id:v.id});
   }).join('');
 }
-function showVideoComments(){
-  const main=$('.daily-video');if(!main)return;
-  const frame=$('#viewport').getBoundingClientRect();
-  const banner=main.querySelector('.daily-banner');
-  const shortScreen=frame.height-$('.mobile-header').offsetHeight-$('.video-stage').offsetHeight-banner.offsetHeight<280;
-  scrollToY(shortScreen?banner.offsetHeight:0);syncNavigation();
-  const stage=$('.video-stage').getBoundingClientRect();
-  const room=frame.bottom-stage.bottom;
-  main.style.setProperty('--sheet-space',room+'px');
-  main.classList.add('comments-open');
-  const sheet=$('#comments');sheet.scrollTop=0;sheet.querySelector('.close-comments').focus({preventScroll:true});
-}
-function hideVideoComments(){
-  $('.comments-open')?.classList.remove('comments-open');
-  $('#phone-bar [data-action=comments]')?.focus({preventScroll:true});syncNavigation();
-}
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('.comments-open')&&$('#overlay').hidden)hideVideoComments()});
-document.addEventListener('click',e=>{if(e.target.closest('.close-comments'))hideVideoComments()});
 function profileDetails(name,works){
   const custom={
     '光影记录员':['沿着末班车的路线拍夜景，偶尔也写镜头背后的故事。','城市夜拍 街头摄影 光影记录'],
@@ -6191,7 +6098,6 @@ const titles={tags:'标签云',discover:'发现',support:'在线客服',home:'�
 function pageLabel(){
   if(['category','acg'].includes(route)&&currentSelection())return selections[currentSelection()].name;
   if(route==='detail'&&currentSelection()==='drama')return '短剧详情';
-  if(dailyDetail())return '视频详情';
   if(eventHub.active())return eventHub.title();
   if(route==='account'&&q.has('tab'))return SERVICES.find(s=>s[0]===q.get('tab'))?.[1]||'个人中心';
   return titles[route]||q.get('sub')||q.get('name')||'51视频';
