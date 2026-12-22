@@ -211,6 +211,12 @@ body.h5 .expanded .photo-grid{grid-template-columns:1fr}body.h5 .expanded .photo
 .post-ad.paired>small{top:7px;left:10px}.community-post+.post-ad.paired{margin-bottom:16px;flex-direction:column;gap:6px}
 #app[data-route=ranking] main>article{margin-bottom:14px}
 .footer-ads{background:var(--page);margin:0 auto 28px;padding:0;border-radius:8px;color:var(--ink)}
+.app-download-banner{display:flex;align-items:center;gap:16px;margin:18px auto 24px;padding:16px 18px;width:var(--content-width);max-width:none;border:1px solid #ccebe3;border-radius:18px;background:linear-gradient(105deg,#ecfbf7,#f7fffd);color:#173f39;box-shadow:0 8px 22px #0a806d12}
+.app-download-banner .product-mark{width:58px;height:58px;border-radius:16px;flex:none}
+.app-download-banner .download-banner-copy{min-width:0;flex:1}
+.app-download-banner h2{font-size:17px;line-height:1.45;margin:0 0 3px}
+.app-download-banner p{margin:0;color:#5b7773;font-size:13px;line-height:1.55}
+.app-download-banner .download-banner-button{flex:none;white-space:nowrap;border-radius:10px;padding:10px 16px;font-size:13px;font-weight:700}
 .ad-banners{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
 .narrow-ad{background:#f0f7f5;display:flex;align-items:center;justify-content:center;border-radius:5px;position:relative;height:44px;gap:12px;color:#335a52}
 .narrow-ad:hover{background:var(--soft)}.narrow-ad small{color:#677c76;top:50%;transform:translateY(-50%)}.narrow-ad strong{font-size:15px;line-height:1.3}
@@ -238,6 +244,11 @@ body.h5 .post-ad:is(.paired,.feed-ad)>b{font-size:15px;align-self:end}
 body.h5 .post-ad:is(.paired,.feed-ad)>span:nth-last-child(2){grid-column:2;font-size:11px;align-self:start}
 body.h5 .post-ad:is(.paired,.feed-ad) .promo-cta{grid-row:1/3;grid-column:3;padding:7px 8px;gap:2px;white-space:nowrap}
 body.h5 .footer-ads{width:100%;padding:14px 12px 20px;margin-bottom:12px;border-radius:0}body.h5 .ad-banners{gap:6px}
+body.h5 .app-download-banner{width:auto;margin:14px 12px 18px;padding:13px 14px;gap:11px;border-radius:16px}
+body.h5 .app-download-banner .product-mark{width:46px;height:46px;border-radius:12px}
+body.h5 .app-download-banner h2{font-size:14px;line-height:1.45}
+body.h5 .app-download-banner p{font-size:11px;line-height:1.5}
+body.h5 .app-download-banner .download-banner-button{padding:9px 10px;font-size:12px;border-radius:9px}
 body.h5 .narrow-ad{width:100%;min-width:0;height:36px;gap:8px}body.h5 .narrow-ad strong{font-size:13px}
 body.h5 :is(.discussion-main,.download-main,.official-main)>.breadcrumb{display:none}
 body.h5 .download-body p,body.h5 .app-benefits small,body.h5 .video-info h3{text-wrap:balance}
@@ -1705,6 +1716,15 @@ body.h5 .drawer .logo{display:flex;align-items:center;gap:5px;margin:0 54px 12px
 body.h5 .drawer .logo b{font-size:28px;letter-spacing:-1px;color:var(--brand)}
 body.h5 .drawer .dialog-close{top:12px;right:12px;width:40px;height:40px;color:#57716e;background:#f3f7f7}
 body.h5 .drawer .guest-access{flex:none;margin:0 14px 10px;border:1px solid #e1f1ed;background:#f0faf7}
+body.h5 .drawer-shortcuts{flex:none;margin:0 14px 10px;padding:10px 8px 8px;border:1px solid #e4efed;border-radius:13px;background:#fbfefd}
+body.h5 .drawer-shortcuts h2{margin:0 4px 6px;color:#6a7987;font-size:12px;line-height:20px;font-weight:500;letter-spacing:.04em}
+body.h5 .drawer-shortcuts-list{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+body.h5 .drawer-shortcut{display:flex;align-items:center;gap:7px;min-width:0;min-height:38px;padding:0 8px;border-radius:9px;color:#35424f;font-size:13px;line-height:20px;background:#f3f9f7}
+body.h5 .drawer-shortcut .glyph{width:17px;height:17px;flex:none;color:#087e70}
+body.h5 .drawer-shortcut span:nth-child(2){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body.h5 .drawer-shortcut .drawer-shortcut-arrow{margin-left:auto;color:#8aa39f;font-size:12px}
+body.h5 .drawer-shortcut .drawer-shortcut-arrow .glyph{width:14px;height:14px;color:inherit}
+body.h5 .drawer-shortcut.active{background:#e2f6f1;color:#007e6e;font-weight:600}
 body.h5 .drawer-nav{overflow:auto;min-height:0;flex:1;overscroll-behavior:contain;padding:3px 13px calc(16px + env(safe-area-inset-bottom));scrollbar-width:thin;scrollbar-color:#d9e6e5 transparent}
 body.h5 .drawer-nav .d-group+.d-group{margin-top:10px;padding-top:12px;border-top:1px solid #e9eeef}
 body.h5 .drawer-nav .d-caption{margin:0 0 5px;padding:0 12px;color:#6a7987;font-size:12px;line-height:20px;font-weight:500;letter-spacing:.04em}
@@ -2520,6 +2540,10 @@ function drawerService(page,label,icon,params={}){
     `<a class="d-link${params.tab==='history'?' drawer-history':''}" href="${href(page,params)}"${active?' aria-current="page"':''}>${content}</a>`;
   return `<div class="d-item${active?' d-selected':''}"><div class="d-line">${row}</div></div>`;
 }
+function drawerShortcut(label,params,icon){
+  const active=route==='category'&&q.get('name')===params.name&&q.get('sub')===params.sub;
+  return `<a class="drawer-shortcut${active?' active':''}" href="${href('category',params)}">${icon}<span>${esc(label)}</span><span class="drawer-shortcut-arrow">${glyph('ChevronRight')}</span></a>`;
+}
 function revealDrawerRow(el){
   if(!el)return;
   const menu=el.closest('.drawer-nav'),box=menu.getBoundingClientRect(),row=el.getBoundingClientRect();
@@ -2537,10 +2561,11 @@ function drawer(){
   const tools=drawerService('account','浏览历史',drawerSvg('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),{tab:'history'})+
     drawerService('feedback','问题反馈',glyph('PenLine'))+drawerService('support','在线客服',glyph('Headphones'))+
     drawerService('download','下载 App',glyph('Download'));
+  const shortcuts=`<section class="drawer-shortcuts" aria-label="快捷入口"><h2>快捷入口</h2><div class="drawer-shortcuts-list">${drawerShortcut('每日大赛',{name:'深夜精选',sub:'每日大赛'},glyph('Trophy'))}${drawerShortcut('撸片精品',{name:'深夜精选',sub:'撸片精品'},glyph('Sparkles'))}</div></section>`;
   lastFocus=document.activeElement;
   const overlay=$('#overlay');overlay.hidden=false;overlay.className='drawer-overlay';
   overlay.innerHTML=`<aside class="drawer" role="dialog" aria-modal="true" aria-label="侧边导航">
-    ${action('close','×','dialog-close','aria-label="关闭侧边导航"')}<div class="logo"><b>51</b> 视频</div>${guestAccess(true)}
+    ${action('close','×','dialog-close','aria-label="关闭侧边导航"')}<div class="logo"><b>51</b> 视频</div>${guestAccess(true)}${shortcuts}
     <nav class="drawer-nav" aria-label="站点导航">${section('分类浏览',channels)}${section('更多服务',services,tools)}</nav></aside>`;
   document.body.classList.add('overlay-lock');overlay.querySelector('.dialog-close').focus({preventScroll:true});
   revealDrawerRow(overlay.querySelector('[aria-current="page"]'));
@@ -6005,6 +6030,10 @@ function footerAds(){
     return portfolio.some(p=>p.name===label)?link('download',content,'sponsor',{app:label}):action('ad',content,'sponsor',`data-brand="${label}"`);
   }).join('')}</div></section>`).join('')}</section>`;
 }
+function appDownloadBanner(){
+  const p=portfolio.find(v=>v.name==='51视频')||portfolio[2];
+  return `<section class="app-download-banner" aria-label="下载 51 视频 App">${productMark(p)}<div class="download-banner-copy"><h2>下载51视频，体验更多精彩内容</h2><p>更多视频、互动和专属内容，打开 App 继续探索。</p></div>${link('download','立刻下载','btn download-banner-button',{app:'51视频',from:'home'})}</section>`;
+}
 
 const titles={tags:'标签云',discover:'发现',support:'在线客服',home:'首页',ranking:'热度榜单',detail:'帖子详情',author:'作者主页',community:'社区精选',discussion:'帖子详情',acg:'ACG',account:'个人中心',search:'搜索',book:'作品详情',reader:'阅读',products:'精品导航',download:'下载 App',notice:'官方公告'};
 function pageLabel(){
@@ -6074,7 +6103,7 @@ function tools(phone=false){
   const downloadBtn=route==='download'?'':action('download',label,cls+' download-tool'+(onHome?' home-download':''),'aria-label="下载 App" title="下载 51视频 App"');
   const top=action('top',glyph('ArrowUp'),cls,'aria-label="回到顶部" title="回到顶部"');
   if(phone&&wall.active())return wall.fab();
-  if(phone)return (route==='detail'?action('feedback',icon('comment'),'phone-tool','aria-label="反馈"'):'')+(downloadBtn&&!isOfficial()?phoneSpot():'')+downloadBtn+top;
+  if(phone)return (route==='detail'?action('feedback',icon('comment'),'phone-tool','aria-label="反馈"'):'')+(route!=='download'&&!isOfficial()?phoneSpot():'')+top;
   return `<aside class="fixed-tools${wall.active()?' wish-tools':''}">${isOfficial()?'':action('ad','<small>广告</small><strong>品牌推广位</strong>','floating-ad')}${historyTool()}${action('feedback',glyph('MessageCircle')+'<span>反馈</span>','tool-button feedback-tool','aria-label="问题反馈"')}${downloadBtn}${top}${wall.active()?wall.fab():''}</aside>`;
 }
 function syncNavigation(){
@@ -6140,7 +6169,8 @@ function render(preserve=false){
   const app=$('#app');app.dataset.route=route;app.classList.toggle('has-bottom',phone&&article);
   const channel=phone&&homeChannel();
   const channels=channel?mobileNavigation(channel):'';
-  app.innerHTML=adminMode?trendAdminPage():header()+channels+(missing?missingPage(missing):(routeViews[route]||home)())+(help||mobileAccount||adminMode?'':(showFooterAds()&&!missing?footerAds():'')+footer()+(phone?'':tools()));
+  const pageTail=help||mobileAccount||adminMode?'':(showFooterAds()&&!missing?footerAds():'')+(phone&&route!=='download'?appDownloadBanner():'')+footer()+(phone?'':tools());
+  app.innerHTML=adminMode?trendAdminPage():header()+channels+(missing?missingPage(missing):(routeViews[route]||home)())+pageTail;
   if(phone){
     const active=$('.subnav-inner .active'),strip=active?.parentElement;
     if(strip&&strip.scrollWidth>strip.clientWidth){
