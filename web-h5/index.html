@@ -2241,6 +2241,50 @@ body.admin-view .admin-main{width:min(100%,1120px)}
 .nav-menu-extra .nav-menu-link{justify-content:flex-start}
 @media(max-width:850px){.compact-inner nav{gap:2px!important}.compact-inner .nav-menu>summary{padding-inline:4px}}
 @media(max-width:680px){body.admin-view{padding-top:64px}body.admin-view #viewport,body.admin-view #app-scroll{min-height:calc(100dvh - 64px)}body.admin-view .demo-chrome{gap:7px;padding-inline:8px}body.admin-view .view-switch button{padding:7px;font-size:11px}body.admin-view .admin-main{padding:19px 12px 36px}body.admin-view .admin-intro{align-items:flex-start}body.admin-view .admin-intro h1{font-size:21px}body.admin-view .admin-intro p{max-width:240px;font-size:11px}body.admin-view .admin-intro>.btn{flex:none;padding:7px;font-size:11px}body.admin-view .admin-summary{gap:6px}body.admin-view .admin-summary article{padding:10px 7px}body.admin-view .admin-summary strong{font-size:16px}body.admin-view .admin-summary small,body.admin-view .admin-summary span{font-size:9px}body.admin-view .admin-layout{grid-template-columns:minmax(0,1fr);gap:11px}body.admin-view .admin-config-panel,body.admin-view .admin-results{padding:13px}body.admin-view .admin-fields{grid-template-columns:minmax(0,1fr)}body.admin-view .admin-field>small{min-height:0}body.admin-view .admin-scores{grid-template-columns:repeat(2,minmax(0,1fr))}body.admin-view .admin-preview{font-size:10px}body.admin-view .admin-preview th,body.admin-view .admin-preview td{padding:8px 5px}.nav-menu-popover{grid-template-columns:minmax(0,1fr);min-width:250px}.compact-inner .nav-menu>summary{font-size:11px}}
+/* Detail, sponsorship and contact pages */
+.post-lead{display:grid;gap:10px;min-width:0}
+.post-lead .narrow-ad{padding-inline:36px;height:auto;min-height:42px;flex-wrap:wrap;gap:2px 10px}
+.name-sponsors{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.name-sponsors>*{display:flex;justify-content:center;align-items:center;text-align:center;color:#315e55;background:#f2f8f6;font-size:13px;font-weight:500;border-radius:6px;min-height:34px;line-height:1.4;padding:5px 2px;overflow-wrap:anywhere}
+.name-sponsors>*:hover,.name-sponsors>*:focus-visible{color:#006653;background:#d9f4ec}
+.post-author{display:inline-flex;gap:7px;align-items:center}
+.post-author .avatar{width:28px;height:28px;font-size:13px;flex:none}
+.article .copyright{font-size:13px;overflow-wrap:anywhere}
+.article .copyright strong{display:inline;font-size:inherit}
+.article .copyright a{text-decoration:underline;text-underline-offset:3px}
+.article .copyright p+p{margin-top:8px}
+.post-share{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:16px 0 0}
+.share-icon{display:inline-grid;place-items:center;width:35px;height:35px;border-radius:50%;padding:0;flex:none;transition:filter .15s}
+.share-icon svg{width:64%;height:64%}
+.share-icon:hover,.share-icon:focus-visible{filter:brightness(.85)}
+.change-batch{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0;font-size:12px;font-weight:600}
+.batch-number{font-size:11px;color:var(--muted);font-weight:400}
+.detail-main .mini-work>div{min-width:0;flex:1}
+.detail-main .mini-work b{font-size:13px;line-height:1.5;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.detail-main .mini-work small{display:flex;flex-wrap:wrap;gap:1px 8px;font-size:11px;line-height:1.5;margin-top:4px}
+.detail-main .mini-work small span{white-space:nowrap}
+.detail-main .mini-work:hover b{color:var(--brand)}
+.detail-main .related-works .mini-work:last-child{margin-bottom:0}
+.related-works .between,.popular-works .between{flex-wrap:wrap;gap:4px}
+.mobile-related{border-top:1px solid var(--line);padding-top:16px}
+.mobile-related .mini-work img{width:86px;height:56px;flex:none}
+.mobile-related .related-works{border-top:1px solid var(--line);padding-top:12px}
+body.h5 .article .copyright{font-size:12px}
+body.h5 .post-lead .narrow-ad{min-height:38px;height:auto}
+body.h5 .name-sponsors{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+body.h5 .name-sponsors>*{font-size:12px;min-height:32px}
+body.h5 .post-share{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px}
+body.h5 .share-icon{width:100%;max-width:36px;aspect-ratio:1;height:auto}
+.contact-main{display:grid;justify-items:center;padding-block:30px}
+.contact-card{width:min(100%,400px);display:flex;align-items:center;text-align:center;flex-direction:column;gap:14px;padding:28px 20px}
+.contact-card h1{font-size:23px}
+.contact-card .demo-qr{color:#99480d;background:#fff2e4;border-radius:7px;font-size:14px;padding:7px 12px}
+.contact-card p{font-size:14px;line-height:1.6;color:var(--muted)}
+.contact-code{width:min(100%,240px);padding:5px;border:1px solid var(--line);border-radius:12px;background:white}
+.contact-code svg,.contact-code img{display:block;width:100%;height:auto}
+.contact-card .btn{width:min(100%,240px)}
+@media(max-width:1000px){body:not(.h5) .name-sponsors{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:360px){body.h5 .post-share{grid-template-columns:repeat(5,1fr);gap:8px}body.h5 .notice-line .muted{flex-basis:145px}}
 </style>
 </head>
 <body>
@@ -2252,7 +2296,7 @@ body.admin-view .admin-main{width:min(100%,1120px)}
     <label class="demo-pages"><span>页面</span><select id="page-jump" aria-label="快速切换演示页面">
       <option value="home" selected>首页 B 版</option><option value="category?name=每日推荐">每日推荐</option>
       <option value="discover">发现</option><option value="tags">标签云</option><option value="search">搜索</option><option value="search?q=城柿夜航">搜索无结果</option>
-      <option value="search?trends=1">实时热点</option><option value="ranking">榜单</option><option value="detail?from=daily">每日推荐 · 帖子详情</option><option value="detail?id=1">帖子详情</option><option value="author">发帖人主页</option>
+      <option value="search?trends=1">实时热点</option><option value="ranking">榜单</option><option value="detail?from=daily">每日推荐 · 帖子详情</option><option value="detail?id=1">帖子详情</option><option value="author">发帖人主页</option><option value="contact?type=wechat">官方微信</option><option value="contact?type=qq">官方 QQ 群</option>
       <option value="category?name=AI短剧">AI短剧</option>
       <option value="category?name=官方信息&sub=官方公告">官方公告</option><option value="category?name=官方信息&sub=官方活动">官方活动</option><option value="category?name=官方信息&sub=回家的路">回家的路</option><option value="category?name=官方信息&sub=最新地址">最新地址</option><option value="category?name=官方信息&sub=关于我们">关于我们</option><option value="category?name=官方信息&sub=加入我们">加入我们</option><option value="category?name=官方信息&sub=求瓜投稿">求瓜投稿</option>
       <option value="category?name=官方信息&sub=求瓜心愿墙">求瓜心愿墙</option><option value="products">精品导航</option>
@@ -2513,7 +2557,7 @@ function parseRoute(snapshot){if($('#toast').dataset.origin!==location.hash)$('#
       q.delete('filter');history.replaceState(history.state,'',href('account',q));
     }
   }
-  resetExperience();videoDemo.reset();
+  resetExperience();videoDemo.reset();relatedBatch=0;
   if(!unavailable())rememberVisit();
  if(route==='account'&&q.get('tab')==='messages'&&q.has('message'))markRead(Number(q.get('message')));
  resetComments();
@@ -2622,7 +2666,10 @@ document.addEventListener('click',e=>{
   if(key==='author-sort'){state.sort=d.value;q.delete('page');history.replaceState(history.state,'',href('author',q));render(true);return}
  if(key==='like'||key==='community-like'||key==='comment-like'){const on=toggleList('likes',d.id);if(key==='comment-like')refreshThread();else render(true);toast(on?'点赞成功':'已取消点赞');return}
  if(key==='favorite'||key==='remove-favorite'){changeFavorite(d.id);return}
- if(key==='carousel-next'||key==='carousel-prev'){$('#related-flow')?.scrollBy({left:key==='carousel-next'?280:-280,behavior:'smooth'});return}if(key==='comments'){scrollToEl('#comments');return}if(key==='share'){share();return}if(key==='copy-share'){copy(location.href);return}if(key==='copy-domain'){copy('https://51sptv.com');return}
+ if(key==='related-next'){advanceRelated();return}
+ if(key==='post-more'||key==='post-wechat'){shareCurrentPost(key==='post-wechat');return}
+ if(key==='copy-post'){copy(d.value);return}
+ if(key==='comments'){scrollToEl('#comments');return}if(key==='share'){share();return}if(key==='copy-share'){copy(location.href);return}if(key==='copy-domain'){copy('https://51sptv.com');return}
  if(key==='plan'){state.plan=Number(d.index);if(!walletBonus())state.coupon='';render(true);return}if(key==='payment'){state.pay=d.value;render(true);return}if(key==='recharge'){recharge();return}if(key==='confirm-recharge'){confirmRecharge();return}
  if(key==='read-message'||key==='read-all'){if(key==='read-all'){state.readMessages=messageIds.slice();save('readMessages',state.readMessages);toast('全部消息已标为已读')}else markRead(Number(d.index));render(true);return}
  if(key==='clear-history'){confirmClear('history','清空浏览历史');return}if(key==='manage-favorites'){resetExperience();redrawFavorites();confirmClear('favorites','清空收藏');return}if(key==='confirm-clear'){clearRecords(d.key);closeModal();render(true);toast('已清空');return}if(key==='delete-history'){removeRecord('history',d.id);render(true);return}
@@ -3319,19 +3366,114 @@ function articleTopics(p){
     <div class="article-tags">${chips([...topics],'topic-chip')}<div class="tag-meta">${chips(meta,'meta-chip')}</div></div>
   </section>`;
 }
+// A supplied attribution example belongs only to this demo post.
+const sourceExamples=new Map([[60,{
+  title:'梦琳新娘秀禾战袍前夜偷情做爱视频 胸部翘臀随便把玩 肉色丝袜被反复摩挲 这还是那个纯洁的妻子吗',
+  url:'https://51sptv.com/archives/205561/'
+}]]);
+function publicPostUrl(p){
+  const root=location.protocol==='file:'?'https://d1999-zx.github.io/51-video-v2/web-h5/index.html':location.origin+location.pathname;
+  return root+href('detail',{id:p.id});
+}
+function postCopyright(p){
+  const source=sourceExamples.get(p.id)||{title:p.detailTitle||p.title,url:p.originalUrl||publicPostUrl(p)};
+  return `<div class="copyright"><p>该文章由51视频网发布，转载请注明来源并附上原文链接：<a class="brand" href="${esc(source.url)}" target="_blank" rel="noopener noreferrer">${esc(source.title)}</a></p>
+    <p><strong>版权声明：</strong>本文著作权归51视频网所有，任何媒体、网站或个人未经授权不得复制、转载、摘编或以其他方式使用，否则将依法追究其法律责任。</p></div>`;
+}
+const officialEmail='51shipinw@gmail.com';
+const groupInvite='https://www.zydjznect.cc/t/wk2e0n';
+// Set this to an official QR image when available. The demo only encodes a plain-text notice.
+const wechatImage='';
+const contactCodes={"qq":{"size":29,"path":"M0 0h7v1h-7zM9 0h1v1h-1zM12 0h1v1h-1zM15 0h2v1h-2zM18 0h3v1h-3zM22 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM9 1h3v1h-3zM17 1h2v1h-2zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM8 2h5v1h-5zM14 2h1v1h-1zM16 2h1v1h-1zM19 2h2v1h-2zM22 2h1v1h-1zM24 2h3v1h-3zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h1v1h-1zM12 3h1v1h-1zM16 3h2v1h-2zM19 3h1v1h-1zM22 3h1v1h-1zM24 3h3v1h-3zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h1v1h-1zM13 4h3v1h-3zM18 4h2v1h-2zM22 4h1v1h-1zM24 4h3v1h-3zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM10 5h1v1h-1zM12 5h7v1h-7zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h7v1h-7zM8 7h2v1h-2zM13 7h1v1h-1zM15 7h1v1h-1zM20 7h1v1h-1zM0 8h1v1h-1zM2 8h5v1h-5zM9 8h1v1h-1zM12 8h1v1h-1zM14 8h2v1h-2zM17 8h2v1h-2zM20 8h1v1h-1zM22 8h5v1h-5zM1 9h3v1h-3zM7 9h1v1h-1zM9 9h1v1h-1zM11 9h1v1h-1zM15 9h6v1h-6zM22 9h3v1h-3zM28 9h1v1h-1zM0 10h2v1h-2zM4 10h1v1h-1zM6 10h1v1h-1zM11 10h2v1h-2zM17 10h1v1h-1zM20 10h3v1h-3zM0 11h1v1h-1zM2 11h2v1h-2zM7 11h1v1h-1zM10 11h1v1h-1zM12 11h1v1h-1zM14 11h1v1h-1zM16 11h1v1h-1zM19 11h1v1h-1zM21 11h3v1h-3zM25 11h1v1h-1zM27 11h1v1h-1zM1 12h1v1h-1zM4 12h3v1h-3zM9 12h2v1h-2zM17 12h1v1h-1zM25 12h2v1h-2zM0 13h2v1h-2zM4 13h1v1h-1zM7 13h1v1h-1zM9 13h2v1h-2zM13 13h3v1h-3zM19 13h2v1h-2zM22 13h1v1h-1zM24 13h1v1h-1zM28 13h1v1h-1zM1 14h3v1h-3zM5 14h2v1h-2zM9 14h1v1h-1zM11 14h5v1h-5zM20 14h4v1h-4zM25 14h2v1h-2zM0 15h4v1h-4zM10 15h1v1h-1zM13 15h1v1h-1zM16 15h1v1h-1zM18 15h1v1h-1zM20 15h1v1h-1zM23 15h2v1h-2zM27 15h1v1h-1zM4 16h3v1h-3zM10 16h1v1h-1zM14 16h1v1h-1zM17 16h2v1h-2zM23 16h1v1h-1zM25 16h2v1h-2zM0 17h1v1h-1zM2 17h2v1h-2zM9 17h1v1h-1zM11 17h1v1h-1zM16 17h9v1h-9zM26 17h1v1h-1zM28 17h1v1h-1zM0 18h1v1h-1zM5 18h2v1h-2zM8 18h1v1h-1zM12 18h1v1h-1zM15 18h1v1h-1zM17 18h1v1h-1zM23 18h1v1h-1zM26 18h1v1h-1zM0 19h1v1h-1zM2 19h1v1h-1zM4 19h2v1h-2zM7 19h6v1h-6zM14 19h2v1h-2zM19 19h3v1h-3zM23 19h2v1h-2zM27 19h1v1h-1zM0 20h1v1h-1zM3 20h1v1h-1zM5 20h3v1h-3zM10 20h3v1h-3zM15 20h3v1h-3zM19 20h6v1h-6zM26 20h3v1h-3zM8 21h3v1h-3zM13 21h2v1h-2zM20 21h1v1h-1zM24 21h5v1h-5zM0 22h7v1h-7zM10 22h2v1h-2zM13 22h5v1h-5zM19 22h2v1h-2zM22 22h1v1h-1zM24 22h3v1h-3zM0 23h1v1h-1zM6 23h1v1h-1zM8 23h1v1h-1zM13 23h1v1h-1zM15 23h2v1h-2zM19 23h2v1h-2zM24 23h1v1h-1zM0 24h1v1h-1zM2 24h3v1h-3zM6 24h1v1h-1zM8 24h3v1h-3zM14 24h2v1h-2zM17 24h1v1h-1zM20 24h5v1h-5zM26 24h2v1h-2zM0 25h1v1h-1zM2 25h3v1h-3zM6 25h1v1h-1zM8 25h2v1h-2zM11 25h2v1h-2zM16 25h3v1h-3zM20 25h1v1h-1zM23 25h1v1h-1zM25 25h4v1h-4zM0 26h1v1h-1zM2 26h3v1h-3zM6 26h1v1h-1zM8 26h1v1h-1zM10 26h1v1h-1zM13 26h1v1h-1zM15 26h1v1h-1zM17 26h2v1h-2zM20 26h8v1h-8zM0 27h1v1h-1zM6 27h1v1h-1zM9 27h1v1h-1zM12 27h1v1h-1zM14 27h1v1h-1zM19 27h5v1h-5zM25 27h1v1h-1zM27 27h1v1h-1zM0 28h7v1h-7zM8 28h2v1h-2zM11 28h1v1h-1zM14 28h6v1h-6zM21 28h6v1h-6z"},"wechat":{"size":33,"path":"M0 0h7v1h-7zM11 0h2v1h-2zM16 0h1v1h-1zM18 0h2v1h-2zM21 0h1v1h-1zM26 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM9 1h3v1h-3zM15 1h2v1h-2zM18 1h1v1h-1zM21 1h1v1h-1zM26 1h1v1h-1zM32 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM8 2h4v1h-4zM14 2h1v1h-1zM16 2h1v1h-1zM19 2h4v1h-4zM26 2h1v1h-1zM28 2h3v1h-3zM32 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h4v1h-4zM15 3h1v1h-1zM18 3h2v1h-2zM21 3h1v1h-1zM24 3h1v1h-1zM26 3h1v1h-1zM28 3h3v1h-3zM32 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h1v1h-1zM10 4h2v1h-2zM14 4h3v1h-3zM20 4h1v1h-1zM22 4h1v1h-1zM26 4h1v1h-1zM28 4h3v1h-3zM32 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h4v1h-4zM14 5h1v1h-1zM18 5h2v1h-2zM21 5h4v1h-4zM26 5h1v1h-1zM32 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h7v1h-7zM8 7h1v1h-1zM10 7h3v1h-3zM14 7h1v1h-1zM16 7h1v1h-1zM18 7h6v1h-6zM0 8h1v1h-1zM2 8h5v1h-5zM9 8h4v1h-4zM14 8h1v1h-1zM16 8h1v1h-1zM19 8h1v1h-1zM21 8h4v1h-4zM26 8h5v1h-5zM7 9h2v1h-2zM13 9h1v1h-1zM15 9h5v1h-5zM30 9h3v1h-3zM1 10h6v1h-6zM10 10h2v1h-2zM13 10h3v1h-3zM17 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h3v1h-3zM29 10h3v1h-3zM3 11h1v1h-1zM8 11h2v1h-2zM11 11h1v1h-1zM13 11h1v1h-1zM15 11h1v1h-1zM17 11h2v1h-2zM25 11h2v1h-2zM30 11h2v1h-2zM1 12h2v1h-2zM4 12h4v1h-4zM10 12h1v1h-1zM14 12h3v1h-3zM19 12h4v1h-4zM24 12h2v1h-2zM27 12h2v1h-2zM0 13h2v1h-2zM3 13h1v1h-1zM5 13h1v1h-1zM8 13h2v1h-2zM12 13h1v1h-1zM15 13h1v1h-1zM17 13h2v1h-2zM24 13h3v1h-3zM29 13h4v1h-4zM1 14h6v1h-6zM8 14h4v1h-4zM14 14h4v1h-4zM20 14h1v1h-1zM22 14h1v1h-1zM24 14h3v1h-3zM28 14h1v1h-1zM30 14h1v1h-1zM0 15h1v1h-1zM5 15h1v1h-1zM7 15h2v1h-2zM10 15h2v1h-2zM13 15h3v1h-3zM18 15h1v1h-1zM21 15h3v1h-3zM25 15h3v1h-3zM30 15h2v1h-2zM0 16h1v1h-1zM2 16h2v1h-2zM5 16h5v1h-5zM14 16h2v1h-2zM17 16h1v1h-1zM20 16h1v1h-1zM23 16h2v1h-2zM27 16h1v1h-1zM31 16h1v1h-1zM1 17h5v1h-5zM7 17h1v1h-1zM13 17h1v1h-1zM18 17h1v1h-1zM20 17h2v1h-2zM26 17h1v1h-1zM30 17h1v1h-1zM32 17h1v1h-1zM0 18h2v1h-2zM5 18h6v1h-6zM15 18h2v1h-2zM18 18h1v1h-1zM21 18h1v1h-1zM24 18h2v1h-2zM27 18h1v1h-1zM30 18h2v1h-2zM0 19h1v1h-1zM5 19h1v1h-1zM7 19h3v1h-3zM12 19h1v1h-1zM14 19h2v1h-2zM20 19h3v1h-3zM24 19h2v1h-2zM29 19h2v1h-2zM2 20h2v1h-2zM5 20h5v1h-5zM12 20h1v1h-1zM15 20h1v1h-1zM18 20h2v1h-2zM21 20h1v1h-1zM24 20h2v1h-2zM27 20h4v1h-4zM32 20h1v1h-1zM0 21h1v1h-1zM4 21h1v1h-1zM7 21h1v1h-1zM10 21h3v1h-3zM15 21h3v1h-3zM20 21h5v1h-5zM26 21h1v1h-1zM30 21h3v1h-3zM0 22h1v1h-1zM3 22h1v1h-1zM5 22h3v1h-3zM11 22h1v1h-1zM13 22h2v1h-2zM17 22h1v1h-1zM19 22h1v1h-1zM21 22h1v1h-1zM24 22h1v1h-1zM28 22h1v1h-1zM30 22h1v1h-1zM0 23h1v1h-1zM4 23h2v1h-2zM10 23h3v1h-3zM16 23h1v1h-1zM19 23h3v1h-3zM27 23h1v1h-1zM29 23h4v1h-4zM0 24h1v1h-1zM6 24h3v1h-3zM11 24h2v1h-2zM17 24h1v1h-1zM19 24h1v1h-1zM21 24h2v1h-2zM24 24h5v1h-5zM32 24h1v1h-1zM8 25h2v1h-2zM12 25h3v1h-3zM16 25h2v1h-2zM20 25h1v1h-1zM24 25h1v1h-1zM28 25h3v1h-3zM32 25h1v1h-1zM0 26h7v1h-7zM12 26h2v1h-2zM15 26h1v1h-1zM17 26h1v1h-1zM22 26h3v1h-3zM26 26h1v1h-1zM28 26h1v1h-1zM31 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM8 27h1v1h-1zM11 27h1v1h-1zM15 27h1v1h-1zM17 27h4v1h-4zM24 27h1v1h-1zM28 27h5v1h-5zM0 28h1v1h-1zM2 28h3v1h-3zM6 28h1v1h-1zM8 28h3v1h-3zM13 28h4v1h-4zM19 28h4v1h-4zM24 28h5v1h-5zM30 28h1v1h-1zM0 29h1v1h-1zM2 29h3v1h-3zM6 29h1v1h-1zM8 29h2v1h-2zM12 29h4v1h-4zM18 29h1v1h-1zM23 29h2v1h-2zM27 29h1v1h-1zM30 29h1v1h-1zM32 29h1v1h-1zM0 30h1v1h-1zM2 30h3v1h-3zM6 30h1v1h-1zM8 30h1v1h-1zM11 30h1v1h-1zM13 30h4v1h-4zM20 30h1v1h-1zM22 30h2v1h-2zM26 30h1v1h-1zM29 30h2v1h-2zM0 31h1v1h-1zM6 31h1v1h-1zM9 31h3v1h-3zM13 31h1v1h-1zM15 31h1v1h-1zM18 31h1v1h-1zM21 31h3v1h-3zM25 31h2v1h-2zM29 31h2v1h-2zM0 32h7v1h-7zM8 32h1v1h-1zM11 32h1v1h-1zM14 32h2v1h-2zM17 32h2v1h-2zM21 32h4v1h-4zM26 32h3v1h-3zM31 32h1v1h-1z"}};
+function contactPage(){
+  const qq=q.get('type')==='qq',demo=!qq&&!wechatImage;
+  const title=qq?'官方 QQ 群':'官方微信',label=demo?'微信演示二维码':title+'二维码';
+  const data=contactCodes[qq?'qq':'wechat'];
+  const image=!qq&&wechatImage?`<img src="${esc(wechatImage)}" alt="${label}">`:
+    `<svg role="img" aria-label="${label}" viewBox="-4 -4 ${data.size+8} ${data.size+8}" shape-rendering="crispEdges"><path fill="#122925" d="${data.path}"/></svg>`;
+  return `<main class="main contact-main"><section class="panel contact-card">
+    <h1>${title}</h1>${demo?'<strong class="demo-qr">演示二维码 · 无法添加好友</strong>':''}
+    <div class="contact-code">${image}</div>
+    <p>${qq?'用手机扫码，或直接打开群邀请链接。':demo?'此码仅用于预览。如需联系，请使用下方邮箱。':'使用微信扫一扫，查看官方微信。'}</p>
+    ${qq?`<a class="btn" target="_blank" rel="noopener noreferrer" href="${groupInvite}">打开群邀请</a>`:`<a class="brand" href="mailto:${officialEmail}">${officialEmail}</a>`}
+    ${action('back','返回上一页','btn white')}</section></main>`;
+}
+function postNotice(p){
+  const line=(label,text,cta)=>`<div class="notice-line"><span>${label}</span><span class="muted">${text}</span>${cta}</div>`;
+  return `<div class="notice-box"><h3>官方公告 · 记得收藏回家的路</h3>
+    ${line('最新地址','https://51sptv.com','<a class="btn soft" href="https://51sptv.com" target="_blank" rel="noopener noreferrer">访问地址 →</a>')}
+    ${line('永久地址','https://51sptv.com',action('copy-domain','复制地址 →','btn soft'))}
+    ${line('邮件获取最新地址',`<a class="brand" href="mailto:${officialEmail}">${officialEmail}</a>`,action('ih-copy','复制邮箱 →','btn soft',`data-value="${officialEmail}"`))}
+    ${line('下载51视频APP','体验更多精彩内容',action('download','立即下载 →','btn'))}
+    ${line('官方微信',wechatImage?'微信扫码添加':'演示二维码',link('contact','查看微信 →','btn soft',{type:'wechat'}))}
+    ${line('官方QQ群','扫码加入群聊',link('contact','加入QQ群 →','btn soft',{type:'qq'}))}
+    ${postShareIcons(p)}</div>`;
+}
+function postShareIcons(p){
+  const url=encodeURIComponent(publicPostUrl(p)),title=encodeURIComponent(p.detailTitle||p.title);
+  const icons=[
+    ['更多分享','#607783','<circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/>','post-more'],
+    ['Facebook','#1877f2','<path d="M14 23v-9h3l.6-4H14V8c0-1.3.5-2 2-2h2V2c-1-.2-2-.3-3-.3-3.5 0-5.4 2.2-5.4 6V10H6v4h3.6v9z"/>','https://www.facebook.com/sharer/sharer.php?u='+url],
+    ['Telegram','#249edb','<path d="M2 10.6 21 3c1-.4 1.5.2 1.2 1.7l-3 15c-.3 1.4-1.1 1.5-2.1.8l-6-4.5 7-8c.4-.5.2-.7-.4-.3L8.2 14l-6-1.9c-1.2-.4-1.2-1 0-1.5z"/>','https://t.me/share/url?url='+url+'&text='+title],
+    ['微信','#11b759','<path d="M7 16 3 18l1-3C-3 9 3 3 9 3c4 0 7 2 8 5-6-1-10 3-9 8z"/><path d="M20 19l1 3-4-2c-10 1-11-11-1-11 7 0 10 6 4 10z"/><g fill="#11b759"><circle cx="6" cy="8" r="1.1"/><circle cx="12" cy="8" r="1.1"/><circle cx="14" cy="13" r="1"/><circle cx="19" cy="13" r="1"/></g>','post-wechat'],
+    ['X','#17191b','<path fill-rule="evenodd" d="M2 3h6.5l5 6.7L19.2 3H22l-7.2 8.3L22.3 21h-6.6l-5.4-7.1L4 21H1.4L9 12.2zm4 2 10.7 14h1.9L7.5 5z"/>','https://twitter.com/intent/tweet?url='+url+'&text='+title],
+    ['豆瓣','#279746','<path fill="none" stroke="white" stroke-width="2.1" d="M3 4h18M5 8h14v5H5zM7 15l2 4m8-4-2 4M2 20h20"/>','https://www.douban.com/share/service?href='+url+'&name='+title],
+    ['QQ空间','#eead17','<path d="M12 1l3.6 7 7.7 1.1-5.6 5.5 1.4 7.6-7.1-3.7-7 3.7 1.3-7.6L.7 9.1 8.5 8z"/><path fill="none" stroke="#eead17" stroke-width="1.8" d="M8 10h8l-8 5h8"/>','https://sns.qzone.qq.com/cgi-bin/qzshare/cgi_qzshare_onekey?url='+url+'&title='+title],
+    ['微博','#e74e38','<path d="M2 14Q3 10 8 7q5-3 4 2 8-3 6 3 6 4-2 8C7 24-1 19 2 14Z"/><ellipse cx="10.6" cy="15.5" rx="6.2" ry="4" fill="#e74e38"/><circle cx="9.5" cy="15.5" r="2"/><path d="M15 3q7 0 7 7m-7-3q3 0 3 3" stroke="white" stroke-width="2" fill="none"/>','https://service.weibo.com/share/share.php?url='+url+'&title='+title],
+    ['短信 SMS','#478be8','<path d="M3 4h18v14H9l-6 4z"/><path d="M6 9h12M6 13h9" stroke="#478be8" stroke-width="2"/>','sms:?body='+title+'%20'+url]
+  ];
+  return `<div class="post-share" role="group" aria-label="分享帖子">${icons.map(([name,color,paths,target])=>{
+    const attrs=`title="${name}" aria-label="${name}" style="background:${color}"`;
+    const svg=`<svg viewBox="0 0 24 24" fill="white" aria-hidden="true">${paths}</svg>`;
+    return target.startsWith('post-')?action(target,svg,'share-icon',attrs):`<a class="share-icon" ${attrs} href="${esc(target)}" ${target.startsWith('sms:')?'':'target="_blank" rel="noopener noreferrer"'}>${svg}</a>`;
+  }).join('')}</div>`;
+}
+function shareCurrentPost(wechat){
+  const p=currentPost(),url=publicPostUrl(p);
+  const fallback=()=>modal(wechat?'分享到微信':'分享帖子',`<p>${wechat?'复制链接后，打开微信粘贴给好友。':'将这篇帖子的链接发给朋友。'}</p>
+    <div class="share-url" tabindex="0">${esc(url)}</div>${action('copy-post','复制链接','btn full',`data-value="${esc(url)}"`)}`);
+  if(wechat||!navigator.share){fallback();return}
+  navigator.share({title:p.detailTitle||p.title,url}).catch(error=>{if(error.name!=='AbortError')fallback()});
+}
+function detailAuthor(p){
+  return link('author',avatar(p.author)+esc(p.author),'brand post-author',{name:p.author});
+}
+let relatedBatch=0;
+function workRow(v,index){
+  const popular=index!==undefined;
+  const stats=popular?'热度 '+v.heat.toFixed(1)+'万':esc(postedAt(v).trim());
+  return link('detail',`${popular?`<span class="brand">${index+1}</span>`:''}<img src="${v.cover}" alt="">
+    <div><b>${esc(v.title)}</b><small><span>${stats}</span><span>${fmt(totalComments(v))} 评论</span></small></div>`,'mini-work',{id:v.id});
+}
+function relatedRows(matches){
+  return matches.slice(relatedBatch*4,relatedBatch*4+4).map(v=>workRow(v)).join('');
+}
+function advanceRelated(){
+  const {related}=similarWorks(currentPost());
+  relatedBatch=(relatedBatch+1)%Math.max(1,Math.ceil(related.length/4));
+  $('#related-flow').innerHTML=relatedRows(related);
+  $('.batch-number').textContent=(relatedBatch+1)+' / '+Math.ceil(related.length/4);
+}
+function workPanels(p,popular,matches){
+  const mobile=state.mode==='h5',cls=mobile?'':'panel ',batches=Math.ceil(matches.length/4);
+  const more=link('author',mobile?'更多作品 →':'查看更多作品 →',mobile?'brand small':'btn soft compact',{name:p.author});
+  return `${popular.length?`<section class="${cls}popular-works"><div class="between"><h3>他的热门作品</h3>${mobile?more:''}</div>
+    ${popular.map(workRow).join('')}${mobile?'':more}</section>`:''}
+    ${batches?`<section class="${cls}related-works"><div class="between"><h3>相关推荐</h3>
+    ${batches>1?action('related-next','<span class="batch-number">'+(relatedBatch+1)+' / '+batches+'</span>换一批','brand change-batch','aria-label="换一批"'):''}</div>
+    <div id="related-flow" aria-live="polite">${relatedRows(matches)}</div></section>`:''}`;
+}
 function detail(){const p=currentPost(),isArticle=articleIds.has(p.id),city=p.id===1,figure=city?A.detailbody.img:p.cover,video=city?A.detailbody.img1:p.cover;
   const drama=dramaPicks.includes(p),daily=dailyDetail(),{related:matches,popular}=similarWorks(p);
-  const screening=()=>`${videoDemo.markup(video)}<h1>${esc(p.title)}</h1><div class="article-meta">${link('author',esc(p.author),'brand',{name:p.author})}<span>${p.heat.toFixed(1)}万热度</span></div><div class="article-copy"><p>${esc(p.summary)}</p></div>${pickPrompt()}${postAd(p.id)}`;
-  const standard=()=>`<h1>${esc(p.detailTitle||p.title)}</h1><div class="article-meta">${articleIds.has(p.id)?'<span class="chip">文章</span>':''}${link('author',p.author,'brand',{name:p.author})}${identity(p.author)}<time>${p.time}</time><span>2.8万阅读</span></div><div class="article-copy"><h3>${p.body[0]}</h3><p>${p.body[1]}</p><p>${p.body[2]}</p></div>${postAd(p.id)}<figure class="article-figure">${action('image',`<img src="${figure}" alt="${esc(p.summary)}">`,'',`data-src="${figure}" aria-label="放大正文图片" style="padding:0;width:100%"`)}<figcaption>图 / ${city?'城市夜色与街角光影':'原创内容精选'}，示例图片</figcaption></figure><div class="article-copy"><p>${isArticle?esc(p.afterword):city?'从远景的城市轮廓，到近处的一束暖光，画面中的每一个转场，都在回应同一个问题：我们熟悉的地方，是否还有从未认真看过的一面？点击下方视频，跟随镜头完整走过这段夜行路线。':'每一个值得记录的瞬间，都有属于它的故事。点击下方视频，继续探索镜头背后的创作过程。'}</p></div>${isArticle?'':videoDemo.markup(video)}${articleTopics(p)}`;
-  return `<main class="main detail-main"><div class="breadcrumb">${drama?pickReturn('‹ AI短剧'):(daily?link('category','‹ 每日推荐','brand',{name:'每日推荐'}):link('home','首页'))+' &gt; '+link('category',p.category.split('·')[0],'',{name:p.category.split('·')[0]})+' &gt; '+esc(p.category.split('·')[1])}</div><article class="panel article">${drama?screening():standard()}${state.mode==='h5'?mobileRelated(p,popular,matches):''}<div class="adjacent">${adjacentLinks(p,daily)}</div><div class="copyright"><strong>版权声明</strong>本文内容由作者发布，版权归原作者所有。未经授权请勿转载或用于商业用途。如涉及权利问题，请通过官方渠道联系处理。</div><div class="notice-box"><h3>官方公告 · 记得收藏回家的路</h3>${[['最新地址','https://51sptv.com','访问地址 →'],['永久地址','https://51sptv.com','复制地址 →'],['邮件获取最新地址','官方邮箱待配置','邮件获取 →'],['下载51视频APP','体验更多精彩内容','立即下载 →'],['官方微信','官方微信入口','查看微信 →'],['官方QQ群','官方QQ群入口','加入QQ群 →']].map(([t,d,b],i)=>`<div class="notice-line"><span>${t}</span><span class="muted">${d}</span>${action(i===1?'copy-domain':i===3?'download':'service',b,'btn '+(i===3?'':'soft'),`data-label="${t}"`)}</div>`).join('')}</div>${state.mode==='h5'?authorMini(p):''}</article>${comments(p)}<aside class="detail-actions" aria-label="帖子互动">${actionButtons(p)}</aside><aside class="detail-side">${authorMini(p)}${popular.length?`<div class="panel"><h3>他的热门作品</h3>${popular.map((w,i)=>link('detail',`<span class="brand">${i+1}</span><img src="${w.cover}" alt=""><div><b>${w.title}</b><small>热度 ${w.heat.toFixed(1)}万</small></div>`,'mini-work',{id:w.id})).join('')}${link('author','查看更多作品 →','btn soft compact',{name:p.author})}</div>`:''}<div class="panel related-works"><h3>相关推荐</h3>${matches.slice(0,3).map(v=>link('detail',`<img src="${v.cover}" alt=""><div><b>${v.title}</b><small>${esc(v.why)}</small></div>`,'mini-work',{id:v.id})).join('')}</div></aside></main>`;}
+  const screening=()=>`${videoDemo.markup(video)}<h1>${esc(p.title)}</h1><div class="article-meta">${detailAuthor(p)}<span>${p.heat.toFixed(1)}万热度</span></div><div class="article-copy"><p>${esc(p.summary)}</p></div>${pickPrompt()}`;
+  const standard=()=>`<h1>${esc(p.detailTitle||p.title)}</h1><div class="article-meta">${articleIds.has(p.id)?'<span class="chip">文章</span>':''}${detailAuthor(p)}${identity(p.author)}<time>${p.time}</time><span>2.8万阅读</span></div><div class="article-copy"><h3>${p.body[0]}</h3><p>${p.body[1]}</p><p>${p.body[2]}</p></div><figure class="article-figure">${action('image',`<img src="${figure}" alt="${esc(p.summary)}">`,'',`data-src="${figure}" aria-label="放大正文图片" style="padding:0;width:100%"`)}<figcaption>图 / ${city?'城市夜色与街角光影':'原创内容精选'}，示例图片</figcaption></figure><div class="article-copy"><p>${isArticle?esc(p.afterword):city?'从远景的城市轮廓，到近处的一束暖光，画面中的每一个转场，都在回应同一个问题：我们熟悉的地方，是否还有从未认真看过的一面？点击下方视频，跟随镜头完整走过这段夜行路线。':'每一个值得记录的瞬间，都有属于它的故事。点击下方视频，继续探索镜头背后的创作过程。'}</p></div>${isArticle?'':videoDemo.markup(video)}${articleTopics(p)}`;
+  return `<main class="main detail-main"><div class="breadcrumb">${drama?pickReturn('‹ AI短剧'):(daily?link('category','‹ 每日推荐','brand',{name:'每日推荐'}):link('home','首页'))+' &gt; '+link('category',p.category.split('·')[0],'',{name:p.category.split('·')[0]})+' &gt; '+esc(p.category.split('·')[1])}</div><article class="panel article">${postLead(p)}${drama?screening():standard()}${state.mode==='h5'?`<section class="mobile-related">${workPanels(p,popular,matches)}</section>`:''}<div class="adjacent">${adjacentLinks(p,daily)}</div>
+    ${postCopyright(p)}${postNotice(p)}
+    ${state.mode==='h5'?authorMini(p):''}</article>${comments(p)}
+    <aside class="detail-actions" aria-label="帖子互动">${actionButtons(p)}</aside>
+    ${state.mode==='web'?`<aside class="detail-side">${authorMini(p)}${workPanels(p,popular,matches)}</aside>`:''}</main>`;}
 function authorMini(p){
   return `<div class="panel author-mini">${link('author',avatar(p.author)+'<h3>'+esc(p.author)+'</h3>','',{name:p.author})}${identity(p.author)}<p>${esc(profileDetails(p.author,worksBy(p.author))[0])}</p></div>`;
-}
-function mobileRelated(p,popular,matches){
-  const item=v=>link('detail',`<img src="${v.cover}" alt=""><strong>${v.title}</strong><small>${v.why?esc(v.why):'热度 '+v.heat.toFixed(1)+'万'}</small>`,'carousel-card',{id:v.id});
-  return `<section class="mobile-related">${popular.length?`<div class="between"><h3>他的热门作品</h3>${link('author','更多作品 →','brand small',{name:p.author})}</div>
-    <div class="carousel" aria-label="作者热门作品">${popular.map(item).join('')}</div>`:''}<div class="between"><h3>相关推荐</h3><div class="row">${action('carousel-prev','←','carousel-arrow','aria-label="向左查看推荐"')}${action('carousel-next','→','carousel-arrow','aria-label="向右查看推荐"')}</div></div>
-    <div class="carousel" id="related-flow" aria-label="相似作品推荐">${matches.map(item).join('')}</div></section>`;
 }
 // Profile and recommendation cards use the same counters and actual collection.
 const demoAudience=new Map([
@@ -4087,9 +4229,9 @@ const eventHub=(()=>{
 'use strict';
 // Official information pages share site navigation and work without a network connection.
 const infoHub=(()=>{
-  const recovery='51shipinw@gmail.com', lineMail='51sp1@proton.me';
+  const recovery=officialEmail, lineMail='51sp1@proton.me';
   const lines=['line65c61fad.umnlirntc.cc','line14298d4a.umnlirntc.cc','line04db8a24.umnlirntc.cc','d1mpo7hcskrpu0.cloudfront.net'];
-  const channels={'官方推特':'https://x.com/eubiaprado','官方 QQ 群':'https://www.zydjznect.cc/t/wk2e0n','TG 频道 1':'https://telegram.me/https_51sp1_com','TG 频道 2':'https://telegram.me/shipin51_11','官方 TG 群':'https://telegram.me/cg52_app'};
+  const channels={'官方推特':'https://x.com/eubiaprado','官方 QQ 群':groupInvite,'TG 频道 1':'https://telegram.me/https_51sp1_com','TG 频道 2':'https://telegram.me/shipin51_11','官方 TG 群':'https://telegram.me/cg52_app'};
   const business='https://telegram.me/niuniu3323';
   const pages={'官方活动':eventHub.page,'回家的路':homeway,'最新地址':latest,'关于我们':about,'加入我们':careers,'求瓜投稿':contribute};
   const active=()=>route==='category'&&q.get('name')==='官方信息'&&Object.hasOwn(pages,q.get('sub'));
@@ -4166,9 +4308,17 @@ const infoHub=(()=>{
     const lang=`<div class="ih-tabs" aria-label="语言 / Language">${go('关于我们','中文',en?'':'selected')}${go('关于我们','English',en?'selected':'',{lang:'en'})}</div>`;
     return `<div lang="${en?'en':'zh-CN'}">${hero(t('关于我们','About 51 Video'),t('51视频，关注娱乐资讯与网络热点。','Entertainment news and trending stories from across the web.'),'CirclePlay',lang)}
       ${split(box(t('我们做什么','What we do'),`<p>${t('每天，我们从微博、小红书、抖音等公开平台梳理热门话题，追踪创作者和明星动态，把零散的消息整理成有时间线、有出处的故事。','Every day, we review public posts on Weibo, Xiaohongshu and Douyin. We bring together updates about creators and celebrities, with context, sources and a timeline.')}</p><div class="ih-topics">${sections.map(([key,zh,eng,desc,caption,sub])=>link('category',`${glyph(key)}<b>${t(zh,eng)}</b><span>${t(desc,caption)}</span>${glyph('ChevronRight')}`,'ih-topic',sub==='每日推荐'?{name:sub}:{name:'热点资讯',sub})).join('')}</div>`)+
-      box(t('编辑原则','Our approach'),`<p>${t('我们希望评论有观点，叙事保持中立。优先引用公开来源，区分事实与猜测。娱乐之余，也请理性讨论，尊重当事人。','We keep reporting neutral and commentary candid. We use public sources, distinguish facts from speculation and encourage respectful discussion.')}</p>`),
+      box(t('如何找到感兴趣的内容','Find stories that interest you'),
+        entry('TrendingUp',t('看当下的变化','See what’s changing'),t('实时热点按最近一小时的互动更新。想看一段时间内持续受关注的作品，可以切换日榜、周榜和月榜。','Live topics reflect activity in the past hour. Daily, weekly and monthly charts show which stories hold readers’ attention over time.'),
+          link('search',t('实时热点','Live topics'),'ih-quiet',{trends:1})+link('ranking',t('查看榜单','Charts'),'ih-quiet'))+
+        entry('Bookmark',t('顺着话题继续看','Follow a topic'),t('从标签云进入感兴趣的话题，也可以搜索标题或作者。打开作者主页查看其他作品，收藏喜欢的帖子，稍后在个人中心找到它。','Choose a tag or search for a title or creator. Visit a creator’s page for more work, or save a post and find it later in your favorites.'),
+          link('tags',t('浏览标签','Browse tags'),'ih-quiet')+link('search',t('搜索','Search'),'ih-quiet')))+
+      box(t('编辑原则','Our approach'),`<p>${t('我们希望评论有观点，叙事保持中立。优先引用公开来源，区分事实与猜测。娱乐之余，也请理性讨论，尊重当事人。','We keep reporting neutral and commentary candid. We use public sources, distinguish facts from speculation and encourage respectful discussion.')}</p>`)+
+      box(t('投稿、更正与版权反馈','Submissions, corrections and rights'),
+        entry('PenLine',t('提供线索','Send a tip'),t('请说明时间、事件经过和可核对的出处。投稿前请遮盖私人联系方式、证件号码等敏感信息，确认你有权分享相关材料。','Include dates, a brief account and sources we can check. Remove private contact details and identification numbers, and share only material you have permission to provide.'),go('求瓜投稿',t('查看投稿方式','Submission guide'),'ih-quiet'))+
+        entry('Send',t('申请更正或移除内容','Request a correction or removal'),t('请附上帖子链接，指出具体段落或视频时间点，说明需要更正或移除的内容。如涉及作品授权，请提供原始出处和可联系的邮箱。','Send the post link, the paragraph or video timestamp and the change you are requesting. For rights concerns, include the original source and a contact email.'),mail(recovery,t('发送反馈','Email feedback'),t('内容更正与版权反馈','Correction or rights request'),'ih-quiet'))),
       box(t('联系我们','Contact us'),`<p>${t('商务合作、内容投稿或侵权反馈，请来信说明事项并附上相关链接。','For partnerships, submissions or copyright concerns, email us with the relevant links.')}</p><div class="ih-inbox"><strong>${recovery}</strong>${buttons(mail(recovery,t('写邮件','Email us'),'','ih-btn')+clip(recovery,t('复制','Copy')))}</div>`)+
-      `<div class="ih-box">${go('加入我们',glyph('Users')+t('加入我们','Careers')+glyph('ChevronRight'),'ih-more')}${go('求瓜投稿',glyph('PenLine')+t('求瓜投稿','Submit a story')+glyph('ChevronRight'),'ih-more')}</div>`)}</div>`;
+      `<div class="ih-box">${go('回家的路',glyph('Bookmark')+t('找回访问地址','Find our website')+glyph('ChevronRight'),'ih-more')}${go('加入我们',glyph('Users')+t('加入我们','Careers')+glyph('ChevronRight'),'ih-more')}${go('求瓜投稿',glyph('PenLine')+t('求瓜投稿','Submit a story')+glyph('ChevronRight'),'ih-more')}</div>`)}</div>`;
   }
   const recruiters=[['yanyan993','yanyan302108@gmail.com'],['sunyingsha69','haleejame77@gmail.com'],['tianyuhe2026','huibing72629@gmail.com']];
   const jobs=[
@@ -5544,23 +5694,41 @@ function dailyDetail(){
   if(route!=='detail'||q.get('from')!=='daily')return false;
   const p=currentPost();return !!p&&editorPicks().some(v=>v.id===p.id);
 }
+// Append demo works after the catalog so existing bookmarks keep their IDs.
+for(const [author,titles] of [
+  ['落日放映室',['胶片放映机里的最后一场夏天']],
+  ['山野来客',['雾散以后，山脊上亮起第一束光']],
+  ['晚风剧场',['散场后，舞台灯光师留下的一段独白']],
+  ['星河漫游者',['从一张草图到云上小镇','月球邮局的第一封来信','雨中的星际列车','海底城市的清晨']]
+]){
+  const sample=worksBy(author)[0];
+  titles.forEach((title,i)=>{
+    const summary=title+'。一起回看镜头里的光线、声音和故事。';
+    POSTS.push({id:POSTS.length,author,title,summary,category:sample.category,topics:[...sample.topics],
+      cover:art[(POSTS.length+i)%art.length],time:'12-0'+(7-i)+' 19:20',heat:12.8-i,comments:28-i,
+      body:[title,summary,'从构图到最后的画面，哪一处细节给你留下了最深的印象？']});
+  });
+}
 function similarWorks(p){
   const tags=new Set(p.topics),channel=p.category.split('·')[0];
-  // Related edits of the same footage should not fill the rail with duplicate titles.
   const baseTitle=v=>series.some(label=>v.title.startsWith(label+'｜'))?v.title.slice(v.title.indexOf('｜')+1):v.title;
-  const sameStory=v=>baseTitle(v)===baseTitle(p);
-  const scored=POSTS.filter(v=>v.id!==p.id&&!sameStory(v)).map(v=>{
-    const common=(v.topics||[]).filter(t=>tags.has(t));
-    const category=v.category===p.category?2:v.category.split('·')[0]===channel?1:0;
-    return {v,common,category};
-  }).sort((a,b)=>b.common.length-a.common.length||b.category-a.category||b.v.heat-a.v.heat);
-  const seen=new Set();
-  const related=scored.filter(({v})=>{
-    const key=baseTitle(v);
-    if(seen.has(key))return false;seen.add(key);return true;
-  }).slice(0,6).map(({v,common,category})=>({...v,why:common.length?'# '+common[0]:category?'同分类 · '+channel:'热门推荐'}));
-  const popular=worksBy(p.author).filter(v=>v.id!==p.id&&!sameStory(v)&&!related.some(r=>r.id===v.id)).sort((a,b)=>b.heat-a.heat).slice(0,5);
-  return {related,popular};
+  const seen=new Set([baseTitle(p)]);
+  function uniqueTop(list,limit){
+    const rows=[];
+    for(const v of list){
+      const key=baseTitle(v);
+      if(seen.has(key))continue;
+      seen.add(key);rows.push(v);
+      if(rows.length===limit)break;
+    }
+    return rows;
+  }
+  const popular=uniqueTop(worksBy(p.author).sort((a,b)=>b.heat-a.heat||a.id-b.id),5);
+  const scored=POSTS.filter(v=>v.id!==p.id&&!seen.has(baseTitle(v))).map(v=>({
+    v,common:(v.topics||[]).filter(t=>tags.has(t)).length,
+    category:v.category===p.category?2:v.category.split('·')[0]===channel?1:0
+  })).sort((a,b)=>b.common-a.common||b.category-a.category||b.v.heat-a.v.heat||a.v.id-b.v.id);
+  return {popular,related:uniqueTop(scored.map(row=>row.v),20)};
 }
 function adjacentLinks(p,daily){
   const drama=dramaPicks.includes(p),list=daily?editorPicks():drama?dramaPicks:[],i=list.findIndex(v=>v.id===p.id);
@@ -6025,15 +6193,23 @@ function postAd(i,extra='feed-ad single-ad'){
   const p=portfolio[i%portfolio.length];
   return link('download',`<small>广告</small>${productMark(p)}<b>${p.name}</b><span>${p.tagline}</span><span class="promo-cta">了解详情 ${glyph('ChevronRight')}</span>`,'post-ad '+p.theme+' '+extra,{app:p.name});
 }
-const iconSponsors=[['51视频','51嗨聊','51吃瓜','光影相机','每日听书','星河电台','乐动现场','旅途日记','漫读时光','好片推荐'],['轻松追剧','掌上画册','书海阅读','乐享音乐','同好圈子','城市探索','口袋相机','随心笔记','每日新知','热播影院']];
+const iconSponsors=[['51视频','51嗨聊','51吃瓜','光影相机','每日听书','星河电台','乐动现场','旅途日记','漫读时光','好片推荐'],['轻松追剧','掌上画册','书海阅读','乐享音乐','同好圈子','城市探索','口袋相机','随心笔记','每日新知','热播影院'],['光影日历','清风书屋','灵感手帐','旅行地图','今日影评','夜读故事','乐迷之家','漫游指南','热剧速递','城市漫步']];
+function stripAd(p){
+  return link('download',`<small>广告</small><strong>${p.name}</strong><span>${p.tagline}</span>`,'narrow-ad',{app:p.name});
+}
+function sponsorLink(label,content,cls){
+  return portfolio.some(p=>p.name===label)?link('download',content,cls,{app:label}):action('ad',content,cls,`data-brand="${esc(label)}"`);
+}
+function postLead(p){
+  const tiles=iconSponsors.flat().slice(0,24).map(name=>sponsorLink(name,esc(name),'name-sponsor')).join('');
+  return `<section class="post-lead" aria-label="推广广告">${stripAd(portfolio[p.id%portfolio.length])}
+    <div class="name-sponsors" aria-label="文字广告">${tiles}</div></section>`;
+}
 const showFooterAds=()=>!isOfficial()&&route!=='products'&&!(route==='category'&&q.get('name')==='精品导航');
 function footerAds(){
-  return `<section class="footer-ads" aria-label="页脚推广"><div class="ad-banners">${indices(10).map(i=>{
-    const p=portfolio[(i+1)%3];
-    return link('download',`<small>广告</small><strong>${p.name}</strong><span>${p.tagline}</span>`,'narrow-ad',{app:p.name});
-  }).join('')}</div>${iconSponsors.map(group=>`<section class="icon-sponsors"><h3>图标广告</h3><div>${group.map(label=>{
+  return `<section class="footer-ads" aria-label="页脚推广"><div class="ad-banners">${indices(10).map(i=>stripAd(portfolio[(i+1)%portfolio.length])).join('')}</div>${iconSponsors.map(group=>`<section class="icon-sponsors"><h3>图标广告</h3><div>${group.map(label=>{
     const content=`<span class="sponsor-square" aria-hidden="true">${label.startsWith('51')?label.slice(2,3):label[0]}</span><span class="sponsor-name">${label}</span>`;
-    return portfolio.some(p=>p.name===label)?link('download',content,'sponsor',{app:label}):action('ad',content,'sponsor',`data-brand="${label}"`);
+    return sponsorLink(label,content,'sponsor');
   }).join('')}</div></section>`).join('')}</section>`;
 }
 function appDownloadBanner(){
@@ -6041,7 +6217,7 @@ function appDownloadBanner(){
   return `<section class="app-download-banner" aria-label="下载 51 视频 App">${productMark(p)}<div class="download-banner-copy"><h2>下载51视频，体验更多精彩内容</h2><p>更多视频、互动和专属内容，打开 App 继续探索。</p></div>${link('download','立刻下载','btn download-banner-button',{app:'51视频',from:'home'})}</section>`;
 }
 
-const titles={tags:'标签云',discover:'发现',support:'在线客服',home:'首页',ranking:'热度榜单',detail:'帖子详情',author:'作者主页',community:'社区精选',discussion:'帖子详情',acg:'ACG',account:'个人中心',search:'搜索',book:'作品详情',reader:'阅读',products:'精品导航',download:'下载 App',notice:'官方公告'};
+const titles={contact:'联系官方',tags:'标签云',discover:'发现',support:'在线客服',home:'首页',ranking:'热度榜单',detail:'帖子详情',author:'作者主页',community:'社区精选',discussion:'帖子详情',acg:'ACG',account:'个人中心',search:'搜索',book:'作品详情',reader:'阅读',products:'精品导航',download:'下载 App',notice:'官方公告'};
 function pageLabel(){
   if(['category','acg'].includes(route)&&currentSelection())return selections[currentSelection()].name;
   if(route==='detail'&&currentSelection()==='drama')return '短剧详情';
@@ -6054,7 +6230,7 @@ function guestAccess(inDrawer=false){
   return `<div class="guest-access">${selfAvatar('account-circle')}${link('account',esc(myName()),'visitor-name')}${login}</div>`;
 }
 function header(){
-  const back=['support','detail','author','account','book','reader','discussion','notice','download','products'].includes(route);
+  const back=['contact','support','detail','author','account','book','reader','discussion','notice','download','products'].includes(route);
   const logo=link('home','<b>51</b><span>视频</span>','logo');
   const me=state.login?avatarAccess():guestAccess();
   const keyword=route==='search'?esc(q.get('q')||''):'';
@@ -6127,7 +6303,9 @@ function syncNavigation(){
     }
     const commentsRect=$('#comments')?.getBoundingClientRect(),bounds=$('#app-scroll').getBoundingClientRect();
     const video=$('#demo-player')?.getBoundingClientRect(),tools=$('#phone-tools').getBoundingClientRect();
-    $('#phone-tools').classList.toggle('over-player',!!video&&video.top<tools.bottom&&video.bottom>tools.top);
+    const overlaps=rect=>rect&&rect.top<tools.bottom&&rect.bottom>tools.top;
+    const overContent=route==='detail'&&[...document.querySelectorAll('.post-lead,.article>h1,.article-meta,.mobile-related,.notice-box,.copyright')].some(el=>overlaps(el.getBoundingClientRect()));
+    $('#phone-tools').classList.toggle('over-player',!!overlaps(video)||overContent);
     $('#phone-tools').classList.toggle('reading-comments',!!commentsRect&&commentsRect.top<bounds.bottom&&commentsRect.bottom>bounds.top);
     $('#phone-tools').classList.toggle('show',y>=threshold&&y<($('.footer-ads')?.offsetTop||Infinity)-$('#app-scroll').clientHeight+60);
   }
@@ -6162,7 +6340,7 @@ for(const [name,sections] of channelLists){
   }
   $('#page-jump').append(group);
 }
-const routeViews={tags:tagsPage,discover,support,home,category:home,ranking,detail,author,community:selectionList,discussion,acg:selectionList,account,search,book,reader,products,download,notice:official};
+const routeViews={contact:contactPage,tags:tagsPage,discover,support,home,category:home,ranking,detail,author,community:selectionList,discussion,acg:selectionList,account,search,book,reader,products,download,notice:official};
 const jumps={account:'account',detail:'detail?id=1',discussion:'discussion?id=c2',notice:'category?name=官方信息&sub=官方公告'};
 function render(preserve=false){
   hideHotTip();
@@ -6175,7 +6353,7 @@ function render(preserve=false){
   const app=$('#app');app.dataset.route=route;app.classList.toggle('has-bottom',phone&&article);
   const channel=phone&&homeChannel();
   const channels=channel?mobileNavigation(channel):'';
-  const pageTail=help||mobileAccount||adminMode?'':(showFooterAds()&&!missing?footerAds():'')+(phone&&route!=='download'?appDownloadBanner():'')+footer()+(phone?'':tools());
+  const pageTail=help||mobileAccount||adminMode||route==='contact'?'':(showFooterAds()&&!missing?footerAds():'')+(phone&&route!=='download'?appDownloadBanner():'')+footer()+(phone?'':tools());
   app.innerHTML=adminMode?trendAdminPage():header()+channels+(missing?missingPage(missing):(routeViews[route]||home)())+pageTail;
   if(phone){
     const active=$('.subnav-inner .active'),strip=active?.parentElement;
@@ -6184,14 +6362,15 @@ function render(preserve=false){
     }
   }
   $('#phone-bar').innerHTML=!adminMode&&article&&phone?`<nav class="phone-actions" aria-label="帖子互动">${actionButtons(currentPost())}</nav>`:'';
-  $('#phone-tools').innerHTML=!adminMode&&phone&&!help&&route!=='account'?tools(true):'';
-  if(!adminMode&&!help&&!mobileAccount)chatPromo.mount(phone);
+  $('#phone-tools').innerHTML=!adminMode&&phone&&!help&&route!=='account'&&route!=='contact'?tools(true):'';
+  if(!adminMode&&!help&&!mobileAccount&&route!=='contact')chatPromo.mount(phone);
   if(!phone&&!adminMode)bindRecentHistory();
   if(!missing&&['detail','discussion'].includes(route))restoreDraft();
   if(route==='account')syncAccountNav();
   if(help)scrollChat();
   $('#page-jump').value=route==='search'?(q.has('trends')?'search?trends=1':q.get('q')==='城柿夜航'?'search?q=城柿夜航':'search'):route==='account'&&q.get('tab')==='history'?'account?tab=history':route==='category'?(wall.active()||infoHub.active()?'category?name=官方信息&sub='+q.get('sub'):isOfficial()?jumps.notice:q.get('name')==='每日推荐'?'category?name=每日推荐':q.get('name')==='精品导航'?'products':'home'):jumps[route]||route;
   const quick=$('#page-jump');
+  if(route==='contact')quick.value='contact?type='+(q.get('type')==='qq'?'qq':'wechat');
   if(route==='category'&&channelLists.has(q.get('name'))){
     const name=q.get('name'),sub=q.get('sub');
     quick.value='category?name='+name+(channelLists.get(name).has(sub)?'&sub='+sub:'');
@@ -6247,7 +6426,7 @@ function returnFromPage(){
     const s=selections[currentSelection()];navigate(s.page,{...s.params,...pickPageParams()});return true;
   }
   if(route==='download'&&!history.state?.previous&&['ai','verify'].includes(q.get('from'))){navigate('account',{tab:q.get('from')});return true}
-  const defaults={tags:'home',support:'home',discussion:'community',notice:'category',author:isMember(q.get('name'))?'community':'home',detail:'home',download:q.get('from')||'home',products:'home',search:'home'};
+  const defaults={contact:'home',tags:'home',support:'home',discussion:'community',notice:'category',author:isMember(q.get('name'))?'community':'home',detail:'home',download:q.get('from')||'home',products:'home',search:'home'};
   if(!(route in defaults))return false;
   if(history.state?.previous)history.back();
   else navigate(['community','category','home','products'].includes(defaults[route])?defaults[route]:'home',route==='notice'?noticeParams:{});
