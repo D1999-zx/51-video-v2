@@ -249,6 +249,12 @@ body.h5 .app-download-banner .product-mark{width:46px;height:46px;border-radius:
 body.h5 .app-download-banner h2{font-size:14px;line-height:1.45}
 body.h5 .app-download-banner p{font-size:11px;line-height:1.5}
 body.h5 .app-download-banner .download-banner-button{padding:9px 10px;font-size:12px;border-radius:9px}
+/* The H5 app prompt stays pinned above the phone action bar while content scrolls behind it. */
+body.h5 #app:has(.app-download-banner){padding-bottom:calc(104px + env(safe-area-inset-bottom))}
+body.h5 .app-download-banner{position:absolute;left:8px;right:8px;bottom:8px;z-index:42;margin:0;width:auto}
+body.h5 #app.has-bottom .app-download-banner{bottom:calc(76px + env(safe-area-inset-bottom))}
+body.h5 #viewport:has(.app-download-banner) #phone-tools{bottom:calc(108px + env(safe-area-inset-bottom))}
+body.h5 #viewport:has(#app.has-bottom) #phone-tools{bottom:calc(176px + env(safe-area-inset-bottom))}
 body.h5 .narrow-ad{width:100%;min-width:0;height:36px;gap:8px}body.h5 .narrow-ad strong{font-size:13px}
 body.h5 :is(.discussion-main,.download-main,.official-main)>.breadcrumb{display:none}
 body.h5 .download-body p,body.h5 .app-benefits small,body.h5 .video-info h3{text-wrap:balance}
