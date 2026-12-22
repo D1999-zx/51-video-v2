@@ -1521,6 +1521,20 @@ body.h5 .member-directory .perk-vip{background:var(--perk-art) no-repeat right 3
 .vip-hero{color:#ffe6b9;background:var(--perk-art) right 5% center / min(37%,192px) auto no-repeat,radial-gradient(ellipse at 86% 8%,#b0a15c33,transparent 54%),radial-gradient(ellipse at 83% -32%,transparent 58%,#f7d99136 58.35%,transparent 58.7%,#fff3cd0d 68%,transparent 68.3%),linear-gradient(110deg,#142e2e,#245454)}
 .vip-hero h2{font-size:clamp(27px,7cqi,39px);font-weight:800;letter-spacing:.025em}.vip-hero h2 span{font-size:12px;line-height:1.5;background:#ffdfa61c;border:1px solid #ffe8bd55;border-radius:20px;padding:2px 8px;font-weight:500;letter-spacing:0}.vip-hero p,.vip-hero .perk-kicker{color:#fcf2dd}
 .reward-cycle,.reward-log,.vip-offers,.vip-notes{margin-top:22px}
+.account-app-link{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:none;padding:9px 15px;min-height:40px;border-radius:10px;white-space:nowrap;font-size:14px;line-height:1.45;font-weight:700;color:white;background:#007f70}
+.account-app-link .glyph{width:17px;height:17px}
+.account-app-link:hover{filter:brightness(1.07)}
+.vip-hero .account-app-link{align-self:flex-start;margin-top:14px;color:#47300b;background:linear-gradient(105deg,#fff1cd,#ffd487)}
+.vip-hero p,.vip-hero .perk-kicker{max-width:63%;overflow-wrap:anywhere}
+.community-app{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:20px;margin:20px 0;border-radius:16px;background:linear-gradient(108deg,#e0f7f0,#f3fbf8);color:#123e38;border:1px solid #cce9e2}
+.community-app .app-copy{flex:1 1 190px}
+.community-app h2{font-size:17px;line-height:1.5;margin:0 0 4px}
+.community-app p{font-size:13px;color:#456861;line-height:1.6;text-wrap:balance}
+.download-body h2{ text-wrap:balance }
+body.h5 .community-app{margin:0 0 20px;gap:12px;padding:16px}
+body.h5 .community-app .app-copy{flex-basis:100%}
+body.h5 .community-app .account-app-link{width:100%}
+body.h5 .account-app-link{font-size:13px;padding:9px 12px}
 .perk-text{color:var(--deep);display:inline-flex;gap:3px;align-items:center;padding:4px 0;font-size:13px}.perk-text .glyph,.vip-invite .glyph:last-child{width:15px;height:15px}
 .reward-page .reward-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(4px,1.4cqi,10px);margin:14px 0 18px}
 .reward-days li{background:#f5f7f8;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px 0;gap:9px;color:#4d636b;box-shadow:inset 0 0 0 1px #edf0f1;white-space:nowrap}
@@ -5062,6 +5076,8 @@ const membership=(()=>{
   const rewards=[10,15,20,25,30,40,60];
   const plans=[{name:'月卡',days:30,cost:980},{name:'永久卡',permanent:true,cost:8880}];
   const rechargeRate=0.1;
+  const benefits=[['checkin','签到翻倍','每日领双倍金币'],['TrendingUp','充值加赠',`额外赠送 ${rechargeRate*100}%`],['vip','会员标识','专属皇冠徽标']];
+  const benefitIcon=key=>iconPaths[key]?mark(key):glyph(key);
   const today=()=>beijingTime().slice(0,10);
   let displayedDate=today();
   // Recheck an open directory, wallet or rewards page at the China day boundary.
@@ -5154,11 +5170,11 @@ const membership=(()=>{
   function vipPage(){
     const {until,active,permanent}=status(),plan=plans[selected],enough=state.balance>=plan.cost;
     const choices=plans.map((item,index)=>action('vip-plan',`<strong>${item.name}</strong><span><b>${fmt(item.cost)}</b> 金币</span><small>${item.permanent?'一次开通，永久有效':item.days+' 天'}</small>`,'vip-plan',`data-index="${index}" aria-pressed="${selected===index}"`)).join('');
-    const benefits=[['checkin','签到翻倍','每日领双倍金币'],['TrendingUp','充值加赠',`额外赠送 ${rechargeRate*100}%`],['vip','会员标识','专属皇冠徽标']];
-    const perks=benefits.map(([key,title,sub])=>`<div>${iconPaths[key]?mark(key):glyph(key)}<strong>${title}</strong><small>${sub}</small></div>`).join('');
+    const perks=benefits.map(([key,title,sub])=>`<div>${benefitIcon(key)}<strong>${title}</strong><small>${sub}</small></div>`).join('');
     return `<div class="reward-page">
       <section class="perk-hero vip-hero"><div class="perk-kicker">${esc(myName())}</div><h2>51 VIP <span>${active?'已开通':until?'已到期':'未开通'}</span></h2>
-        <p>${permanent?'永久会员 · 长期享受全部权益':active?until+' 到期':until?'已于 '+until+' 到期':'开通会员，享受专属权益'}</p></section>
+        <p>${permanent?'永久会员 · 长期享受全部权益':active?until+' 到期':until?'已于 '+until+' 到期':'开通会员，体验更多精彩内容'}</p>
+        ${accountAppLink('vip',active?'下载 App 享会员权益':'下载 App 开通会员')}</section>
       <div class="perk-benefits">${perks}</div>
       <section class="vip-offers"><div class="between"><h3>${permanent?'我的永久卡':'选择会员套餐'}</h3>${toSection('orders','我的订单'+glyph('ChevronRight'),'perk-text')}</div>
         ${permanent?'<div class="vip-lifetime">'+glyph('BadgeCheck')+'永久有效，无需续费</div>':`<div class="vip-plans" role="group" aria-label="会员套餐">${choices}</div>
@@ -5200,7 +5216,7 @@ const membership=(()=>{
       case 'vip-confirm':confirm(b);break;
     }
   });
-  return {checkin,vipPage,shortcuts,mark,status,topUp,orderRow};
+  return {checkin,vipPage,shortcuts,mark,status,topUp,orderRow,benefits,benefitIcon};
 })();
 
 </script>
@@ -5277,9 +5293,14 @@ function purchases(){
   const kind=q.get('filter')||'all';
   return innerTabs(tabs)+items.filter(([key])=>kind==='all'||libraryEntry(key).kind===kind).map(([key,cost,date])=>workItem(key,`${date} 解锁 · ${cost} 金币`,key.startsWith('b')?'继续阅读':'立即观看')).join('');
 }
+function accountAppLink(from,label){
+  return link('download',glyph('Download')+label,'account-app-link',{app:'51视频',from});
+}
 function myCommunity(){
   const mine=[...state.posts,...(isDemo()?mySamples:[])].filter(post=>post.author===myName());
-  return `<div class="personal-actions my-posts"><strong>我的发帖 <span>${mine.length}</span></strong></div>`+
+  return `<section class="community-app"><div class="app-copy"><h2>去 App 逛社区</h2><p>看最新动态，和同好交流，分享图文和视频。</p></div>
+    ${accountAppLink('my-community','下载 51视频 App')}</section>
+    <div class="personal-actions my-posts"><strong>我的发帖 <span>${mine.length}</span></strong></div>`+
     (mine.length?'':emptyCenter('还没有发布过动态',link('community','看看社区精选','brand')))+mine.map(c=>workItem(c.id,`${c.time||'12-09'} · ${totalComments(c)} 条评论 · ${c.views} 浏览`,'查看动态')).join('');
 }
 function aiGuide(){
@@ -6154,13 +6175,33 @@ function products(){
       ${link('download','查看应用 '+glyph('ArrowUpRight'),'btn',{app:p.name,from:'products'})}</article>`).join('')}</div></main>`;
 }
 function download(){
-  const p=portfolio.find(v=>v.name===q.get('app'))||portfolio[2],ai=q.get('from')==='ai',verify=q.get('from')==='verify',picks=selections[currentSelection()];
+  const p=portfolio.find(v=>v.name===q.get('app'))||portfolio[2],from=q.get('from'),picks=selections[currentSelection()];
+  let pitch=p.tagline,guide=p.intro,features=p.features,featureIcon=glyph,backLink=link('products','浏览更多应用','text-btn');
+  if(picks){
+    pitch=picks.pitch;guide=picks.guide;features=selectionBenefits[currentSelection()]||features;
+    backLink=pickReturn('返回'+picks.name,'text-btn');
+  }else if(p.name==='51视频'&&from==='vip'){
+    const active=membership.status().active;
+    pitch=active?'在 App 享受会员权益':'在 App 开通 VIP，体验更多精彩内容';
+    guide='打开 51视频 App，进入「个人中心」的「VIP 会员」，'+(active?'查看会员权益。':'选择套餐并确认开通。');
+    features=membership.benefits;featureIcon=membership.benefitIcon;
+    backLink=toSection(from,'返回 VIP 会员','text-btn');
+  }else if(p.name==='51视频'&&from==='my-community'){
+    pitch=selections.community.pitch;guide=selections.community.guide;
+    features=[['Newspaper','社区动态','发现新鲜事'],['MessageCircle','话题讨论','和同好交流'],['PenLine','发布动态','分享图文和视频']];
+    backLink=toSection(from,'返回我的社区','text-btn');
+  }else if(from==='ai'){
+    pitch='在 51视频 App 体验 AI 创作';guide='打开 App 后进入「个人中心」中的「我的 AI」，开始创作短片或漫剧。';
+    backLink=toSection('ai','返回我的 AI','text-btn');
+  }else if(from==='verify'){
+    pitch='在 App 申请博主认证';guide='打开 App 后前往「我的」→「在线客服」，提交博主认证申请。';
+  }
   return `<main class="main download-main ${p.theme}"><div class="breadcrumb">${action('back','‹ 返回','text-btn')}　/　应用下载</div>
-    <section class="download-body">${productMark(p)}<h1>${p.name} App</h1><h2>${picks?picks.pitch:ai?'在 51视频 App 体验 AI 创作':verify?'在 App 申请博主认证':p.tagline}</h2>
-    <p>${picks?picks.guide:verify?'打开 App 后前往「我的」→「在线客服」，提交博主认证申请。':ai?'打开 App 后进入「个人中心」中的「我的 AI」，开始创作短片或漫剧。':p.intro}</p>
+    <section class="download-body">${productMark(p)}<h1>${p.name} App</h1><h2>${pitch}</h2>
+    <p>${guide}</p>
     <div class="platforms">${['Android','iOS'].map(os=>action('install',glyph(os==='iOS'?'Smartphone':'Download')+os+' 版下载','btn',`data-os="${os}" data-app="${p.name}"`)).join('')}</div>
-    <div class="app-benefits">${(picks&&selectionBenefits[currentSelection()]||p.features).map(([i,n,d])=>`<div>${glyph(i)}<strong>${n}</strong><small>${d}</small></div>`).join('')}</div>
-    ${picks?pickReturn('返回'+picks.name,'text-btn'):ai?toSection('ai','返回我的 AI','text-btn'):link('products','浏览更多应用','text-btn')}</section></main>`;
+    <div class="app-benefits">${features.map(([i,n,d])=>`<div>${featureIcon(i)}<strong>${n}</strong><small>${d}</small></div>`).join('')}</div>
+    ${backLink}</section></main>`;
 }
 const notices=[
   ['社区精选浏览指南','「社区精选」收录了 51视频 App 社区里的原创故事、图片和视频。','点击作品可查看全文、评论或收藏。下载 51视频 App，在社区里看更多作品，也能发布自己的动态。'],
@@ -6427,7 +6468,7 @@ function returnFromPage(){
   if(['detail','download'].includes(route)&&!history.state?.previous&&currentSelection()){
     const s=selections[currentSelection()];navigate(s.page,{...s.params,...pickPageParams()});return true;
   }
-  if(route==='download'&&!history.state?.previous&&['ai','verify'].includes(q.get('from'))){navigate('account',{tab:q.get('from')});return true}
+  if(route==='download'&&!history.state?.previous&&['ai','verify','vip','my-community'].includes(q.get('from'))){navigate('account',{tab:q.get('from')});return true}
   const defaults={contact:'home',tags:'home',support:'home',discussion:'community',notice:'category',author:isMember(q.get('name'))?'community':'home',detail:'home',download:q.get('from')||'home',products:'home',search:'home'};
   if(!(route in defaults))return false;
   if(history.state?.previous)history.back();
