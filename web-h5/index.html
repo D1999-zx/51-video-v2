@@ -3470,9 +3470,16 @@ function workPanels(p,popular,matches){
 }
 function detail(){const p=currentPost(),isArticle=articleIds.has(p.id),city=p.id===1,figure=city?A.detailbody.img:p.cover,video=city?A.detailbody.img1:p.cover;
   const drama=dramaPicks.includes(p),daily=dailyDetail(),{related:matches,popular}=similarWorks(p);
-  const screening=()=>`${videoDemo.markup(video)}<h1>${esc(postHeading(p))}</h1><div class="article-meta">${detailAuthor(p)}<span>${p.heat.toFixed(1)}万热度</span></div><div class="article-copy"><p>${esc(p.summary)}</p></div>${pickPrompt()}`;
-  const standard=()=>`<h1>${esc(postHeading(p))}</h1><div class="article-meta">${articleIds.has(p.id)?'<span class="chip">文章</span>':''}${detailAuthor(p)}${identity(p.author)}<time>${p.time}</time><span>2.8万阅读</span></div><div class="article-copy"><h3>${p.body[0]}</h3><p>${p.body[1]}</p><p>${p.body[2]}</p></div><figure class="article-figure">${action('image',`<img src="${figure}" alt="${esc(p.summary)}">`,'',`data-src="${figure}" aria-label="放大正文图片" style="padding:0;width:100%"`)}<figcaption>图 / ${city?'城市夜色与街角光影':'原创内容精选'}</figcaption></figure><div class="article-copy"><p>${isArticle?esc(p.afterword):city?'从远景的城市轮廓，到近处的一束暖光，画面中的每一个转场，都在回应同一个问题：我们熟悉的地方，是否还有从未认真看过的一面？点击下方视频，跟随镜头完整走过这段夜行路线。':'每一个值得记录的瞬间，都有属于它的故事。点击下方视频，继续探索镜头背后的创作过程。'}</p></div>${isArticle?'':videoDemo.markup(video)}${articleTopics(p)}`;
-  return `<main class="main detail-main"><div class="breadcrumb">${drama?pickReturn('‹ AI短剧'):(daily?link('category','‹ 每日推荐','brand',{name:'每日推荐'}):link('home','首页'))+' &gt; '+link('category',p.category.split('·')[0],'',{name:p.category.split('·')[0]})+' &gt; '+esc(p.category.split('·')[1])}</div><article class="panel article">${postLead(p)}${drama?screening():standard()}${state.mode==='h5'?`<section class="mobile-related">${workPanels(p,popular,matches)}</section>`:''}<div class="adjacent">${adjacentLinks(p,daily)}</div>
+  const body=drama?`<h3>剧情简介</h3><p>${esc(p.summary)}</p>`:`<h3>${p.body[0]}</h3><p>${p.body[1]}</p><p>${p.body[2]}</p>`;
+  const afterword=isArticle?esc(p.afterword):drama?'点击下方视频，观看短剧片段。':city?'从远景的城市轮廓，到近处的一束暖光，画面中的每一个转场，都在回应同一个问题：我们熟悉的地方，是否还有从未认真看过的一面？点击下方视频，跟随镜头完整走过这段夜行路线。':'每一个值得记录的瞬间，都有属于它的故事。点击下方视频，继续探索镜头背后的创作过程。';
+  return `<main class="main detail-main"><div class="breadcrumb">${drama?pickReturn('‹ AI短剧'):(daily?link('category','‹ 每日推荐','brand',{name:'每日推荐'}):link('home','首页'))+' &gt; '+link('category',p.category.split('·')[0],'',{name:p.category.split('·')[0]})+' &gt; '+esc(p.category.split('·')[1])}</div><article class="panel article">${postLead(p)}
+    <h1>${esc(postHeading(p))}</h1>
+    <div class="article-meta">${isArticle?'<span class="chip">文章</span>':''}${detailAuthor(p)}${identity(p.author)}<time>${p.time}</time><span>${drama?p.heat.toFixed(1)+'万热度':'2.8万阅读'}</span></div>
+    <div class="article-copy">${body}</div>
+    <figure class="article-figure">${action('image',`<img src="${figure}" alt="${esc(p.summary)}">`,'',`data-src="${figure}" aria-label="放大正文图片" style="padding:0;width:100%"`)}<figcaption>图 / ${city?'城市夜色与街角光影':drama?'短剧封面':'原创内容精选'}</figcaption></figure>
+    <div class="article-copy"><p>${afterword}</p></div>
+    ${isArticle?'':videoDemo.markup(video)}${articleTopics(p)}${drama?pickPrompt():''}
+    ${state.mode==='h5'?`<section class="mobile-related">${workPanels(p,popular,matches)}</section>`:''}<div class="adjacent">${adjacentLinks(p,daily)}</div>
     ${postCopyright(p)}${postNotice(p)}
     </article>${comments(p)}
     <aside class="detail-actions" aria-label="帖子互动">${actionButtons(p)}</aside>
