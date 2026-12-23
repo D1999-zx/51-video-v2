@@ -1410,12 +1410,12 @@ body.h5 #app-scroll:has([data-route=account] .message-row,[data-route=account] .
 /* Member navigation */
 .account-layout{align-items:start}.account-content,.account-nav{min-width:0}.account-content{overflow-wrap:anywhere}
 body:not(.h5) .account-nav{position:sticky;top:var(--rail-top);max-height:calc(100dvh / var(--preview-scale,1) - var(--rail-top) - 14px);min-height:308px;gap:10px;padding:12px}
-.center-owner{display:flex;align-items:center;gap:10px;padding:4px 2px}.center-owner>div{min-width:0;line-height:1.4}.center-owner strong{font-size:14px;display:block;white-space:normal;overflow-wrap:anywhere}.center-owner small{display:block;margin-top:2px;color:var(--muted);font-size:11px;white-space:nowrap}.center-owner .self-avatar{padding:0;flex:none}
+.center-owner{display:flex;align-items:center;gap:10px;padding:4px 2px}.center-owner>div{min-width:0;line-height:1.4}.center-owner strong{font-size:14px;display:block;white-space:normal;overflow-wrap:anywhere}.center-owner small{display:block;margin-top:2px;color:var(--muted);font-size:11px;white-space:nowrap}.center-owner .self-avatar{padding:0;flex:none}.account-balance{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;padding:10px 12px;border-top:1px solid #e4eceb;color:var(--muted);font-size:12px}.account-balance strong{color:var(--brand);font-size:16px}
 body:not(.h5) .account-nav a.center-support{display:flex;flex-direction:row;flex:none;gap:6px;min-height:40px;justify-content:center;align-items:center;background:#e9f8f4;padding:8px 6px;color:#007862;white-space:nowrap;line-height:20px;font-size:14px;font-weight:600;border-radius:9px;float:none;margin:0}
 .account-nav .support-link .glyph{width:18px;height:18px}.account-nav .support-link .glyph:last-child{width:14px}.account-nav a.support-link:hover{background:#cef3e8}
 body:not(.h5) .account-nav nav{position:relative;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#d3e2df transparent;gap:0}
 .center-section{padding:5px 0 9px;border-bottom:1px solid var(--line)}.center-section:last-child{border:0;padding-bottom:0}.center-section h3{font-size:12px;color:#79868c;line-height:1.6;font-weight:500;margin:6px 8px 4px}
-.account-flat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding-top:8px}.account-flat-grid .center-entry{display:flex;align-items:center;justify-content:center;min-height:54px;padding:10px 8px;border:1px solid #e4eceb;border-radius:10px;background:#fff;text-align:center}.account-flat-grid .center-entry:hover{border-color:#a8d9ce;background:var(--soft)}
+.account-flat-grid{display:flex;flex-direction:column;gap:0;padding-top:8px}.account-flat-grid .center-entry{display:flex;align-items:center;justify-content:flex-start;min-height:52px;padding:12px 10px;border:0;border-bottom:1px solid #e4eceb;border-radius:0;background:#fff;text-align:left}.account-flat-grid .center-entry:last-child{border-bottom:0}.account-flat-grid .center-entry:hover{background:var(--soft)}
 body:not(.h5) .account-nav nav a.center-entry{min-height:calc(41px / var(--preview-scale,1));padding:6px 8px;line-height:20px;gap:8px;color:#394950}
 .center-entry .glyph,.center-entry .ico{width:19px;height:19px;color:#009781;flex:none;object-fit:contain}.faq-icon-entry{width:42px;justify-content:center}.faq-icon-entry span{display:none}.top-works{padding:16px;margin-bottom:14px}.top-works h2{font-size:17px;margin:0}.top-works .mini-work{border-bottom:1px solid var(--line)}.top-works .mini-work:last-child{border-bottom:0}
 body:not(.h5) .account-nav nav a.center-entry.active,.center-entry.active{color:#007e70;font-weight:600;background:var(--soft)}.center-entry:hover{background:#f2f8f7}
@@ -1427,8 +1427,8 @@ body.h5 .member-directory .center-owner{padding:16px 14px;border-radius:14px;bac
 body.h5 .member-directory .avatar{width:46px;height:46px;font-size:19px}
 body.h5 .center-owner strong{font-size:16px}body.h5 .center-owner small{font-size:12px;color:#537571}
 body.h5 .member-directory nav{display:flex;flex-direction:column;gap:10px}
-body.h5 .member-directory .account-flat-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:0}
-body.h5 .member-directory .account-flat-grid .center-entry{min-height:64px;border-radius:12px;padding:8px 3px;white-space:normal}
+body.h5 .member-directory .account-flat-grid{display:flex;flex-direction:column;gap:0;padding:0;border:1px solid #e8edee;border-radius:13px;overflow:hidden}
+body.h5 .member-directory .account-flat-grid .center-entry{min-height:54px;border-radius:0;padding:12px 14px;white-space:normal;text-align:left}
 body.h5 .member-directory .center-section{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px 0;padding:10px 6px 7px;background:#fff;border-radius:13px;border:1px solid #e8edee}
 body.h5 .member-directory .center-section:has(>a:nth-of-type(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
 body.h5 .member-directory h3{grid-column:1/-1;margin:0 8px 1px;font-size:14px;color:#283d40;font-weight:600}
@@ -2839,9 +2839,10 @@ function home(){
   let list=route==='home'?freshFeed():feedPosts.slice();
   if(daily)list=editorPicks();
   else if(name&&channelLists.has(name))list=channelLists.get(name).get(sub)||channelLists.get(name).get('全部');
-  const heading=sub||name||'最新发布';
+  const heading=sub||name;
+  const headingBar=heading?`<div class="between section-heading"><h2>${esc(heading)}</h2></div>`:'';
   return `${categoryNav()}<main class="main feed-main">
-    <div class="home-layout"><section><div class="between section-heading"><h2>${esc(heading)}</h2></div>
+    <div class="home-layout"><section>${headingBar}
     ${postList(list,daily)}</section>${phone?'':hotPanel()}</div></main>`;
 }
 
@@ -5249,7 +5250,7 @@ function account(){
   const tab=q.get('tab'),phone=state.mode==='h5';
   const signOut=state.login?action('sign-out','退出登录','btn white sign-out'):'';
   const accountName=`<div class="profile-name"><strong>${esc(myName())}</strong>${state.login?'':action('auth','去登录'+(phone?glyph('ChevronRight'):''),'visitor-login')}<small>ID ${memberId()}</small></div>`;
-  const owner=`<div class="member-profile"><div class="center-owner${membership.status().active?' vip-owner':''}"><span class="owner-portrait">${phone?avatar(myName()):selfAvatar()}${membership.status().active?'<span class="owner-crown" aria-label="VIP 会员">'+membership.mark('vip')+'</span>':''}</span>${accountName}</div></div>`;
+  const owner=`<div class="member-profile"><div class="center-owner${membership.status().active?' vip-owner':''}"><span class="owner-portrait">${phone?avatar(myName()):selfAvatar()}${membership.status().active?'<span class="owner-crown" aria-label="VIP 会员">'+membership.mark('vip')+'</span>':''}</span>${accountName}</div><div class="account-balance"><span>当前余额</span><strong>${fmt(state.balance)} 金币</strong></div></div>`;
   const content=tab?`<section class="panel account-content" data-area="${tab}">${accountContent(tab)}${!phone&&tab==='wallet'?signOut:''}</section>`:'';
   if(phone){
     if(tab)return `<main class="main wide account-main">${content}</main>`;
@@ -6273,13 +6274,8 @@ function header(){
   const primaryNames=new Set(['首页','榜单','标签云']);
   const primaryLinks=NAV.filter(d=>primaryNames.has(d.name)).map(d=>link(d.page,esc(d.name),'nav-link'+(isNavActive(d)?' active':''),navParams(d))).join('');
   const liveLink=link('search','实时热点','nav-link'+(isTrendPage()?' active':''),{trends:1});
-  const channels=NAV.filter(d=>d.page==='category'&&d.items&&d.name!=='官方信息'&&d.name!=='每日推荐');
-  const groups=channels.map(d=>'<section class=nav-menu-section><h3>'+esc(d.name)+'</h3><div>'+d.items.map(t=>link(d.page,esc(t),'nav-menu-link'+(route==='category'&&q.get('name')===d.name&&q.get('sub')===t?' active':''),navParams(d,t))).join('')+'</div></section>');
-  const drama=NAV.find(d=>d.key==='AI短剧');if(drama)groups.push('<section class=nav-menu-section><h3>AI短剧</h3><div>'+link(drama.page,'AI短剧','nav-menu-link'+(isNavActive(drama)?' active':''),navParams(drama))+'</div></section>');
-  const wishWall=NAV.find(d=>d.targetSub==='求瓜心愿墙');if(wishWall)groups.push('<section class=nav-menu-section><h3>求瓜心愿墙</h3><div>'+link(wishWall.page,'求瓜心愿墙','nav-menu-link'+(isNavActive(wishWall)?' active':''),navParams(wishWall))+'</div></section>');
-  const categoryMenu='<details class=nav-menu><summary>分类浏览'+glyph('ChevronRight')+'</summary><div class=nav-menu-popover aria-label=分类浏览>'+groups.join('')+'</div></details>';
   const topLevelLinks=NAV.filter(d=>d.page==='category'&&d.name!=='每日推荐').map(d=>link(d.page,esc(d.name),'nav-link'+(isNavActive(d)?' active':''),navParams(d))).join('')+link('products','精品导航','nav-link'+(route==='products'?' active':''));
-  const links=primaryLinks+liveLink+topLevelLinks+categoryMenu;
+  const links=primaryLinks+liveLink+topLevelLinks;
   return `<header class="compact-header"><div class="compact-inner">${logo}<nav aria-label="快捷分类">${links}</nav>${searchBox}${me}</div></header>`;
 }
 function historyTool(){
