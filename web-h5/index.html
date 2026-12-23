@@ -1349,7 +1349,7 @@ body:not(.h5) .main.unavailable{padding-top:33px}.invalid-card{padding:50px 20px
 .password-note{color:#82511b;background:#fff7e9;border-radius:9px;padding:12px 14px;font-size:12px;line-height:1.7;margin-bottom:16px}.password-note b{display:block;font-size:13px;margin-bottom:2px}
 .auth-dialog input[aria-invalid=true]{border-color:#db4d59;outline-color:#db4d59}.auth-dialog #auth-error{color:#bf293d;background:#fff2f4;font-size:13px;padding:10px 12px;border-radius:8px;margin:0 0 12px}
 .auth-dialog p.auth-help{font-size:12px;margin:12px 0}.auth-help b{color:var(--ink)}
-.support-link{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:#007e6b}.support-link .glyph{width:16px;height:16px}.feedback-contact{display:flex;justify-content:center;margin-top:16px}
+.support-link{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:#007e6b}.support-link .glyph{width:16px;height:16px}
 .message-filter,.msg-info,.msg-actions,.notice-meta{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .message-filter{margin:19px 0 0}.message-filter .text-btn{margin-left:auto;font-size:13px}
 .msg-info{justify-content:space-between;color:var(--muted);font-size:13px;gap:6px}.msg-info .text-btn{font-size:12px}
@@ -2711,7 +2711,7 @@ document.addEventListener('click',e=>{
  if(key==='search-word'){navigate('search',{q:d.word});return}if(key==='clear-searches'){state.searches=[];refreshSearchHistory();return}if(key==='delete-search'){state.searches=state.searches.filter(t=>t!==d.word);refreshSearchHistory();return}
  if(key==='image'){modal('图片预览',`<img src="${esc(d.src)}" alt="图片预览">`,'image-dialog');return}
  if(key==='font-smaller'||key==='font-larger'){state.bookFont=Math.max(15,Math.min(28,state.bookFont+(key==='font-larger'?1:-1)));render(true);return}if(key==='night'){state.night=!state.night;render(true);return}
- if(key==='feedback'){closeModal();modal('问题反馈',`<form data-form="feedback"><label>反馈类型<select name="kind"><option>内容问题</option><option>播放问题</option><option>功能建议</option><option>其他问题</option></select></label><label>反馈详情<textarea name="content" maxlength="1000" required placeholder="请描述你遇到的问题或建议…"></textarea></label><button class="btn full" type="submit">提交反馈</button></form><div class="feedback-contact">${link('support',glyph('Headphones')+' 联系在线客服 ›','support-link')}</div>`);return}
+ if(key==='feedback'){closeModal();modal('问题反馈',`<form data-form="feedback"><label>反馈类型<select name="kind"><option>内容问题</option><option>播放问题</option><option>功能建议</option><option>其他问题</option></select></label><label>反馈详情<textarea name="content" maxlength="1000" required placeholder="请描述你遇到的问题或建议…"></textarea></label><button class="btn full" type="submit">提交反馈</button></form>`);return}
  if(key==='ad'){modal('品牌合作推广',`<p>发现更多精彩，与51视频一起探索丰富内容。</p><div class="article-ad">品牌推广展示区域<small>广告内容由合作方提供</small></div><p class="small">当前为交互演示，推广链接尚未配置。</p>${action('close','我知道了','btn full')}`);return}
  if(key==='download'){navigate('download',pickDownloadParams());return}
  if(key==='service'){const t=d.label||'服务与站点';if(t==='常见问题'){navigate('account',{tab:'faq'});return}if(infoHub.service(t))return;const content={'常见问题':'可通过顶部导航发现内容，使用搜索查找关键词，在帖子详情中评论、点赞或收藏作品。Web 与 H5 版本可随时切换。','金币充值服务协议':'金币用于站内内容体验，不支持提现或转赠。本交互演示的充值不会产生真实扣款，余额与订单仅保存在当前浏览器。','用户协议':'欢迎使用51视频。请尊重原创内容，友善交流。本文件为离线产品演示，不提供真实账号或支付服务。','隐私政策':'本演示的收藏、评论与体验订单使用浏览器本地存储，不会发送到外部服务器。'}[t]||'当前为离线交互演示，此服务的真实入口和联系方式尚未配置。';modal(t,`<p>${esc(content)}</p>${action('close','我知道了','btn full')}`);return}
