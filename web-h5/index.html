@@ -2560,8 +2560,8 @@ function parseRoute(snapshot){if($('#toast').dataset.origin!==location.hash)$('#
   }
   if(route==='account'){
     const tab=q.get('tab'),phone=state.mode==='h5';
-    if((!SERVICES.some(s=>s[0]===tab))||(phone&&tab==='groups')){
-      q=new URLSearchParams(phone?{}:{tab:'wallet'});
+    if((tab&&!SERVICES.some(s=>s[0]===tab))||(phone&&tab==='groups')){
+      q=new URLSearchParams();
       history.replaceState(history.state,'',href('account'));
     }else if(tab==='messages'&&q.has('message')&&!MESSAGES[Number(q.get('message'))]){
       q.delete('message');history.replaceState(history.state,'',href('account',q));
