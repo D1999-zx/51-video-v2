@@ -1416,7 +1416,7 @@ body:not(.h5) .account-nav a.center-support{display:flex;flex-direction:row;flex
 body:not(.h5) .account-nav nav{position:relative;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#d3e2df transparent;gap:0}
 .center-section{padding:5px 0 9px;border-bottom:1px solid var(--line)}.center-section:last-child{border:0;padding-bottom:0}.center-section h3{font-size:12px;color:#79868c;line-height:1.6;font-weight:500;margin:6px 8px 4px}
 body:not(.h5) .account-nav nav a.center-entry{min-height:calc(41px / var(--preview-scale,1));padding:6px 8px;line-height:20px;gap:8px;color:#394950}
-.center-entry .glyph,.center-entry .ico{width:19px;height:19px;color:#009781;flex:none;object-fit:contain}
+.center-entry .glyph,.center-entry .ico{width:19px;height:19px;color:#009781;flex:none;object-fit:contain}.faq-icon-entry{width:42px;justify-content:center}.faq-icon-entry span{display:none}.top-works{padding:16px;margin-bottom:14px}.top-works h2{font-size:17px;margin:0}.top-works .mini-work{border-bottom:1px solid var(--line)}.top-works .mini-work:last-child{border-bottom:0}
 body:not(.h5) .account-nav nav a.center-entry.active,.center-entry.active{color:#007e70;font-weight:600;background:var(--soft)}.center-entry:hover{background:#f2f8f7}
 @media(max-width:1000px){body:not(.h5) .account-nav{padding:9px}.center-owner{gap:6px}.center-owner .avatar{width:34px;height:34px}.center-owner strong{font-size:13px}body:not(.h5) .account-nav nav a.center-entry{gap:6px;padding-inline:5px;font-size:13px}}
 /* The H5 account directory is a page. Only Web uses the all-services dialog. */
@@ -3055,15 +3055,13 @@ function search(){
 
   const {found,posts,books,key}=searchMatches(word);
   const groups={article:found.filter(p=>articleIds.has(p.id)),video:found.filter(p=>!articleIds.has(p.id)),post:posts,comic:books.filter(b=>b.type==='漫画'),novel:books.filter(b=>b.type==='小说')};
-  const kind=Object.hasOwn(libraryKinds,q.get('kind'))?q.get('kind'):'all';
   const all=[...found,...posts,...books].sort((a,b)=>Number(normalizeSearch(b.title).includes(key))-Number(normalizeSearch(a.title).includes(key)));
-  const results=kind==='all'?all:groups[kind];
-  const tabs=Object.entries(libraryKinds).map(([id,label])=>`<a href="${href('search',{q:word,kind:id})}" ${id===kind?'aria-current="page"':''}>${label}<small>${id==='all'?all.length:groups[id].length}</small></a>`).join('');
+  const results=all;
+  const counts=Object.entries(libraryKinds).map(([id,label])=>`${label} ${id==='all'?all.length:groups[id].length}`).join(' · ');
   const card=p=>p.type==='小说'||p.type==='漫画'?bookRow(p):p.type?communityPost(p):videoCard(p);
-  const row=p=>`<div class="matched-result">${card(p)}${matchStrip(p,word,key)}</div>`;
-  const empty=results.length?'':all.length?`<section class="panel empty kind-empty">${glyph('Search')}<h3>暂时没有相关${libraryKinds[kind]}</h3><p>其他分类中有 ${all.length} 条匹配结果</p>${link('search','查看全部结果','btn soft',{q:word})}</section>${smartSuggestions(word,[],kind)}`:searchEmpty(word,kind);
-  return `<main class="main search-main search-results"><div class="home-layout"><section><div class="result-heading"><h2>搜索结果</h2><p>“${esc(word)}” · 找到 ${results.length} 条相关内容</p></div>
-    ${all.length?`<nav class="search-kinds" aria-label="搜索结果分类">${tabs}</nav>`:''}
+  const row=p=>card(p);
+  const empty=results.length?'':searchEmpty(word,'all');
+  return `<main class="main search-main search-results"><div class="home-layout"><section><div class="result-heading"><h2>搜索结果 <small class="muted">${counts}</small></h2><p>“${esc(word)}” · 找到 ${results.length} 条相关内容</p></div>
     ${results.length?`<div class="feed-list">${interleavePosts(pageItems(results),row,'feed-ad')}</div>${pager(results)}`:empty}</section>${phone?'':hotPanel()}</div></main>`;
 }
 function closeSearchMenu(){const menu=$('.search-popover');if(menu)menu.hidden=true;}
@@ -3474,7 +3472,7 @@ function detail(){const p=currentPost(),isArticle=articleIds.has(p.id),city=p.id
   const afterword=isArticle?esc(p.afterword):drama?'点击下方视频，观看短剧片段。':city?'从远景的城市轮廓，到近处的一束暖光，画面中的每一个转场，都在回应同一个问题：我们熟悉的地方，是否还有从未认真看过的一面？点击下方视频，跟随镜头完整走过这段夜行路线。':'每一个值得记录的瞬间，都有属于它的故事。点击下方视频，继续探索镜头背后的创作过程。';
   return `<main class="main detail-main"><div class="breadcrumb">${drama?pickReturn('‹ AI短剧'):(daily?link('category','‹ 每日推荐','brand',{name:'每日推荐'}):link('home','首页'))+' &gt; '+link('category',p.category.split('·')[0],'',{name:p.category.split('·')[0]})+' &gt; '+esc(p.category.split('·')[1])}</div><article class="panel article">${postLead(p)}
     <h1>${esc(postHeading(p))}</h1>
-    <div class="article-meta">${isArticle?'<span class="chip">文章</span>':''}${detailAuthor(p)}${identity(p.author)}<time>${p.time}</time><span>${drama?p.heat.toFixed(1)+'万热度':'2.8万阅读'}</span></div>
+    <div class="article-meta">${isArticle?'<span class="chip">文章</span>':''}${detailAuthor(p)}${identity(p.author)}<time>${p.time}</time>${drama?`<span>${p.heat.toFixed(1)}万热度</span>`:''}</div>
     <div class="article-copy">${body}</div>
     <figure class="article-figure">${action('image',`<img src="${figure}" alt="${esc(p.summary)}">`,'',`data-src="${figure}" aria-label="放大正文图片" style="padding:0;width:100%"`)}<figcaption>图 / ${city?'城市夜色与街角光影':drama?'短剧封面':'原创内容精选'}</figcaption></figure>
     <div class="article-copy"><p>${afterword}</p></div>
@@ -3510,15 +3508,8 @@ function recommendedAuthor(name){
 function author(){
   const name=q.get('name')||'光影记录员',member=isMember(name);
   const works=authorWorks(name),[bio,tags]=profileDetails(name,works);
-  const kind=v=>v.type?(member?v.type:'动态'):articleIds.has(v.id)?'文章':'视频';
-  const kinds=['全部',...new Set(works.map(kind))];
-  const active=kinds.includes(q.get('type'))?q.get('type'):'全部';
-  const list=works.filter(v=>active==='全部'||kind(v)===active);
-  const pinned=works.slice().sort((a,b)=>(b.likes??b.heat)-(a.likes??a.heat))[0];
-  const filters=kinds.map(type=>link('author',esc(type)+' <small>'+(type==='全部'?works.length:works.filter(v=>kind(v)===type).length)+'</small>',type===active?'active':'',{name,type})).join('');
-  if(state.sort==='最热')list.sort((a,b)=>(b.likes??b.heat)-(a.likes??a.heat));
-  else if(list.some(p=>p.published))list.sort((a,b)=>postedAt(b).localeCompare(postedAt(a)));
-  if(active==='全部'&&pinned)list.unshift(...list.splice(list.indexOf(pinned),1));
+  const list=works.slice().sort((a,b)=>postedAt(b).localeCompare(postedAt(a)));
+  const topWorks=works.slice().sort((a,b)=>(b.likes??b.heat)-(a.likes??a.heat)).slice(0,5);
   const relatedCreators={
     '光影记录员':['沿途拾光','海边散步的人','街角观察员'],
     '51编辑部':['街角观察员','早市路过的阿然','木吉他手'],
@@ -3527,11 +3518,11 @@ function author(){
   const candidates=member?names:[...editors,...(Object.hasOwn(relatedCreators,name)?relatedCreators[name]:names)];
   const others=candidates.filter(n=>n!==name).slice(0,5);
   const card=v=>v.type?communityPost(v):link('detail',`<img src="${v.cover}" alt=""><div class="grow"><h3>${v.title}</h3><p>${v.summary}</p><div class="work-meta"><span class="brand">${articleIds.has(v.id)?'文章 · ':''}${v.category}</span><span>${v.time} · ${v.heat.toFixed(1)}万热度 · ${totalComments(v)} 评论</span></div></div>`,'work-row',{id:v.id});
-  const item=v=>v===pinned&&active==='全部'?'<section class="pinned-work"><div class="pin-label">'+glyph('ArrowUp')+' 置顶作品</div>'+card(v)+'</section>':card(v);
+  const topCard=v=>v.type?communityPost(v):workRow(v,topWorks.indexOf(v));
   return `<main class="main wide profile-main"><section class="panel profile-hero">${avatar(name,'large')}<div class="grow"><h2>${esc(name)} ${identity(name)}</h2>
     <p>${esc(bio)}</p><div class="creator-tags">${tags.split(' ').map(chip).join('')}</div>${authorStats(name,works)}</div></section>
-    <div class="two-columns"><section><div class="between section-heading"><h2>TA 的${member?'动态':'作品'}</h2><div class="tab-buttons">${['最新','最热'].map(t=>action('author-sort',t,t===state.sort?'active':'',`data-value="${t}"`)).join('')}</div></div>
-    <nav class="creator-kinds" aria-label="作品分类">${filters}</nav>${interleavePosts(pageItems(list),item)}${pager(list)}</section><aside class="panel similar-authors"><h3>其他账号推荐</h3><div class="similar-list">${others.map(recommendedAuthor).join('')}</div></aside></div></main>`;
+    <div class="two-columns"><section>${topWorks.length?`<section class="panel top-works"><div class="between"><h2>热门作品 Top 5</h2><small class="muted">按热度排序</small></div>${topWorks.map(topCard).join('')}</section>`:''}<div class="between section-heading"><h2>全部${member?'动态':'作品'} <small class="muted">共 ${works.length} 个</small></h2></div>
+    ${interleavePosts(pageItems(list),card)}${pager(list)}</section><aside class="panel similar-authors"><h3>其他账号推荐</h3><div class="similar-list">${others.map(recommendedAuthor).join('')}</div></aside></div></main>`;
 }
 
 </script>
@@ -5139,7 +5130,7 @@ const membership=(()=>{
   function shortcuts(){
     const {done,amount}=progress(),{active,until,permanent}=status();
     const card=(key,label,tip)=>`<a class="perk-link perk-${key}" aria-label="${label}" href="${href('account',{tab:key})}"><strong>${label}${glyph('ChevronRight')}</strong><small>${tip}</small></a>`;
-    return `<div class="perk-shortcuts">${card('checkin',done?'今日已签到':'每日签到',done?`已领 ${amount} 金币`:`可领 ${amount} 金币`)}${card('vip','VIP 会员',permanent?'永久有效':active?until.slice(5).replace('-','/')+' 到期':until?'会员已到期':'签到金币翻倍')}</div>`;
+    return `<div class="perk-shortcuts">${card('checkin',done?'今日已签到':'每日签到',done?`已领 ${amount} 金币`:`可领 ${amount} 金币`)}</div>`;
   }
   function checkin(){
     const {entries,done,date,streak,slot,amount}=progress(),vip=status();
@@ -5249,23 +5240,19 @@ const SERVICES=[
   ['groups','官方吃瓜群','选择常用平台，查看群入口和交流须知。','Users'],
   ['faq','常见问题','按主题查看解答，或直接联系在线客服。','BookOpen']
 ];
-const accountGroups=[['账户与权益',['wallet','checkin','vip','orders','coupons']],['我的内容',['history','favorites','purchases']],['互动与创作',['messages','my-community','ai','verify']],['邀请与推广',['invite','invite-code','redeem','groups']],['帮助与服务',['support','faq']]];
+const accountGroups=[['账户与权益',['wallet','checkin']],['我的内容',['history','favorites']],['帮助与服务',['faq']]];
 function centerLink(tab){
-  if(tab==='support')return link('support',glyph('Headphones')+'<span>在线客服</span>','center-entry center-support');
   const [,name,,image]=SERVICES.find(s=>s[0]===tab),current=q.get('tab')===tab;
   const badge=tab==='messages'&&unread()?`<span class="chip" aria-label="${unread()} 条未读消息">${unread()}</span>`:'';
+  if(tab==='faq')return `<a href="${href('account',{tab})}" class="center-entry faq-icon-entry${current?' active':''}" ${current?'aria-current="page"':''} aria-label="常见问题" title="常见问题">${glyph('BookOpen')}<span>常见问题</span></a>`;
   return `<a href="${href('account',{tab})}" class="center-entry${current?' active':''}" ${current?'aria-current="page"':''} aria-label="${name}">${['checkin','vip'].includes(tab)?membership.mark(tab):localIcons[image]?glyph(image):icon(image)}<span>${name}</span>${badge}</a>`;
 }
 function groupedEntries(){
-  return accountGroups.map(([name,keys])=>{
-    const shown=keys.filter(key=>state.mode==='web'?key!=='support':!['groups','vip','checkin'].includes(key));
-    return `<section class="center-section"><h3>${name}</h3>${shown.map(key=>centerLink(key)).join('')}</section>`;
-  }).join('');
+  return accountGroups.map(([name,keys])=>`<section class="center-section"><h3>${name}</h3>${keys.map(key=>centerLink(key)).join('')}</section>`).join('');
 }
 function account(){
   const tab=q.get('tab'),phone=state.mode==='h5';
   const signOut=state.login?action('sign-out','退出登录','btn white sign-out'):'';
-  const supportLink=`<a class="support-link center-support" href="${href('support')}" aria-label="在线客服">${glyph('Headphones')}<span>在线客服</span>${glyph('ChevronRight')}</a>`;
   const accountName=`<div class="profile-name"><strong>${esc(myName())}</strong>${state.login?'':action('auth','去登录'+(phone?glyph('ChevronRight'):''),'visitor-login')}<small>ID ${memberId()}</small></div>`;
   const owner=`<div class="member-profile"><div class="center-owner${membership.status().active?' vip-owner':''}"><span class="owner-portrait">${phone?avatar(myName()):selfAvatar()}${membership.status().active?'<span class="owner-crown" aria-label="VIP 会员">'+membership.mark('vip')+'</span>':''}</span>${accountName}</div>${growth.profile(phone)}</div>`;
   const content=tab?`<section class="panel account-content" data-area="${tab}">${accountContent(tab)}${!phone&&tab==='wallet'?signOut:''}</section>`:'';
@@ -5276,8 +5263,7 @@ function account(){
   }
   const breadcrumb=tab==='wallet'?link('home','首页')+'　/　个人中心':link('account','‹ 返回个人中心');
   return `<main class="main wide account-main"><div class="breadcrumb">${breadcrumb}　/　${pageLabel()}</div>
-    <div class="account-layout"><aside class="panel account-nav">${owner}${supportLink}<nav aria-label="个人中心">${groupedEntries()}</nav>
-    ${action('all-services',glyph('LayoutGrid')+'<span>全部功能</span>','all-services','aria-haspopup="dialog"')}</aside>${content}</div></main>`;
+    <div class="account-layout"><aside class="panel account-nav">${owner}<nav aria-label="个人中心">${groupedEntries()}</nav></aside>${content}</div></main>`;
 }
 function syncAccountNav(){
   if(state.mode==='h5')return;
@@ -6097,15 +6083,10 @@ const tagDirectory=(()=>{
     return {kind,letter:/^[A-Z#]$/.test(letter)?letter:'',term:(params.get('term')||'').slice(0,60),sort:params.get('sort')==='az'?'az':'count',page:Math.max(1,parseInt(params.get('page'),10)||1)};
   }
   function list(filters){
-    const {kind,term,letter,sort}=filters,query=normalizeSearch(term),limit=state.mode==='h5'?18:36;
-    const matches=catalog().filter(row=>row.totals[kind]&&row.key.includes(query));
-    const letters=new Set(matches.map(row=>row.letter));
-    const rows=letter?matches.filter(row=>row.letter===letter):matches;
-    if(sort==='count')rows.sort((a,b)=>b.totals[kind]-a.totals[kind]||a.combined-b.combined);
+    const {term}=filters,kind='all',query=normalizeSearch(term),limit=state.mode==='h5'?18:36;
+    const matches=catalog().filter(row=>row.totals.all&&row.key.includes(query));
+    const rows=matches.slice().sort((a,b)=>b.totals.all-a.totals.all||a.combined-b.combined);
     const pages=Math.max(1,Math.ceil(rows.length/limit)),page=Math.min(filters.page,pages),start=(page-1)*limit;
-    const kinds=Object.entries(libraryKinds).map(([key,label])=>`<button type="button" data-kind="${key}" aria-pressed="${kind===key}">${label}</button>`).join('');
-    const alphabet=[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ#'].filter(c=>letters.has(c)||c===letter);
-    const initialOptions=alphabet.map(c=>`<option value="${c}" ${letter===c?'selected':''}>首字母 ${c}</option>`).join('');
     const label=word=>word.split(' · ').map((part,i,parts)=>`<em>${esc(part)}${i<parts.length-1?' ·':''}</em>`).join(' ');
     const tiles=rows.slice(start,start+limit).map(({word,totals})=>link('search',`<span>${label(word)}</span><small>${totals[kind]}</small>`,'directory-tag',kind==='all'?{q:word}:{q:word,kind})).join('');
     const reset='<button type="button" class="dir-reset">清空筛选</button>';
@@ -6113,10 +6094,7 @@ const tagDirectory=(()=>{
       <button type="button" data-page="${page-1}" ${page===1?'disabled':''}>上一页</button>
       <form class="dir-jump"><input name="page" type="number" inputmode="numeric" min="1" max="${pages}" value="${page}" aria-label="跳至页码" required><span>/ ${pages}</span><button type="submit">跳转</button></form>
       <button type="button" data-page="${page+1}" ${page===pages?'disabled':''}>下一页</button></nav>`;
-    return `<div class="dir-toolbar"><div class="dir-types" role="group" aria-label="作品类型">${kinds}</div>
-      <div class="dir-filters"><select aria-label="按拼音首字母筛选" name="letter"><option value="">首字母</option>${initialOptions}</select>
-      <select aria-label="标签排序" name="sort"><option value="count">作品最多</option><option value="az" ${sort==='az'?'selected':''}>拼音排序</option></select>
-      ${rows.length&&(letter||term||kind!=='all')?reset:''}</div></div>
+    return `<div class="dir-toolbar"><div class="dir-filters">${rows.length&&term?reset:''}</div></div>
       <div class="dir-meta" role="status"><span>共 <b>${rows.length.toLocaleString('zh-CN')}</b> 个标签</span>${rows.length?'<span>数字为作品数</span>':''}</div>
       ${tiles?`<div class="dir-grid">${tiles}</div>${paging}`:`<div class="dir-empty">${glyph('Search')}<h2>没有匹配的标签</h2><p>试试更短的词，或清空筛选条件。</p>${reset}</div>`}`;
   }
@@ -6306,9 +6284,8 @@ function header(){
   const drama=NAV.find(d=>d.key==='AI短剧');if(drama)groups.push('<section class=nav-menu-section><h3>AI短剧</h3><div>'+link(drama.page,'AI短剧','nav-menu-link'+(isNavActive(drama)?' active':''),navParams(drama))+'</div></section>');
   const wishWall=NAV.find(d=>d.targetSub==='求瓜心愿墙');if(wishWall)groups.push('<section class=nav-menu-section><h3>求瓜心愿墙</h3><div>'+link(wishWall.page,'求瓜心愿墙','nav-menu-link'+(isNavActive(wishWall)?' active':''),navParams(wishWall))+'</div></section>');
   const categoryMenu='<details class=nav-menu><summary>分类浏览'+glyph('ChevronRight')+'</summary><div class=nav-menu-popover aria-label=分类浏览>'+groups.join('')+'</div></details>';
-  const extras=NAV.filter(d=>d.name==='官方信息'||d.name==='精品导航').map(d=>link(d.page,esc(d.name),'nav-menu-link'+(isNavActive(d)?' active':''),navParams(d))).join('');
-  const moreMenu='<details class=nav-menu><summary>更多'+glyph('ChevronRight')+'</summary><div class="nav-menu-popover nav-menu-extra" aria-label="更多导航">'+extras+'</div></details>';
-  const links=primaryLinks+liveLink+categoryMenu+moreMenu;
+  const topLevelLinks=NAV.filter(d=>d.page==='category'&&d.name!=='每日推荐').map(d=>link(d.page,esc(d.name),'nav-link'+(isNavActive(d)?' active':''),navParams(d))).join('')+link('products','精品导航','nav-link'+(route==='products'?' active':''));
+  const links=primaryLinks+liveLink+topLevelLinks+categoryMenu;
   return `<header class="compact-header"><div class="compact-inner">${logo}<nav aria-label="快捷分类">${links}</nav>${searchBox}${me}</div></header>`;
 }
 function historyTool(){
