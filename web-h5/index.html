@@ -1401,6 +1401,21 @@ body.h5 .topic-shortcuts{display:grid;grid-template-columns:repeat(4,1fr);gap:5p
 body.h5 .support-panel .btn{min-height:36px;padding:7px 14px;font-size:13px}
 body.h5 #app-scroll:has([data-route=account] .message-row,[data-route=account] .message-detail,.unavailable)~#phone-tools :is(.chat-promo,.phone-spot),body.h5 #phone-tools.reading-comments>*{visibility:hidden}
 @media(max-width:420px){.auth-dialog.dialog{padding:19px}.auth-dialog .auth-tabs{margin-bottom:12px}.auth-dialog.dialog h2{margin-bottom:10px}.auth-dialog.dialog input:not([type=checkbox]){margin:5px 0 10px}.auth-dialog.dialog .agreement{margin-block:12px}}
+body.h5 #overlay:has(.auth-dialog){padding:12px}
+body.h5 .auth-dialog.dialog{width:min(100%,366px);max-height:calc(100dvh - 88px);padding:20px 16px;border-radius:16px}
+body.h5 .auth-dialog.dialog h2{font-size:20px;margin-bottom:12px}
+body.h5 .auth-dialog .auth-tabs button{font-size:18px}
+body.h5 .auth-dialog.dialog .password-note{padding:10px 11px;font-size:11px;margin-bottom:12px}
+body.h5 .auth-dialog.dialog label{font-size:12px}
+body.h5 .auth-dialog.dialog input:not([type=checkbox]){padding:10px;margin:5px 0 10px;font-size:14px}
+body.h5 .auth-dialog.dialog .agreement{align-items:flex-start;line-height:1.5;margin:10px 0}
+body.h5 .auth-dialog.dialog .agreement input{margin-top:3px;flex:none}
+body.h5 .auth-dialog.dialog .auth-help{font-size:11px;margin:9px 0}
+body.h5 .auth-dialog.dialog .btn{min-height:42px}
+body.h5 .recharge-warning.dialog{width:min(100%,366px);padding:20px 16px}
+body.h5 .recharge-warning.dialog h2{font-size:19px;margin-bottom:10px}
+body.h5 .recharge-warning.dialog p{font-size:13px;line-height:1.7}
+@media(max-height:640px){body.h5 .auth-dialog.dialog{max-height:calc(100dvh - 76px);padding-block:14px}body.h5 .auth-dialog.dialog .password-note{margin-bottom:8px}body.h5 .auth-dialog.dialog .agreement{margin-block:7px}}
 
 </style>
   <style>
@@ -2645,8 +2660,9 @@ function toggleList(key,id){let list=state[key];state[key]=list.includes(id)?lis
 function copy(text){if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(text).then(()=>toast('已复制到剪贴板'),()=>fallbackCopy(text));fallbackCopy(text);}
 function fallbackCopy(text){const input=document.createElement('textarea');input.value=text;input.style.position='fixed';input.style.opacity='0';document.body.append(input);input.select();const success=document.execCommand('copy');input.remove();toast(success?'已复制到剪贴板':'请选择弹窗内的链接进行复制');}
 function share(){let value=location.href;modal('分享给同好',`<p>把感兴趣的内容分享给朋友，发现更多精彩。</p><div class="share-url" tabindex="0">${esc(value)}</div>${action('copy-share','复制链接','btn full')}`);}
-function recharge(){if(!state.login){auth(false,'recharge');return}const p=PLANS[state.plan],vipGift=membership.topUp(p.coins);modal('确认充值',`<p>充值账号：${esc(myName())}<br>充值套餐：${fmt(p.coins)} + ${fmt(p.gift)} 金币${walletBonus()?'<br>卡券加赠：+'+walletBonus()+' 金币':''}${vipGift?'<br>VIP 加赠：+'+fmt(vipGift)+' 金币':''}<br>支付方式：${state.pay}</p><div class="pay-footer"><span>应付金额</span><strong>¥ ${p.price.toFixed(2)}</strong></div><p class="small">这是演示充值，不会产生真实扣款。确认后更新演示余额及订单。</p><div class="row">${action('close','取消','btn white grow')}${action('confirm-recharge','确认模拟充值','btn grow')}</div>`);}
-function confirmRecharge(){if(!state.login){auth(false,'recharge');return}const p=PLANS[state.plan],extra=walletBonus(),total=p.coins+p.gift+extra+membership.topUp(p.coins);if(extra){save('usedCoupons',[...usedCoupons(),state.coupon]);state.coupon=''}state.balance+=total;const d=new Date(),time=d.toLocaleString('zh-CN',{timeZone:'Asia/Shanghai',hour12:false});state.orders.unshift({id:'51D'+Date.now(),price:p.price,coins:total,time,method:state.pay,status:'success'});save('balance',state.balance);save('orders',state.orders);render(true);modal('充值成功',`<div class="success-mark">✓</div><p style="text-align:center">${fmt(total)} 金币已到账<br>当前余额 <strong class="brand">${fmt(state.balance)}</strong> 金币</p><p class="small" style="text-align:center">模拟充值已完成，未产生真实扣款。</p><div class="row">${action('close','完成','btn soft grow')}${action('orders','查看订单','btn grow')}</div>`);}
+function recharge(){if(!state.login){modal('未登录充值提醒',`<p>当前尚未登录。继续充值后，余额将保存在此浏览器的演示账号中。若更换设备、清除浏览器数据或丢失当前账号，充值记录可能无法找回。建议先登录或注册后再充值。</p><div class="row">${action('auth','先去登录','btn white grow','data-service="recharge"')}${action('guest-recharge','仍然继续','btn grow')}</div>`,'recharge-warning');return}showRechargeConfirmation();}
+function showRechargeConfirmation(){const p=PLANS[state.plan],vipGift=membership.topUp(p.coins);modal('确认充值',`${state.login?`<p>充值账号：${esc(myName())}<br>`:'<p>未登录演示充值<br>'}充值套餐：${fmt(p.coins)} + ${fmt(p.gift)} 金币${walletBonus()?'<br>卡券加赠：+'+walletBonus()+' 金币':''}${vipGift?'<br>VIP 加赠：+'+fmt(vipGift)+' 金币':''}<br>支付方式：${state.pay}</p><div class="pay-footer"><span>应付金额</span><strong>¥ ${p.price.toFixed(2)}</strong></div><p class="small">这是演示充值，不会产生真实扣款。确认后更新当前浏览器中的余额及订单。</p><div class="row">${action('close','取消','btn white grow')}${action('confirm-recharge','确认模拟充值','btn grow')}</div>`);}
+function confirmRecharge(){const p=PLANS[state.plan],extra=walletBonus(),total=p.coins+p.gift+extra+membership.topUp(p.coins);if(extra){save('usedCoupons',[...usedCoupons(),state.coupon]);state.coupon=''}state.balance+=total;const d=new Date(),time=d.toLocaleString('zh-CN',{timeZone:'Asia/Shanghai',hour12:false});state.orders.unshift({id:'51D'+Date.now(),price:p.price,coins:total,time,method:state.pay,status:'success'});save('balance',state.balance);save('orders',state.orders);render(true);modal('充值成功',`<div class="success-mark">✓</div><p style="text-align:center">${fmt(total)} 金币已到账<br>当前余额 <strong class="brand">${fmt(state.balance)}</strong> 金币</p><p class="small" style="text-align:center">${state.login?'模拟充值已完成，未产生真实扣款。':'未登录演示余额仅保存在当前浏览器，未产生真实扣款。'}</p><div class="row">${action('close','完成','btn soft grow')}${state.login?action('orders','查看订单','btn grow'):''}</div>`);}
 function confirmClear(key,title){modal(title,`<p>确认${title}？此操作会清除当前浏览器中的演示记录。</p><div class="row">${action('close','取消','btn white grow')}${action('confirm-clear','确认清空','btn grow',`data-key="${key}"`)}</div>`);}
 document.addEventListener('click',e=>{
  if(e.target.closest('a[href="#/home"]')&&location.hash==='#/home'&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey){
@@ -2682,7 +2698,7 @@ document.addEventListener('click',e=>{
  if(key==='post-more'||key==='post-wechat'){shareCurrentPost(key==='post-wechat');return}
  if(key==='copy-post'){copy(d.value);return}
  if(key==='comments'){scrollToEl('#comments');return}if(key==='share'){share();return}if(key==='copy-share'){copy(location.href);return}if(key==='copy-domain'){copy('https://51sptv.com');return}
- if(key==='plan'){state.plan=Number(d.index);if(!walletBonus())state.coupon='';render(true);return}if(key==='payment'){state.pay=d.value;render(true);return}if(key==='recharge'){recharge();return}if(key==='confirm-recharge'){confirmRecharge();return}
+ if(key==='plan'){state.plan=Number(d.index);if(!walletBonus())state.coupon='';render(true);return}if(key==='payment'){state.pay=d.value;render(true);return}if(key==='recharge'){recharge();return}if(key==='guest-recharge'){showRechargeConfirmation();return}if(key==='confirm-recharge'){confirmRecharge();return}
  if(key==='read-message'||key==='read-all'){if(key==='read-all'){state.readMessages=messageIds.slice();save('readMessages',state.readMessages);toast('全部消息已标为已读')}else markRead(Number(d.index));render(true);return}
  if(key==='clear-history'){confirmClear('history','清空浏览历史');return}if(key==='manage-favorites'){resetExperience();redrawFavorites();confirmClear('favorites','清空收藏');return}if(key==='confirm-clear'){clearRecords(d.key);closeModal();render(true);toast('已清空');return}if(key==='delete-history'){removeRecord('history',d.id);render(true);return}
  if(key==='search-word'){navigate('search',{q:d.word});return}if(key==='clear-searches'){state.searches=[];refreshSearchHistory();return}if(key==='delete-search'){state.searches=state.searches.filter(t=>t!==d.word);refreshSearchHistory();return}
