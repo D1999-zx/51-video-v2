@@ -1415,6 +1415,7 @@ body:not(.h5) .account-nav a.center-support{display:flex;flex-direction:row;flex
 .account-nav .support-link .glyph{width:18px;height:18px}.account-nav .support-link .glyph:last-child{width:14px}.account-nav a.support-link:hover{background:#cef3e8}
 body:not(.h5) .account-nav nav{position:relative;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#d3e2df transparent;gap:0}
 .center-section{padding:5px 0 9px;border-bottom:1px solid var(--line)}.center-section:last-child{border:0;padding-bottom:0}.center-section h3{font-size:12px;color:#79868c;line-height:1.6;font-weight:500;margin:6px 8px 4px}
+.account-flat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding-top:8px}.account-flat-grid .center-entry{display:flex;align-items:center;justify-content:center;min-height:54px;padding:10px 8px;border:1px solid #e4eceb;border-radius:10px;background:#fff;text-align:center}.account-flat-grid .center-entry:hover{border-color:#a8d9ce;background:var(--soft)}
 body:not(.h5) .account-nav nav a.center-entry{min-height:calc(41px / var(--preview-scale,1));padding:6px 8px;line-height:20px;gap:8px;color:#394950}
 .center-entry .glyph,.center-entry .ico{width:19px;height:19px;color:#009781;flex:none;object-fit:contain}.faq-icon-entry{width:42px;justify-content:center}.faq-icon-entry span{display:none}.top-works{padding:16px;margin-bottom:14px}.top-works h2{font-size:17px;margin:0}.top-works .mini-work{border-bottom:1px solid var(--line)}.top-works .mini-work:last-child{border-bottom:0}
 body:not(.h5) .account-nav nav a.center-entry.active,.center-entry.active{color:#007e70;font-weight:600;background:var(--soft)}.center-entry:hover{background:#f2f8f7}
@@ -1426,6 +1427,8 @@ body.h5 .member-directory .center-owner{padding:16px 14px;border-radius:14px;bac
 body.h5 .member-directory .avatar{width:46px;height:46px;font-size:19px}
 body.h5 .center-owner strong{font-size:16px}body.h5 .center-owner small{font-size:12px;color:#537571}
 body.h5 .member-directory nav{display:flex;flex-direction:column;gap:10px}
+body.h5 .member-directory .account-flat-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:0}
+body.h5 .member-directory .account-flat-grid .center-entry{min-height:64px;border-radius:12px;padding:8px 3px;white-space:normal}
 body.h5 .member-directory .center-section{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px 0;padding:10px 6px 7px;background:#fff;border-radius:13px;border:1px solid #e8edee}
 body.h5 .member-directory .center-section:has(>a:nth-of-type(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
 body.h5 .member-directory h3{grid-column:1/-1;margin:0 8px 1px;font-size:14px;color:#283d40;font-weight:600}
@@ -2815,7 +2818,7 @@ function coverBadge(p,cls='hot-badge'){
 }
 function videoCard(p,editorial=false){
   return `<article class="feed-post">${link('detail',`<div class="video-surface"><img class="cover" src="${p.cover}" alt=""><span class="shade"></span>
-    ${coverBadge(p)}${articleIds.has(p.id)?'<span class="result-article">文章</span>':'<span class="play">'+icon('play')+'</span>'}
+    ${coverBadge(p)}${articleIds.has(p.id)?'':'<span class="play">'+icon('play')+'</span>'}
     <div class="video-info"><h3>${markedTitle(p.title)}</h3><div class="video-meta"><span class="category">${esc(p.category)}</span>
     <div class="byline"><span>${p.author}</span><time>${postTime(p)}</time>${icon('commentDark')}<span>${totalComments(p)}</span></div></div></div></div>
     ${editorial?`<p class="editor-note"><b>推荐理由</b>${esc(editorNotes[p.id][1])}</p>`:''}`,'video-card',editorial?{id:p.id,from:'daily'}:{id:p.id})}</article>`;
@@ -2845,7 +2848,7 @@ function home(){
 // Use the post itself as the source for the title, preview and destination.
 
 function trendStatus(p,rank,change,heat,now,hotIds){
-  const elapsed=Math.floor(Math.max(0,now-p.firstRankedAt)/(trendRules.refreshMinutes*60000));
+  const elapsed=Math.floor(Math.max(0,now-p.firstRankedAt)/(trendRules.refreshDays*86400000));
   const hot=hotIds.has(String(p.id));
   const fresh=elapsed<=trendRules.newCycles;
   const badges=[];
@@ -2972,7 +2975,7 @@ function suggestionKind(p){
 function suggestionCard(p,caption){
   const kind=suggestionKind(p),page=kind==='post'?'discussion':['comic','novel'].includes(kind)?'book':'detail';
   const title=esc(p.title||p.text.slice(0,30));
-  return link(page,`<span class="suggestion-art"><img src="${p.cover}" alt="">${coverBadge(p)}<small>${libraryKinds[kind]}</small></span>
+  return link(page,`<span class="suggestion-art"><img src="${p.cover}" alt="">${coverBadge(p)}</span>
     <strong title="${title}">${title}</strong><span class="suggestion-caption">${esc(caption)}</span>`,'suggestion-card',{id:p.id});
 }
 function closeQuery(a,b){
@@ -3054,14 +3057,12 @@ function search(){
   if(!word)return `<main class="main search-main">${q.has('trends')?'':searchDiscovery()}${hotPanel(true)}</main>`;
 
   const {found,posts,books,key}=searchMatches(word);
-  const groups={article:found.filter(p=>articleIds.has(p.id)),video:found.filter(p=>!articleIds.has(p.id)),post:posts,comic:books.filter(b=>b.type==='漫画'),novel:books.filter(b=>b.type==='小说')};
   const all=[...found,...posts,...books].sort((a,b)=>Number(normalizeSearch(b.title).includes(key))-Number(normalizeSearch(a.title).includes(key)));
   const results=all;
-  const counts=Object.entries(libraryKinds).map(([id,label])=>`${label} ${id==='all'?all.length:groups[id].length}`).join(' · ');
   const card=p=>p.type==='小说'||p.type==='漫画'?bookRow(p):p.type?communityPost(p):videoCard(p);
   const row=p=>card(p);
   const empty=results.length?'':searchEmpty(word,'all');
-  return `<main class="main search-main search-results"><div class="home-layout"><section><div class="result-heading"><h2>搜索结果 <small class="muted">${counts}</small></h2><p>“${esc(word)}” · 找到 ${results.length} 条相关内容</p></div>
+  return `<main class="main search-main search-results"><div class="home-layout"><section><div class="result-heading"><h2>搜索结果</h2><p>“${esc(word)}” · 找到 ${results.length} 条相关内容</p></div>
     ${results.length?`<div class="feed-list">${interleavePosts(pageItems(results),row,'feed-ad')}</div>${pager(results)}`:empty}</section>${phone?'':hotPanel()}</div></main>`;
 }
 function closeSearchMenu(){const menu=$('.search-popover');if(menu)menu.hidden=true;}
@@ -3530,7 +3531,7 @@ function author(){
 'use strict';
 
 // Existing history contains numeric video IDs. Keep the original post and book keys.
-const libraryKinds={all:'全部',article:'文章',video:'视频',post:'帖子',comic:'漫画',novel:'小说'};
+const libraryKinds={all:'全部'};
 const librarySize=5;
 const articleIds=new Set([3,6,7,10,13,16,18]);
 const beijingTime=()=>new Date(Date.now()+8*3600000).toISOString().slice(0,16).replace('T',' ');
@@ -3630,14 +3631,13 @@ function changeFavorite(key){
   render(true);toast(on?'已加入我的收藏':'已取消收藏');
 }
 function recentEntries(){
-  return state.history.map(libraryEntry).filter(Boolean).slice(0,5).map(item=>`<a href="${item.resume||item.url}" class="recent-entry">${recordCover(item)}<span><b>${esc(item.title)}</b><small>${item.at?`<em>${item.watchLabel}</em> · ${item.position} · ${esc(item.at.slice(5))}`:`${libraryKinds[item.kind]} · ${esc(item.author)} · ${esc((state.historyDates[item.key]||'').slice(5))}`}</small></span></a>`).join('');
+  return state.history.map(libraryEntry).filter(Boolean).slice(0,5).map(item=>`<a href="${item.resume||item.url}" class="recent-entry">${recordCover(item)}<span><b>${esc(item.title)}</b><small>${item.at?`<em>${item.watchLabel}</em> · ${item.position} · ${esc(item.at.slice(5))}`:`${esc(item.author)} · ${esc((state.historyDates[item.key]||'').slice(5))}`}</small></span></a>`).join('');
 }
 initLibrary();
 
 function recordFilters(){
   const cleanDate=s=>/^\d{4}-\d\d-\d\d$/.test(s)&&Number.isFinite(Date.parse(s))?s:'';
-  const kind=q.get('kind');
-  return {tab:q.get('tab'),kind:Object.hasOwn(libraryKinds,kind)?kind:'all',from:cleanDate(q.get('from')||q.get('date')),to:cleanDate(q.get('to')||q.get('date'))};
+  return {tab:q.get('tab'),kind:'all',from:cleanDate(q.get('from')||q.get('date')),to:cleanDate(q.get('to')||q.get('date'))};
 }
 function rangeLabel(from,to){
   return `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M7 14h2m3 0h2m-7 3h2"/></svg><span>${from?dayText(from):'开始日期'}</span><i>至</i><span>${to?dayText(to):'结束日期'}</span>`;
@@ -3649,7 +3649,7 @@ function recordRow(item,tab,time,dayLabel){
   const tag=picking?'button':'a';
   const destination=picking?`type="button" data-action="folder-pick" data-id="${esc(item.key)}" aria-pressed="${checked}"`:`href="${browsing&&item.resume||item.url}"`;
   return `<div class="record-row" data-kind="${item.kind}" data-key="${esc(item.key)}">
-    <${tag} class="record-link" ${destination}>${browsing?recordCover(item):`<img src="${item.cover}" alt="">`}<div class="record-copy"><small>${libraryKinds[item.kind]} · ${esc(item.category)}</small><h3>${esc(item.title)}</h3><p>${meta}</p></div><span class="record-view">${picking?'<i class="pick-circle">'+(checked?glyph('Check'):'')+'</i>':browsing&&item.at?item.watchLabel:browsing&&item.chapter?'继续阅读':'查看 '+glyph('ChevronRight')}</span></${tag}>
+    <${tag} class="record-link" ${destination}>${browsing?recordCover(item):`<img src="${item.cover}" alt="">`}<div class="record-copy"><small>${esc(item.category)}</small><h3>${esc(item.title)}</h3><p>${meta}</p></div><span class="record-view">${picking?'<i class="pick-circle">'+(checked?glyph('Check'):'')+'</i>':browsing&&item.at?item.watchLabel:browsing&&item.chapter?'继续阅读':'查看 '+glyph('ChevronRight')}</span></${tag}>
     ${picking?'':action(browsing?'delete-history':'remove-favorite',remove,'record-remove',`data-id="${esc(item.key)}" aria-label="${remove} ${esc(item.title)}"`)}
   </div>`;
 }
@@ -3672,12 +3672,12 @@ function libraryPanel(){
     }
     list+=recordRow(item,tab,time,label);
   }
-  if(!shown.length)list=`<div class="empty record-empty">${icon(browsing?'history':'heart')}<h3>${all.length?'没有符合条件的记录':browsing?'暂无浏览记录':'还没有收藏内容'}</h3><p>${all.length?'试试其他分类或时间范围':browsing?'看过的内容会出现在这里':'点击内容详情里的收藏按钮，方便下次查看'}</p>${all.length?action('reset-account-filter','查看全部','btn soft'):link('home','回首页看看','btn soft')}</div>`;
+  if(!shown.length)list=`<div class="empty record-empty">${icon(browsing?'history':'heart')}<h3>${all.length?'没有符合条件的记录':browsing?'暂无浏览记录':'还没有收藏内容'}</h3><p>${all.length?'试试其他时间范围':browsing?'看过的内容会出现在这里':'点击内容详情里的收藏按钮，方便下次查看'}</p>${all.length?action('reset-account-filter','查看全部','btn soft'):link('home','回首页看看','btn soft')}</div>`;
   const first=all.length?(dates[all.at(-1).key]||'').slice(0,10):'';
   const last=all.length?(dates[all[0].key]||'').slice(0,10):'';
   const start=from||(!to&&first&&last?first:''),end=to||(!from&&first&&last?last:'');
   return `<section class="records" aria-label="${browsing?'浏览记录':'收藏记录'}">
-    ${browsing?'':folderTools(shown)}<div class="record-kinds" role="group" aria-label="内容分类">${Object.entries(libraryKinds).map(([k,name])=>action('record-kind',name,k===kind?'selected':'',`data-value="${k}" aria-pressed="${k===kind}"`)).join('')}</div>
+    ${browsing?'':folderTools(shown)}
     <div class="record-tools"><span class="range-title">${browsing?'浏览':'收藏'}时间</span>
       <button type="button" class="range-field" data-action="record-range" aria-expanded="false" aria-controls="range-calendar" data-from="${from}" data-to="${to}">${rangeLabel(start,end)}</button>
       ${action('record-apply','筛选','btn')}${action('reset-account-filter','重置','btn white')}
@@ -3697,7 +3697,7 @@ function setRecordFilters(params){
     if(!params.page)collectionSelection.clear();
     const folder=params.folder||currentFolder();if(folder!=='all')next.set('folder',folder);
   }
-  for(const key of ['kind','from','to','page'])if(params[key]&&params[key]!=='all')next.set(key,params[key]);
+  for(const key of ['from','to','page'])if(params[key]&&params[key]!=='all')next.set(key,params[key]);
   q=next;history.replaceState(history.state,'',href('account',q));
   $('.records').outerHTML=libraryPanel();
   const panel=$('.records');if(panel.getBoundingClientRect().top<0)panel.scrollIntoView({block:'start'});
@@ -4902,7 +4902,7 @@ for(const [i,title] of trendReserveTitles.entries()){
     topics:[subject,tag,'实时热点'],published,time:new Date(published+28800000).toISOString().slice(5,16).replace('T',' '),firstRankedAt:trendSnapshot};
   POSTS.push(post);trendPosts.push(post);
 }
-// Synthetic five-minute cohorts model a live hourly ranking. They are not production event data.
+// Synthetic five-day cohorts model a daily ranking. They are not production event data.
 const trendSamples=[
   [180,14,8,11,2,6],[150,12,7,8,2,5],[100,8,5,5,1,4],[104,7,4,6,2,3],[98,8,3,5,1,3],
   [95,6,4,5,1,3],[88,7,4,4,1,3],[90,7,3,5,2,2],[89,5,3,4,1,3],[80,6,3,4,1,2],
@@ -4912,32 +4912,32 @@ const trendSamples=[
   [42,2,1,1,0,0],[37,2,1,1,0,0],[32,2,1,1,0,0],[29,2,1,0,0,0],[27,1,0,1,0,0],
   [26,2,1,1,0,1],[25,2,1,1,0,1],[24,1,1,1,0,1],[23,1,1,1,0,1],[22,1,1,1,0,1]
 ];
-const trendDefaults={base:100000,points:[1000,5000,8000,6000,1000,10000],refreshMinutes:60,listLimit:30,batchSize:10,hotGrowthPercent:30,hotTopN:5,newCycles:3,decayEnds:[20,40,60],decayWeights:[70,40,0],decayVersion:2};
-const storedTrendRules=read('adminTrends',{});const migratedTrendPoints=Array.isArray(storedTrendRules.points)?(storedTrendRules.points.length===6?storedTrendRules.points.slice():storedTrendRules.points.length===5?[...storedTrendRules.points.slice(0,4),1000,storedTrendRules.points[4]]:trendDefaults.points.slice()):trendDefaults.points.slice();
-const storedDecayEnds=storedTrendRules.decayEnds,storedDecayWeights=storedTrendRules.decayWeights,hasLegacyDecayDefaults=Array.isArray(storedDecayEnds)&&storedDecayEnds.length===3&&storedDecayEnds.every((v,i)=>v===[15,30,60][i])&&Array.isArray(storedDecayWeights)&&storedDecayWeights.length===3&&storedDecayWeights.every((v,i)=>v===[100,70,40][i]);
-const validStoredDecayEnds=Array.isArray(storedDecayEnds)&&storedDecayEnds.length===3&&storedDecayEnds.every(Number.isInteger)&&storedDecayEnds[0]>0&&storedDecayEnds[0]<storedDecayEnds[1]&&storedDecayEnds[1]<storedDecayEnds[2]&&storedDecayEnds[2]<=60;
-const validStoredDecayWeights=Array.isArray(storedDecayWeights)&&storedDecayWeights.length===3&&storedDecayWeights.every(v=>Number.isInteger(v)&&v>=0&&v<=100);
-const currentDecayFormat=Number(storedTrendRules.decayVersion)===2;
-const migratedDecayEnds=hasLegacyDecayDefaults?trendDefaults.decayEnds.slice():validStoredDecayEnds?storedDecayEnds.slice():trendDefaults.decayEnds.slice();
-const migratedDecayWeights=hasLegacyDecayDefaults?trendDefaults.decayWeights.slice():validStoredDecayWeights?(currentDecayFormat?storedDecayWeights.slice():[storedDecayWeights[1],storedDecayWeights[2],0]):trendDefaults.decayWeights.slice();
-const trendRules={...trendDefaults,...storedTrendRules,points:migratedTrendPoints,decayEnds:migratedDecayEnds,decayWeights:migratedDecayWeights};if(!Number.isInteger(trendRules.hotTopN)||trendRules.hotTopN<0||trendRules.hotTopN>100)trendRules.hotTopN=trendDefaults.hotTopN;delete trendRules.minViews;trendRules.batchSize=10;
+const trendDefaults={base:100000,points:[1000,5000,8000,6000,1000],refreshDays:1,listLimit:30,batchSize:10,hotGrowthPercent:30,hotTopN:5,newCycles:3,decayDays:[20,40,60],decayWeights:[70,40,0],decayVersion:3};
+const storedTrendRules=read('adminTrends',{});
+const storedRefreshDays=Number.isInteger(storedTrendRules.refreshDays)&&storedTrendRules.refreshDays>0?storedTrendRules.refreshDays:Number.isFinite(Number(storedTrendRules.refreshMinutes))?Math.max(1,Math.ceil(Number(storedTrendRules.refreshMinutes)/1440)):trendDefaults.refreshDays;
+const migratedTrendPoints=Array.isArray(storedTrendRules.points)?(storedTrendRules.points.length>=5?storedTrendRules.points.slice(0,5):trendDefaults.points.slice()):trendDefaults.points.slice();
+const storedDecayDays=Array.isArray(storedTrendRules.decayDays)?storedTrendRules.decayDays:Array.isArray(storedTrendRules.decayEnds)&&Number(storedTrendRules.decayVersion)>=3?storedTrendRules.decayEnds:trendDefaults.decayDays;
+const migratedDecayDays=Array.isArray(storedDecayDays)&&storedDecayDays.length===3&&storedDecayDays.every(Number.isInteger)&&storedDecayDays[0]>0&&storedDecayDays[0]<storedDecayDays[1]&&storedDecayDays[1]<storedDecayDays[2]?storedDecayDays.slice():trendDefaults.decayDays.slice();
+const storedDecayWeights=storedTrendRules.decayWeights;
+const migratedDecayWeights=Array.isArray(storedDecayWeights)&&storedDecayWeights.length===3&&storedDecayWeights.every(v=>Number.isInteger(v)&&v>=0&&v<=100)?storedDecayWeights.slice():trendDefaults.decayWeights.slice();
+const trendRules={...trendDefaults,...storedTrendRules,refreshDays:storedRefreshDays,points:migratedTrendPoints,decayDays:migratedDecayDays,decayWeights:migratedDecayWeights};if(!Number.isInteger(trendRules.hotTopN)||trendRules.hotTopN<0||trendRules.hotTopN>100)trendRules.hotTopN=trendDefaults.hotTopN;delete trendRules.minViews;delete trendRules.refreshMinutes;delete trendRules.decayEnds;trendRules.batchSize=10;
 let adminMode=false,adminCycleShift=0,adminPage='config';
 const storedTrendBoard=read('adminTrendBoard',{});
 const trendBoard={hidden:Array.isArray(storedTrendBoard.hidden)?storedTrendBoard.hidden.map(Number):[],replacements:storedTrendBoard.replacements&&typeof storedTrendBoard.replacements==='object'?{...storedTrendBoard.replacements}:{},heat:storedTrendBoard.heat&&typeof storedTrendBoard.heat==='object'?{...storedTrendBoard.heat}:{},tagOverrides:storedTrendBoard.tagOverrides&&typeof storedTrendBoard.tagOverrides==='object'&&!Array.isArray(storedTrendBoard.tagOverrides)?{...storedTrendBoard.tagOverrides}:{}};
-function trendNow(){return Date.now()+(adminMode?adminCycleShift*trendRules.refreshMinutes*60000:0)}function trendGrowthPct(current,previous){return previous>0?(current-previous)/previous*100:0}function trendFormatHeat(score){return (Math.floor(score/100)/100).toFixed(2)+'万'}
-const trendAdminFields=[{key:'base',label:'统一基础热度',unit:'分',min:0,max:10000000,step:10000},{key:'refreshMinutes',label:'榜单更新间隔',unit:'分钟',min:60,max:1440,step:60},{key:'listLimit',label:'每轮上榜数量',unit:'条',min:1,max:100,step:1},{key:'hotGrowthPercent',label:'「热」涨幅门槛',unit:'%',min:0,max:1000,step:1},{key:'hotTopN',label:'「热」标记前 N 名涨幅',unit:'名',min:0,max:100,step:1},{key:'newCycles',label:'「新」后续保留轮数',unit:'轮',min:0,max:24,step:1}];
-function trendDecayWeight(minutes){if(minutes<trendRules.decayEnds[0])return 1;if(minutes<trendRules.decayEnds[1])return trendRules.decayWeights[0]/100;if(minutes<trendRules.decayEnds[2])return trendRules.decayWeights[1]/100;return trendRules.decayWeights[2]/100}
-function trendScore(cohorts){let views=0,recent=0,points=0;for(const {minutes,counts} of cohorts){if(minutes<0||minutes>=60)continue;const weight=trendDecayWeight(minutes);const normalized=counts.length===5?[...counts.slice(0,4),0,counts[4]]:counts;views+=normalized[0];if(minutes<trendRules.decayEnds[0])recent+=normalized[0];points+=normalized.reduce((sum,count,i)=>sum+count*(trendRules.points[i]||0),0)*weight}return {views,recent,heat:trendRules.base+points}}
-function sampleTrend(i,cycle){const initial=trendSamples[i],cohorts=[],waves=[.72,.86,1,1.14,1.29,1.46,1.05,.94],volume=waves[((cycle*5+i*3)%waves.length+waves.length)%waves.length];for(let bin=0;bin<12;bin++){const wave=.90+((i*13+bin*17+cycle*19)%21)/100;cohorts.push({minutes:(11-bin)*5+2,counts:initial.map(v=>Math.round(v*volume*wave/12))})}return trendScore(cohorts)}
-function rankedTopics(now=trendNow(),limit=trendRules.listLimit){const cycle=Math.max(0,Math.floor((now-trendSnapshot)/(trendRules.refreshMinutes*60000)));return trendPosts.map((p,i)=>{const current=sampleTrend(i,cycle),previous=cycle?sampleTrend(i,cycle-1).heat:trendRules.base;return {...current,p,change:trendGrowthPct(current.heat,previous)}}).filter(row=>row.views>=20).sort((a,b)=>b.heat-a.heat||b.recent-a.recent||a.p.id-b.p.id).slice(0,limit)}
+function trendNow(){return Date.now()+(adminMode?adminCycleShift*trendRules.refreshDays*86400000:0)}function trendGrowthPct(current,previous){return previous>0?(current-previous)/previous*100:0}function trendFormatHeat(score){return (Math.floor(score/100)/100).toFixed(2)+'万'}
+const trendAdminFields=[{key:'base',label:'统一基础热度',unit:'分',min:0,max:10000000,step:10000},{key:'refreshDays',label:'榜单更新间隔',unit:'天',min:1,max:30,step:1},{key:'listLimit',label:'每轮上榜数量',unit:'条',min:1,max:100,step:1},{key:'hotGrowthPercent',label:'「热」涨幅门槛',unit:'%',min:0,max:1000,step:1},{key:'hotTopN',label:'「热」标记前 N 名涨幅',unit:'名',min:0,max:100,step:1},{key:'newCycles',label:'「新」后续保留轮数',unit:'轮',min:0,max:24,step:1}];
+function trendDecayWeight(days){if(days<trendRules.decayDays[0])return 1;if(days<trendRules.decayDays[1])return trendRules.decayWeights[0]/100;if(days<trendRules.decayDays[2])return trendRules.decayWeights[1]/100;return trendRules.decayWeights[2]/100}
+function trendScore(cohorts){let views=0,recent=0,points=0;for(const {days,counts} of cohorts){if(days<0||days>=trendRules.decayDays[2])continue;const weight=trendDecayWeight(days);const normalized=counts.length>5?counts.slice(0,5):counts;views+=normalized[0]||0;if(days<trendRules.decayDays[0])recent+=normalized[0]||0;points+=normalized.reduce((sum,count,i)=>sum+count*(trendRules.points[i]||0),0)*weight}return {views,recent,heat:trendRules.base+points}}
+function sampleTrend(i,cycle){const initial=trendSamples[i],cohorts=[],waves=[.72,.86,1,1.14,1.29,1.46,1.05,.94],volume=waves[((cycle*5+i*3)%waves.length+waves.length)%waves.length];for(let bin=0;bin<12;bin++){const wave=.90+((i*13+bin*17+cycle*19)%21)/100;cohorts.push({days:(11-bin)*5+2,counts:initial.map(v=>Math.round(v*volume*wave/12))})}return trendScore(cohorts)}
+function rankedTopics(now=trendNow(),limit=trendRules.listLimit){const cycle=Math.max(0,Math.floor((now-trendSnapshot)/(trendRules.refreshDays*86400000)));return trendPosts.map((p,i)=>{const current=sampleTrend(i,cycle),previous=cycle?sampleTrend(i,cycle-1).heat:trendRules.base;return {...current,p,change:trendGrowthPct(current.heat,previous)}}).filter(row=>row.views>=20).sort((a,b)=>b.heat-a.heat||b.recent-a.recent||a.p.id-b.p.id).slice(0,limit)}
 function saveTrendBoard(){if(!save('adminTrendBoard',{hidden:trendBoard.hidden.slice(),replacements:{...trendBoard.replacements},heat:{...trendBoard.heat},tagOverrides:{...trendBoard.tagOverrides}})){toast('保存失败，请检查浏览器空间');return false}return true}
 function adminBoardRows(now=trendNow()){
  const all=rankedTopics(now,trendPosts.length),byId=new Map(all.map(row=>[String(row.p.id),row])),source=rankedTopics(now,trendRules.listLimit),hidden=new Set(trendBoard.hidden.map(String)),replacements=trendBoard.replacements||{},used=new Set(),rows=[];
   for(const row of source){const sourceId=String(row.p.id);if(hidden.has(sourceId))continue;const replacementId=String(replacements[sourceId]||'');const replacementPost=replacementId?POSTS.find(post=>String(post.id)===replacementId):null;const rankedReplacement=byId.get(replacementId);const chosen=rankedReplacement||replacementPost?rankedReplacement||{...row,p:{...replacementPost,firstRankedAt:Number(replacementPost.firstRankedAt)||now},change:0,recent:0}:row;if(used.has(String(chosen.p.id))||hidden.has(String(chosen.p.id)))continue;used.add(String(chosen.p.id));rows.push({...chosen,boardSourceId:sourceId})}
   for(const row of all){const id=String(row.p.id);if(rows.length>=trendRules.listLimit)break;if(!used.has(id)&&!hidden.has(id)){used.add(id);rows.push({...row,boardSourceId:id})}}
- return rows.map(row=>{const value=trendBoard.heat[String(row.p.id)];if(!Number.isFinite(Number(value))||value==='')return row;const idx=trendPosts.findIndex(post=>post.id===row.p.id),cycle=Math.max(0,Math.floor((now-trendSnapshot)/(trendRules.refreshMinutes*60000))),previous=cycle&&idx>=0?sampleTrend(idx,cycle-1).heat:trendRules.base;return {...row,heat:Number(value),change:trendGrowthPct(Number(value),previous),manualHeat:true}}).sort((a,b)=>b.heat-a.heat||b.recent-a.recent||a.p.id-b.p.id).slice(0,trendRules.listLimit)
+ return rows.map(row=>{const value=trendBoard.heat[String(row.p.id)];if(!Number.isFinite(Number(value))||value==='')return row;const idx=trendPosts.findIndex(post=>post.id===row.p.id),cycle=Math.max(0,Math.floor((now-trendSnapshot)/(trendRules.refreshDays*86400000))),previous=cycle&&idx>=0?sampleTrend(idx,cycle-1).heat:trendRules.base;return {...row,heat:Number(value),change:trendGrowthPct(Number(value),previous),manualHeat:true}}).sort((a,b)=>b.heat-a.heat||b.recent-a.recent||a.p.id-b.p.id).slice(0,trendRules.listLimit)
 }
-function adminTagAutomatic(row,now=trendNow(),hotIds=trendHotIds(adminBoardRows(now))){const age=Math.floor(Math.max(0,now-(Number(row.p.firstRankedAt)||now))/(trendRules.refreshMinutes*60000));return {hot:hotIds.has(String(row.p.id)),new:age<=trendRules.newCycles}}
+function adminTagAutomatic(row,now=trendNow(),hotIds=trendHotIds(adminBoardRows(now))){const age=Math.floor(Math.max(0,now-(Number(row.p.firstRankedAt)||now))/(trendRules.refreshDays*86400000));return {hot:hotIds.has(String(row.p.id)),new:age<=trendRules.newCycles}}
 function adminTagVisible(row,key,automatic){const override=trendBoard.tagOverrides[String(row.p.id)]?.[key];return typeof override==='boolean'?override:automatic}
 function adminTagButton(row,key,label,automatic){const visible=adminTagVisible(row,key,automatic),id=String(row.p.id);return '<button type=button class="admin-mark admin-mark-toggle '+key+(visible?'':' is-off')+'" data-action=board-tag-toggle data-post-id="'+esc(id)+'" data-tag="'+key+'" aria-pressed="'+visible+'" title="点击'+(visible?'下架':'上架')+'「'+label+'」标签">'+label+'</button>'}
 function toggleBoardTag(id,key){id=String(id);if(key!=='hot'&&key!=='new')return;const row=adminBoardRows().find(item=>String(item.p.id)===id);if(!row){toast('当前榜单行已变化，请刷新后重试');return}const automatic=adminTagAutomatic(row)[key],visible=adminTagVisible(row,key,automatic);trendBoard.tagOverrides[id]={...(trendBoard.tagOverrides[id]||{}),[key]:!visible};if(saveTrendBoard()){render(true);toast('「'+(key==='hot'?'热':'新')+'」标签已'+(!visible?'上架':'下架'))}}
@@ -4945,17 +4945,17 @@ function trendAdminHeader(title,actionText,actionPage){return '<header class=adm
 function trendAdminPage(){
  if(adminPage==='data')return trendAdminDataPage();
  const fields=trendAdminFields.map(f=>'<label class=admin-field for=trend-'+f.key+'><span>'+esc(f.label)+'</span><div><input id=trend-'+f.key+' name='+esc(f.key)+' type=number min='+f.min+' max='+f.max+' step='+f.step+' value='+esc(trendRules[f.key])+' required><em>'+esc(f.unit)+'</em></div></label>').join('');
- const scores=[['浏览',0],['收藏',1],['关注作者',2],['评论',3],['无效分享',4],['有效分享',5]].map(([label,i])=>'<label class=admin-score><span>'+label+'</span><input name=points.'+i+' type=number min=0 max=1000000 step=100 value='+esc(trendRules.points[i])+' required><span>分</span></label>').join('');
-  const decayStages=[0,1,2].map(i=>'<fieldset class=admin-decay-stage><legend>第'+(i+1)+'阶段</legend><label>达到 <input name=decayEnds.'+i+' type=number min=1 max=60 step=1 value='+esc(trendRules.decayEnds[i])+' required> 分钟时降至 <input name=decayWeights.'+i+' type=number min=0 max=100 step=1 value='+esc(trendRules.decayWeights[i])+' required> %</label></fieldset>').join('');
-  return '<main class="main admin-main">'+trendAdminHeader('实时热点后台配置','实时热点数据','data')+'<section class="panel admin-config-panel"><h2>榜单参数</h2><form data-form=trend-admin><div class=admin-fields>'+fields+'</div><h2 class=score-title>六类互动分值</h2><div class=admin-scores>'+scores+'</div><h2 class=score-title>三阶段衰减配置</h2><div class=admin-decay-stages>'+decayStages+'</div><div class=admin-actions><button type=submit class=btn>保存</button></div></form></section></main>'
+ const scores=[['浏览',0],['收藏',1],['点赞',2],['评论',3],['无效分享',4]].map(([label,i])=>'<label class=admin-score><span>'+label+'</span><input name=points.'+i+' type=number min=0 max=1000000 step=100 value='+esc(trendRules.points[i])+' required><span>分</span></label>').join('');
+  const decayStages=[0,1,2].map(i=>'<fieldset class=admin-decay-stage><legend>第'+(i+1)+'阶段</legend><label>达到 <input name=decayDays.'+i+' type=number min=1 max=365 step=1 value='+esc(trendRules.decayDays[i])+' required> 天时降至 <input name=decayWeights.'+i+' type=number min=0 max=100 step=1 value='+esc(trendRules.decayWeights[i])+' required> %</label></fieldset>').join('');
+  return '<main class="main admin-main">'+trendAdminHeader('实时热点后台配置','实时热点数据','data')+'<section class="panel admin-config-panel"><h2>榜单参数</h2><form data-form=trend-admin><div class=admin-fields>'+fields+'</div><h2 class=score-title>五类互动分值</h2><div class=admin-scores>'+scores+'</div><h2 class=score-title>三阶段衰减配置</h2><div class=admin-decay-stages>'+decayStages+'</div><div class=admin-actions><button type=submit class=btn>保存</button></div></form></section></main>'
 }
 function trendAdminDataPage(){
  const now=trendNow(),rows=adminBoardRows(now),hotIds=trendHotIds(rows);
   const body=rows.map((row,i)=>{const id=String(row.p.id),sourceId=String(row.boardSourceId||id),automatic=adminTagAutomatic(row,now,hotIds),hot=adminTagButton(row,'hot','热',automatic.hot),fresh=adminTagButton(row,'new','新',automatic.new),growth=Number(row.change)||0;return '<tr><td>'+(i+1)+'</td><td class=admin-post-title>'+esc(row.p.title)+(row.manualHeat?'<small>已手动调整热度</small>':'')+'</td><td>'+trendFormatHeat(row.heat)+'</td><td class='+(growth>0?'admin-growth-up':growth<0?'admin-growth-down':'')+'>'+(growth>0?'+':'')+growth.toFixed(1)+'%</td><td class=admin-marks>'+hot+fresh+'</td><td><div class=admin-row-actions><form data-form=board-heat data-post-id="'+id+'"><label class=sr-only>设置'+esc(row.p.title)+'的热度分</label><input name=heat type=number min=0 max=1000000000 step=1000 value="'+Math.round(row.heat)+'" required><button class="btn white" type=submit>改热度</button></form><button type=button class="btn white admin-replace-trigger" data-action=board-replace-open data-post-id="'+sourceId+'" data-current-post-id="'+id+'">替换</button><button type=button class="btn danger" data-action=board-hide data-post-id="'+id+'">下架</button></div></td></tr>'}).join('');
-  return '<main class="main admin-main">'+trendAdminHeader('实时热点数据','返回配置','config')+'<section class="panel admin-data-panel"><div class=admin-data-summary><strong>当前上榜 '+rows.length+' 条</strong><span>最多 '+trendRules.listLimit+' 条 · 每 '+trendRules.refreshMinutes+' 分钟更新</span></div><div class=admin-preview-scroll><table class="admin-preview admin-data-table"><thead><tr><th>序</th><th>帖子</th><th>热度</th><th>单轮涨幅</th><th>标签</th><th>管理员操作</th></tr></thead><tbody>'+body+'</tbody></table></div></section></main>'
+  return '<main class="main admin-main">'+trendAdminHeader('实时热点数据','返回配置','config')+'<section class="panel admin-data-panel"><div class=admin-data-summary><strong>当前上榜 '+rows.length+' 条</strong><span>最多 '+trendRules.listLimit+' 条 · 每 '+trendRules.refreshDays+' 天更新</span></div><div class=admin-preview-scroll><table class="admin-preview admin-data-table"><thead><tr><th>序</th><th>帖子</th><th>热度</th><th>单轮涨幅</th><th>标签</th><th>管理员操作</th></tr></thead><tbody>'+body+'</tbody></table></div></section></main>'
 }
-function applyTrendAdmin(form){if(!form.reportValidity())return;const data=new FormData(form),next={...trendRules,points:[0,1,2,3,4,5].map(i=>Number(data.get('points.'+i))),decayEnds:[0,1,2].map(i=>Number(data.get('decayEnds.'+i))),decayWeights:[0,1,2].map(i=>Number(data.get('decayWeights.'+i)))};for(const f of trendAdminFields)next[f.key]=Number(data.get(f.key));
- if(!Number.isInteger(next.base)||next.base<0||!Number.isInteger(next.refreshMinutes)||next.refreshMinutes<60||next.refreshMinutes%60!==0||!Number.isInteger(next.listLimit)||next.listLimit<1||next.listLimit>100||!Number.isInteger(next.hotGrowthPercent)||next.hotGrowthPercent<0||!Number.isInteger(next.hotTopN)||next.hotTopN<0||next.hotTopN>100||!Number.isInteger(next.newCycles)||next.newCycles<0||next.newCycles>24||next.points.some(v=>!Number.isInteger(v)||v<0)||next.decayEnds.some(v=>!Number.isInteger(v)||v<1||v>60)||!(next.decayEnds[0]<next.decayEnds[1]&&next.decayEnds[1]<next.decayEnds[2])||next.decayWeights.some(v=>!Number.isInteger(v)||v<0||v>100)){toast('衰减阶段必须按时间递增，权重需在0%至100%之间。');return}
+function applyTrendAdmin(form){if(!form.reportValidity())return;const data=new FormData(form),next={...trendRules,points:[0,1,2,3,4].map(i=>Number(data.get('points.'+i))),decayDays:[0,1,2].map(i=>Number(data.get('decayDays.'+i))),decayWeights:[0,1,2].map(i=>Number(data.get('decayWeights.'+i)))};for(const f of trendAdminFields)next[f.key]=Number(data.get(f.key));
+ if(!Number.isInteger(next.base)||next.base<0||!Number.isInteger(next.refreshDays)||next.refreshDays<1||next.refreshDays>30||!Number.isInteger(next.listLimit)||next.listLimit<1||next.listLimit>100||!Number.isInteger(next.hotGrowthPercent)||next.hotGrowthPercent<0||!Number.isInteger(next.hotTopN)||next.hotTopN<0||next.hotTopN>100||!Number.isInteger(next.newCycles)||next.newCycles<0||next.newCycles>24||next.points.some(v=>!Number.isInteger(v)||v<0)||next.decayDays.some(v=>!Number.isInteger(v)||v<1||v>365)||!(next.decayDays[0]<next.decayDays[1]&&next.decayDays[1]<next.decayDays[2])||next.decayWeights.some(v=>!Number.isInteger(v)||v<0||v>100)){toast('衰减阶段必须按天递增，权重需在0%至100%之间。');return}
  Object.assign(trendRules,next);adminCycleShift=0;if(!save('adminTrends',{...trendRules,points:trendRules.points.slice()})){toast('保存失败，请检查浏览器空间');return}render(true);toast('设置已保存');}
 function applyBoardHeat(form){if(!form.reportValidity())return;const id=String(form.dataset.postId),heat=Number(new FormData(form).get('heat'));if(!Number.isSafeInteger(heat)||heat<0){toast('请输入有效的非负整数热度');return}trendBoard.heat[id]=heat;if(saveTrendBoard()){render(true);toast('帖子热度已更新')}}
 function openBoardReplacement(sourceId,currentId){sourceId=String(sourceId);currentId=String(currentId);const rows=adminBoardRows(),sourceRow=rows.find(row=>String(row.boardSourceId||row.p.id)===sourceId);if(!sourceRow){toast('当前榜单行已变化，请刷新后重试');return}const onBoard=new Set(rows.map(row=>String(row.p.id))),hidden=new Set(trendBoard.hidden.map(String)),replacementTargets=new Set(Object.values(trendBoard.replacements||{}).map(String)),posts=[...new Map(POSTS.filter(post=>post&&post.id!=null).map(post=>[String(post.id),post])).values()];const options=posts.map(post=>{const id=String(post.id),unavailable=id===currentId||onBoard.has(id)||hidden.has(id)||replacementTargets.has(id),status=id===currentId?'当前榜单内容':hidden.has(id)?'已下架':onBoard.has(id)?'已在榜单':replacementTargets.has(id)?'已被用于替换':'可替换';return '<button type=button class=admin-replace-option data-action=board-replace-select data-source-id="'+esc(sourceId)+'" data-replacement-id="'+esc(id)+'" data-post-title="'+esc(post.title||'')+'" '+(unavailable?'disabled':'')+'><span>#'+esc(id)+'</span><strong>'+esc(post.title||'未命名帖子')+'</strong><small>'+esc(post.category||'未分类')+' · '+esc(post.author||'未知作者')+' · '+status+'</small></button>'}).join('');modal('选择替换帖子','<p>系统内共 '+posts.length+' 条帖子，支持按帖子 ID 或名称搜索。无独立互动样本的帖子会暂时沿用当前行热度。</p><label class=admin-replace-search>搜索帖子<input type=search data-admin-replace-search placeholder="输入帖子 ID 或名称" autocomplete=off></label><div class=admin-replace-list data-admin-replace-list>'+options+'</div><p class=admin-replace-empty hidden data-admin-replace-empty>没有匹配的帖子。</p><div class=admin-replace-foot>'+action('close','取消','btn white')+'</div>','admin-replace-dialog')}
@@ -5007,12 +5007,7 @@ const growth=(()=>{
   }
   const meter=({pct})=>`<span class="xp-track" aria-hidden="true"><i style="width:${pct}%"></i></span>`;
   const levelName=p=>`<strong class="tier-name">${glyph('Trophy')}${label(p.level)}</strong>`;
-  function profile(phone){
-    const p=progress();
-    const info=action('levels',levelName(p)+meter(p)+`<small>${p.xp}${p.next?' / '+p.next.min:''} 经验${!p.next?' · 满级':''}</small>`,'profile-tier','aria-haspopup="dialog" aria-label="'+label(p.level)+'，'+p.xp+' 经验，查看等级福利"');
-    if(!phone)return info;
-    return `<div class="owner-assets">${toSection('wallet',`<span><i aria-hidden="true">51</i>金币余额${glyph('ChevronRight')}</span><b>${fmt(state.balance)}</b>`,'owner-coins')}${info}</div>`;
-  }
+  function profile(){return ''}
   function levelBlock(p){
     return `<div class="growth-level"><div class="between">${levelName(p)}<span>${fmt(p.xp)} 经验</span></div>${meter(p)}<small>${p.next?'再得 '+(p.next.min-p.xp)+' 经验升级为'+label(p.next):'恭喜你，已达到最高等级'}</small></div>`;
   }
@@ -5181,7 +5176,7 @@ const membership=(()=>{
         <p class="vip-expiry" aria-live="polite">${enough?plan.permanent?(active?'按永久卡全价升级，剩余天数不折抵金币。':'一次开通，会员权益永久有效。'):`${active?'续费':'开通'}后有效至 ${expires(plan)}，到期不自动续费。`:`还差 ${fmt(plan.cost-state.balance)} 金币，请先充值。`}</p>
         ${enough?action('vip-review',`立即${purchaseVerb(plan)} · ${fmt(plan.cost)} 金币`,'btn perk-primary'):toSection('wallet','余额不足，去充值','btn perk-primary')}`}
       </section>
-      <div class="vip-notes"><h3>会员说明</h3><p>签到奖励以领取时的会员状态为准，已领取的奖励不补发。充值额外赠送基础金币的 ${rechargeRate*100}%，可与加赠券叠加。</p>${toSection('checkin','去每日签到'+glyph('ChevronRight'),'perk-text')}</div>
+      <div class="vip-notes"><h3>会员说明</h3><p>充值额外赠送基础金币的 ${rechargeRate*100}%，可与加赠券叠加。</p></div>
     </div>`;
   }
   const purchaseVerb=plan=>!status().active?'开通':plan.permanent?'升级':'续费';
@@ -5240,7 +5235,7 @@ const SERVICES=[
   ['groups','官方吃瓜群','选择常用平台，查看群入口和交流须知。','Users'],
   ['faq','常见问题','按主题查看解答，或直接联系在线客服。','BookOpen']
 ];
-const accountGroups=[['账户与权益',['wallet','checkin']],['我的内容',['history','favorites']],['帮助与服务',['faq']]];
+const accountGroups=[['',['wallet','history','favorites']]];
 function centerLink(tab){
   const [,name,,image]=SERVICES.find(s=>s[0]===tab),current=q.get('tab')===tab;
   const badge=tab==='messages'&&unread()?`<span class="chip" aria-label="${unread()} 条未读消息">${unread()}</span>`:'';
@@ -5248,17 +5243,17 @@ function centerLink(tab){
   return `<a href="${href('account',{tab})}" class="center-entry${current?' active':''}" ${current?'aria-current="page"':''} aria-label="${name}">${['checkin','vip'].includes(tab)?membership.mark(tab):localIcons[image]?glyph(image):icon(image)}<span>${name}</span>${badge}</a>`;
 }
 function groupedEntries(){
-  return accountGroups.map(([name,keys])=>`<section class="center-section"><h3>${name}</h3>${keys.map(key=>centerLink(key)).join('')}</section>`).join('');
+  return `<div class="account-flat-grid">${accountGroups.flatMap(([,keys])=>keys).map(key=>centerLink(key)).join('')}</div>`;
 }
 function account(){
   const tab=q.get('tab'),phone=state.mode==='h5';
   const signOut=state.login?action('sign-out','退出登录','btn white sign-out'):'';
   const accountName=`<div class="profile-name"><strong>${esc(myName())}</strong>${state.login?'':action('auth','去登录'+(phone?glyph('ChevronRight'):''),'visitor-login')}<small>ID ${memberId()}</small></div>`;
-  const owner=`<div class="member-profile"><div class="center-owner${membership.status().active?' vip-owner':''}"><span class="owner-portrait">${phone?avatar(myName()):selfAvatar()}${membership.status().active?'<span class="owner-crown" aria-label="VIP 会员">'+membership.mark('vip')+'</span>':''}</span>${accountName}</div>${growth.profile(phone)}</div>`;
+  const owner=`<div class="member-profile"><div class="center-owner${membership.status().active?' vip-owner':''}"><span class="owner-portrait">${phone?avatar(myName()):selfAvatar()}${membership.status().active?'<span class="owner-crown" aria-label="VIP 会员">'+membership.mark('vip')+'</span>':''}</span>${accountName}</div></div>`;
   const content=tab?`<section class="panel account-content" data-area="${tab}">${accountContent(tab)}${!phone&&tab==='wallet'?signOut:''}</section>`:'';
   if(phone){
     if(tab)return `<main class="main wide account-main">${content}</main>`;
-    const overview=`<div class="account-nav member-directory">${owner}<nav aria-label="个人中心">${membership.shortcuts()}${groupedEntries()}</nav>${signOut}</div>`;
+    const overview=`<div class="account-nav member-directory">${owner}<nav aria-label="个人中心">${groupedEntries()}</nav>${signOut}</div>`;
     return `<main class="main wide account-main">${overview}</main>`;
   }
   const breadcrumb=tab==='wallet'?link('home','首页')+'　/　个人中心':link('account','‹ 返回个人中心');
@@ -5283,9 +5278,7 @@ function workItem(key,meta,cta='查看作品'){
 function purchases(){
   if(!isDemo())return emptyCenter('还没有购买记录',link('home','去逛逛','btn soft'));
   const items=[['p1',120,'12-09'],['b104',40,'12-08'],['p12',90,'12-06'],['b0',60,'12-02']];
-  const tabs=[['all','全部'],['video','视频'],['comic','漫画'],['novel','小说']];
-  const kind=q.get('filter')||'all';
-  return innerTabs(tabs)+items.filter(([key])=>kind==='all'||libraryEntry(key).kind===kind).map(([key,cost,date])=>workItem(key,`${date} 解锁 · ${cost} 金币`,key.startsWith('b')?'继续阅读':'立即观看')).join('');
+  return items.map(([key,cost,date])=>workItem(key,`${date} 解锁 · ${cost} 金币`,key.startsWith('b')?'继续阅读':'立即观看')).join('');
 }
 function accountAppLink(from,label){
   return link('download',glyph('Download')+label,'account-app-link',{app:'51视频',from});
@@ -6078,7 +6071,7 @@ const tagDirectory=(()=>{
     return rows;
   }
   function read(params){
-    const kind=Object.hasOwn(libraryKinds,params.get('kind'))?params.get('kind'):'all';
+    const kind='all';
     const letter=params.get('letter')||'';
     return {kind,letter:/^[A-Z#]$/.test(letter)?letter:'',term:(params.get('term')||'').slice(0,60),sort:params.get('sort')==='az'?'az':'count',page:Math.max(1,parseInt(params.get('page'),10)||1)};
   }
