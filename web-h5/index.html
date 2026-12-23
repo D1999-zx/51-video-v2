@@ -398,11 +398,12 @@ body.h5 .trend-table .hot-rank{font-size:12px}
 /* The bridge keeps the recent list open while the pointer crosses the gutter. */
 .fixed-tools{z-index:32;pointer-events:none}.fixed-tools>*{pointer-events:auto}
 .fixed-tools .tool-button{width:56px;padding:7px 3px;white-space:nowrap}
-.fixed-tools{align-items:center;gap:9px}
-.fixed-ad-pair{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:4px}
+.fixed-tools{flex-direction:row;align-items:flex-end;gap:10px}
+.fixed-ad-pair{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:8px;margin:0}
 .fixed-ad-pair .floating-ad{display:flex;width:92px;height:92px;padding:8px;text-align:center;gap:6px;font-size:12px}
 .fixed-ad-pair .floating-ad strong{font-size:12px;line-height:1.4}
 .fixed-ad-pair .chat-promo{--portrait:56px;margin:0}
+.fixed-action-column{display:flex;flex-direction:column;align-items:center;gap:8px}
 .fixed-shortcuts{display:flex;flex-direction:column;align-items:center;gap:6px}
 .fixed-shortcuts .tool-button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:50px;font-size:10px;color:var(--muted)}
 .fixed-shortcuts .glyph{width:18px;height:18px;color:var(--brand)}
@@ -6340,7 +6341,7 @@ function tools(phone=false){
   const top=action('top',glyph('ArrowUp'),cls,'aria-label="回到顶部" title="回到顶部"');
   if(phone&&wall.active())return wall.fab();
   if(phone)return (route==='detail'?action('feedback',icon('comment'),'phone-tool','aria-label="反馈"'):'')+(route!=='download'&&!isOfficial()?phoneSpot():'')+top;
-  return `<aside class="fixed-tools${wall.active()?' wish-tools':''}">${isOfficial()?'':`<div class="fixed-ad-pair">${action('ad','<small>广告</small><strong>品牌推广位</strong>','floating-ad')}</div>`}${fixedShortcuts()}${historyTool()}${action('feedback',glyph('MessageCircle')+'<span>反馈</span>','tool-button feedback-tool','aria-label="问题反馈"')}${downloadBtn}${top}${wall.active()?wall.fab():''}</aside>`;
+  return `<aside class="fixed-tools${wall.active()?' wish-tools':''}">${isOfficial()?'':`<div class="fixed-ad-pair">${action('ad','<small>广告</small><strong>品牌推广位</strong>','floating-ad')}</div>`}<div class="fixed-action-column">${fixedShortcuts()}${historyTool()}${action('feedback',glyph('MessageCircle')+'<span>反馈</span>','tool-button feedback-tool','aria-label="问题反馈"')}${downloadBtn}${top}${wall.active()?wall.fab():''}</div></aside>`;
 }
 function syncNavigation(){
   const phone=state.mode==='h5';
