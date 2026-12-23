@@ -398,6 +398,14 @@ body.h5 .trend-table .hot-rank{font-size:12px}
 /* The bridge keeps the recent list open while the pointer crosses the gutter. */
 .fixed-tools{z-index:32;pointer-events:none}.fixed-tools>*{pointer-events:auto}
 .fixed-tools .tool-button{width:56px;padding:7px 3px;white-space:nowrap}
+.fixed-tools{align-items:center;gap:9px}
+.fixed-ad-pair{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:4px}
+.fixed-ad-pair .floating-ad{display:flex;width:92px;height:92px;padding:8px;text-align:center;gap:6px;font-size:12px}
+.fixed-ad-pair .floating-ad strong{font-size:12px;line-height:1.4}
+.fixed-ad-pair .chat-promo{--portrait:56px;margin:0}
+.fixed-shortcuts{display:flex;flex-direction:column;align-items:center;gap:6px}
+.fixed-shortcuts .tool-button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:50px;font-size:10px;color:var(--muted)}
+.fixed-shortcuts .glyph{width:18px;height:18px;color:var(--brand)}
 .history-tool{position:relative;display:flex}.history-tool:hover>.history-link,.history-link:focus-visible,.feedback-tool:hover{color:var(--brand);border-color:var(--brand)}
 .recent-panel{position:absolute;right:calc(100% + 12px);bottom:0;width:min(334px,100vw - 98px);padding:16px 16px 0;display:none;box-shadow:0 12px 32px #143a3924}
 .recent-panel:after{content:'';position:absolute;left:100%;width:14px;top:0;bottom:0}
@@ -4502,7 +4510,9 @@ const chatPromo=(()=>{
     const fresh=mode!==state.mode;
     if(fresh){motion?.cancel();mode=state.mode;create(phone)}
     const tools=$(phone?'#phone-tools':'.fixed-tools');
-    tools.insertBefore(box,phone?tools.firstChild:tools.querySelector('.history-tool'));
+    const adPair=phone?null:tools.querySelector('.fixed-ad-pair');
+    if(adPair)adPair.append(box);
+    else tools.insertBefore(box,phone?tools.firstChild:tools.querySelector('.history-tool'));
     if(phone&&fresh)slide(true,true,true);
     else if(!phone){motion?.cancel();expanded(false)}
   }
@@ -6308,6 +6318,7 @@ function historyTool(){
     <section class="recent-panel panel" aria-label="最近浏览"><h3>最近浏览</h3><div class="recent-list">${entries||'<p class="muted">暂无浏览记录</p>'}</div>
       ${link('account','查看更多'+glyph('ChevronRight'),'recent-more',{tab:'history'})}</section></div>`;
 }
+function fixedShortcuts(){return `<nav class="fixed-shortcuts" aria-label="快捷入口">${link('category',glyph('PenLine')+'<span>我要投稿</span>','tool-button',{name:'官方信息',sub:'求瓜投稿'})}${link('category',glyph('Heart')+'<span>求瓜心愿</span>','tool-button',{name:'官方信息',sub:'求瓜心愿墙'})}</nav>`}
 function bindRecentHistory(){
   const tool=$('.history-tool');if(!tool)return;
   const refresh=()=>{
@@ -6329,7 +6340,7 @@ function tools(phone=false){
   const top=action('top',glyph('ArrowUp'),cls,'aria-label="回到顶部" title="回到顶部"');
   if(phone&&wall.active())return wall.fab();
   if(phone)return (route==='detail'?action('feedback',icon('comment'),'phone-tool','aria-label="反馈"'):'')+(route!=='download'&&!isOfficial()?phoneSpot():'')+top;
-  return `<aside class="fixed-tools${wall.active()?' wish-tools':''}">${isOfficial()?'':action('ad','<small>广告</small><strong>品牌推广位</strong>','floating-ad')}${historyTool()}${action('feedback',glyph('MessageCircle')+'<span>反馈</span>','tool-button feedback-tool','aria-label="问题反馈"')}${downloadBtn}${top}${wall.active()?wall.fab():''}</aside>`;
+  return `<aside class="fixed-tools${wall.active()?' wish-tools':''}">${isOfficial()?'':`<div class="fixed-ad-pair">${action('ad','<small>广告</small><strong>品牌推广位</strong>','floating-ad')}</div>`}${fixedShortcuts()}${historyTool()}${action('feedback',glyph('MessageCircle')+'<span>反馈</span>','tool-button feedback-tool','aria-label="问题反馈"')}${downloadBtn}${top}${wall.active()?wall.fab():''}</aside>`;
 }
 function syncNavigation(){
   const phone=state.mode==='h5';
