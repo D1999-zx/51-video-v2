@@ -1638,6 +1638,11 @@ body.h5 .level-dialog{max-width:370px;padding:22px 16px}.level-dialog h2{font-si
   <style>
 /* Shared post and community player. Keep the selector accessible in fullscreen. */
 .video-player{position:relative;min-width:0;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#f6f9f9;container-type:inline-size}
+.app-gate-player{position:relative;min-width:0;aspect-ratio:16/9;overflow:hidden;border-radius:12px;background:#102224;color:#fff}
+.app-gate-player>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.58);transform:scale(1.02)}
+.app-gate-shade{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px;background:linear-gradient(135deg,#07171955,#071719bb);gap:8px}
+.app-gate-mark{display:grid;place-items:center;width:42px;height:42px;border:1px solid #ffffff9c;border-radius:50%;background:#ffffff20}
+.app-gate-mark .glyph{width:21px;height:21px}.app-gate-shade>strong{font-size:clamp(16px,2.2vw,23px);line-height:1.35}.app-gate-shade>p{margin:0;color:#e1f1ee;font-size:13px}.app-gate-cta{margin-top:4px;min-height:38px;padding:8px 20px;background:#fff;color:#007865;font-size:13px}
 .video-stage{position:relative;aspect-ratio:16/9;background:#102224;overflow:hidden;isolation:isolate;color:#fff}
 .video-stage .video-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:camera-drift 12s ease-in-out infinite alternate paused;z-index:-1}
 .video-player.playing .video-poster{animation-play-state:running}
@@ -2423,7 +2428,7 @@ const selfAvatar=(buttonClass='',size='')=>action('account',avatar(myName(),size
 const fmt=n=>Number(n).toLocaleString('en-US');
 const DEFAULT_PAGE='home';
 let route=DEFAULT_PAGE,q=new URLSearchParams(),modalType='',lastFocus=null,toastTimer;
-const NAV=[{name:'首页',page:'home'},{name:'每日推荐',page:'category'},{name:'榜单',page:'ranking'},{name:'标签云',page:'tags'},...Object.entries({'热点资讯':['吃瓜爆料','明星黑料','网红黑料','网黄合集'],'深夜精选':['每日大赛','撸片精品','精品AV','伦理精选','体育男大','学生校园'],'娱乐天地':['奇趣百科','看片娱乐','超前点播'],'原创混剪':['51原创','PMV混剪']}).map(([name,items])=>({name,items,page:'category'})),{name:'AI短剧',key:'AI短剧',page:'category'},{name:'求瓜心愿墙',key:'官方信息',targetSub:'求瓜心愿墙',page:'category'},{name:'官方信息',page:'category',items:['官方公告','回家的路','最新地址','关于我们','官方活动','加入我们','求瓜投稿']},{name:'精品导航',page:'products'}];
+const NAV=[{name:'首页',page:'home'},{name:'每日推荐',page:'category'},{name:'榜单',page:'ranking'},{name:'标签云',page:'tags'},...Object.entries({'热点资讯':['吃瓜爆料','明星黑料','网红黑料','网黄合集'],'深夜精选':['每日大赛','撸片精品','精品AV','伦理精选','体育男大','学生校园'],'娱乐天地':['奇趣百科','看片娱乐','超前点播'],'原创混剪':['51原创','PMV混剪']}).map(([name,items])=>({name,items,page:'category'})),{name:'AI短剧',key:'AI短剧',page:'category'},{name:'社区精选',page:'community'},{name:'求瓜心愿墙',key:'官方信息',targetSub:'求瓜心愿墙',page:'category'},{name:'官方信息',page:'category',items:['官方公告','回家的路','最新地址','关于我们','官方活动','加入我们','求瓜投稿']},{name:'精品导航',page:'products'}];
 const POSTS=[
  {id:0,topics:'舞台幕后 灯光设计 演出彩排 剧场日常'.split(' '),title:'聚光灯之外：一场演出的幕后 24 小时',category:'娱乐天地·奇趣百科',author:'51编辑部',time:'12-07 10:30',comments:128,cover:A.home.img,heat:98.6,summary:'从舞台的第一束光，到散场后的最后一盏灯，跟随镜头走进一场演出的幕后。',body:['演出的精彩，始于聚光灯亮起之前。','当观众还未入场，后台已经开始忙碌。灯光、音响、舞台与每一位工作人员，在不同的位置，为同一场演出做着准备。','从排练时反复确认的一个动作，到开场前彼此鼓励的一次击掌，那些没有出现在舞台中央的瞬间，同样值得被看见。']},
  {id:1,topics:'城市夜景 夜拍 街头摄影 蓝调时刻'.split(' '),title:'城市夜行计划：从落日到凌晨，用 4K 镜头重新发现那些被忽略的街角、人物与光影故事',detailTitle:'城市夜行计划：从落日到凌晨，重新发现街角的故事',category:'原创混剪·51原创',author:'光影记录员',time:'12-07 09:15',comments:86,cover:A.home.img1,heat:94.9,summary:'从城市夜景到深夜街角，记录灯光、行人和生活片刻。',body:['一座城市的另一面，藏在日落之后。','当白天的喧闹逐渐退去，熟悉的街道开始呈现不同的节奏。这一次，我们带着镜头，从落日时分走到夜色深处，记录街角灯光、行人的片刻停留，以及那些容易被忽略的生活细节。','这组影像用光线与色彩串起一段普通的夜行路线。没有刻意安排的情节，只有真实的城市呼吸：一盏刚亮起的路灯、一家尚未打烊的小店，和最后一班车驶过的声音。']},
@@ -2449,7 +2454,7 @@ function currentPost(){
 }
 function unread(){return isDemo()?messageIds.filter(i=>!state.readMessages.includes(i)).length:0}
 function navParams(d,sub){return d.page==='acg'?{type:sub||'小说'}:d.page==='category'?{name:d.key||d.name,...(sub?{sub}:d.targetSub?{sub:d.targetSub}:{})}: {}}
-function isNavActive(d){if(route==='detail'&&currentSelection()==='drama')return d.key==='AI短剧';if(dailyDetail())return d.name==='每日推荐';if(d.name==='官方信息'&&q.get('sub')==='求瓜心愿墙')return false;if(d.targetSub==='求瓜心愿墙'&&q.get('sub')==='求瓜心愿墙')return true;return (route==='discussion'&&d.page==='community')||(route==='notice'&&d.name==='官方信息')||(route===d.page&&(!['category','acg'].includes(route)||route==='acg'||q.get('name')===(d.key||d.name)))||(d.name==='首页'&&['detail','author','account','search'].includes(route))||(d.name==='ACG'&&['book','reader'].includes(route))}
+function isNavActive(d){if(route==='detail'&&currentSelection()==='drama')return d.key==='AI短剧';if(route==='discussion'&&currentSelection()==='community')return d.name==='社区精选';if(dailyDetail())return d.name==='每日推荐';if(d.name==='官方信息'&&q.get('sub')==='求瓜心愿墙')return false;if(d.targetSub==='求瓜心愿墙'&&q.get('sub')==='求瓜心愿墙')return true;return (route==='discussion'&&d.page==='community')||(route==='notice'&&d.name==='官方信息')||(route===d.page&&(!['category','acg'].includes(route)||route==='acg'||q.get('name')===(d.key||d.name)))||(d.name==='首页'&&['detail','author','account','search'].includes(route))||(d.name==='ACG'&&['book','reader'].includes(route))}
 function footer(){let links=['商务合作','常见问题','求瓜投稿','回家的路','最新地址','加入我们','关于我们'];return `<footer class="site-footer"><div class="footer-inner"><div class="quick-links">${link('home',icon('home')+'视频首页')}${action('download',icon('app')+'官方 App')}${link('products',icon('gift')+'精品导航')}${action('service',icon('people')+'吃瓜 QQ 群','','data-label="吃瓜 QQ 群"')}</div><div class="footer-about"><div><h3>51视频 · 看片吃瓜，发现更多精彩</h3><p>51视频一直致力于为广大瓜友提供优质内容，<br>欢迎分享给你的小伙伴们。</p><p class="domain">牢记永久域名 51sptv.com · 访问异常时${infoHub.go('最新地址','查看最新地址','info-domain')}</p></div><div><strong class="small">服务与站点</strong><div class="service-links">${links.map(t=>action('service',esc(t)+icon('arrow'),'','data-label="'+t+'"')).join('')}</div></div></div><div class="socials">${[[A.home.imgTg,'官方TG群'],[A.home.img3,'官方推特'],[A.home.imgGitHub,'GitHub'],[A.home.img4,'邮箱']].map(([src,label])=>action('service',`<img src="${src}" alt=""><span>${label}</span>`,'',`data-label="${label}"`)).join('')}</div><div class="legal"><div class="legal-links">${['用户协议','隐私政策','DMCA','2257 合规声明'].map((t,i)=>(i?' · ':'')+action('service',t,'',`data-label="${t}"`)).join('')}</div>Copyright © 2026 51视频网 | All Rights Reserved.<br>Powered by 51sptv.com</div></div></footer>`;}
 function pagination(total=2,page=Number(q.get('page'))||1){
   if(total<=1)return '';
@@ -2635,7 +2640,7 @@ function drawer(){
     const entries=items.map(d=>drawerCategory(d,icons));
     return `<section class="d-group" aria-label="${caption}"><h2 class="d-caption">${caption}</h2>${entries.join('')}${services}</section>`;
   };
-  const channels=NAV.filter(d=>d.page==='category'&&d.name!=='官方信息'&&d.name!=='每日推荐');
+  const channels=NAV.filter(d=>(d.page==='category'&&d.name!=='官方信息'&&d.name!=='每日推荐')||d.name==='社区精选');
   const services=NAV.filter(d=>d.name==='官方信息'||d.page==='products');
   const tools=drawerService('account','浏览历史',drawerSvg('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),{tab:'history'})+
     drawerService('feedback','问题反馈',glyph('PenLine'))+drawerService('support','在线客服',glyph('Headphones'))+
@@ -3174,7 +3179,7 @@ function postComments(p){
 }
 function communityMedia(c,full){
   if(c.type==='文字')return '';
-  if(c.type==='视频')return full?videoDemo.markup(c.cover||art[4]):link('discussion',`<img src="${c.cover||art[4]}" alt=""><span class="play">${icon('play')}</span><strong>${esc(c.title||'社区视频')}</strong>`,'community-video',{id:c.id});
+  if(c.type==='视频')return full?(isCommunityPick(c)?appGatePlayer(c.cover||art[4],'社区精选'):videoDemo.markup(c.cover||art[4])):link('discussion',`<img src="${c.cover||art[4]}" alt=""><span class="play">${icon('play')}</span><strong>${esc(c.title||'社区视频')}</strong>`,'community-video',{id:c.id});
   const images=c.id==='c2'||!c.cover?[A.picks.flowers,A.picks.window,A.picks.petals]:[c.cover];
   return `<div class="photo-grid ${images.length===1?'single-photo':''}">${images.map((src,i)=>full?action('image',`<img src="${src}" alt="${esc(c.title)}">`,'',`data-src="${src}" aria-label="查看图片 ${i+1}"`):link('discussion',`<img src="${src}" alt="${esc(c.title||'社区图片')} ${i+1}">`,'',{id:c.id})).join('')}</div>`;
 }
@@ -3188,6 +3193,7 @@ function communityPost(c,full=false){
     ${full?action('comments','评论 '+totalComments(c)):link('discussion','评论 '+totalComments(c),'',{id:c.id,comments:1})}
     ${action('community-like','点赞 '+(c.likes+Number(liked)),liked?'active':'',`data-id="${esc(c.id)}" aria-pressed="${liked}"`)}${full?action('favorite',state.favorites.includes(c.id)?'已收藏':'收藏',state.favorites.includes(c.id)?'active':'',`data-id="${esc(c.id)}" aria-pressed="${state.favorites.includes(c.id)}"`)+action('share','分享'):link('discussion','查看全文 ›','brand',{id:c.id})}</div></article>`;
 }
+function appGatePlayer(cover,label){return `<section class="app-gate-player" aria-label="${esc(label)}视频播放引导"><img src="${esc(cover)}" alt=""><div class="app-gate-shade"><span class="app-gate-mark">${glyph('Download')}</span><strong>下载 APP，体验更多内容</strong><p>打开 51视频 App，继续观看完整内容</p>${action('download','立即下载','btn app-gate-cta')}</div></section>`}
 // An editorial selection is independent of the visitor's own posts and saved history.
 const communityPicks=[
   ['c3','coast'],['c2','flowers'],['c1','cafe'],['c14','cinema'],['c4','books'],
@@ -3496,7 +3502,7 @@ function detail(){const p=currentPost(),isArticle=articleIds.has(p.id),city=p.id
     <div class="article-copy">${body}</div>
     <figure class="article-figure">${action('image',`<img src="${figure}" alt="${esc(p.summary)}">`,'',`data-src="${figure}" aria-label="放大正文图片" style="padding:0;width:100%"`)}<figcaption>图 / ${city?'城市夜色与街角光影':drama?'短剧封面':'原创内容精选'}</figcaption></figure>
     <div class="article-copy"><p>${afterword}</p></div>
-    ${isArticle?'':videoDemo.markup(video)}${articleTopics(p)}${drama?pickPrompt():''}
+    ${isArticle?'':drama?appGatePlayer(video,'AI短剧'):videoDemo.markup(video)}${articleTopics(p)}${drama?pickPrompt():''}
     ${state.mode==='h5'?`<section class="mobile-related">${workPanels(p,popular,matches)}</section>`:''}<div class="adjacent">${adjacentLinks(p,daily)}</div>
     ${postCopyright(p)}${postNotice(p)}
     </article>${comments(p)}
