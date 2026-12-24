@@ -6324,7 +6324,7 @@ function tools(phone=false){
   const cls=phone?'phone-tool':'tool-button';
   const onHome=route==='home';
   const label=phone||onHome?`<img src="${A.download51}" alt="" width="40" height="25"><span>下载 APP</span>`:glyph('Download')+'<span>下载</span>';
-  const downloadBtn=route==='download'?'':phone?(phoneDownloadHidden?'':`<aside class="phone-download-wrap" aria-label="下载 51视频 App">${action('download',glyph('Download')+'<span>下载</span>',cls+' download-tool','aria-label="下载 App" title="下载 51视频 App"')}${action('hide-download','<span>×</span>','spot-close','aria-label="关闭下载按钮"')}</aside>`):action('download',label,cls+' download-tool'+(onHome?' home-download':''),'aria-label="下载 App" title="下载 51视频 App"');
+  const downloadBtn=route==='download'?'':phone?(phoneDownloadHidden?'':`<aside class="phone-download-wrap" aria-label="下载 51视频 App">${action('download',glyph('Download')+'<span>下载</span>','wish-fab wish-wall-shortcut phone-tool download-tool','aria-label="下载 App" title="下载 51视频 App"')}${action('hide-download','<span>×</span>','spot-close','aria-label="关闭下载按钮"')}</aside>`):action('download',label,cls+' download-tool'+(onHome?' home-download':''),'aria-label="下载 App" title="下载 51视频 App"');
   const wishWall=phone?link('category','<i class="wish-send"></i>求瓜','wish-fab wish-wall-shortcut',{name:'官方信息',sub:'求瓜心愿墙'}):'';
   const top=action('top',glyph('ArrowUp'),cls,'aria-label="回到顶部" title="回到顶部"');
   const ranking=phone?link('ranking',glyph('Trophy')+'<span>榜单</span>','wish-fab wish-wall-shortcut ranking-tool','aria-label="榜单" title="榜单"'):'';
