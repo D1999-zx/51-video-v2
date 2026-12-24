@@ -1785,6 +1785,10 @@ body.h5 .drawer-nav .d-item:has(.d-expand[aria-expanded=true]):not(.d-selected)>
 body.h5 .drawer-nav .d-children:not([hidden]){display:grid;gap:2px;position:relative;margin:4px 0 6px 22px;padding-left:13px}
 body.h5 .drawer-nav .d-children:before{content:'';position:absolute;left:0;top:6px;bottom:6px;width:1px;background:#dce7e3}
 body.h5 .drawer-nav .d-children a{position:relative;display:flex;align-items:center;min-height:40px;padding:6px 10px;border-radius:7px;color:#526477;font-size:14px;line-height:20px}
+body.h5 .drawer-nav .d-children:not([hidden]){grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:4px 0 8px 8px;padding:7px;border-radius:10px;background:#f5f8f8}
+body.h5 .drawer-nav .d-children:before{display:none}
+body.h5 .drawer-nav .d-children a{min-width:0;min-height:36px;padding:6px 8px;font-size:12px;line-height:17px;overflow-wrap:anywhere;background:#fff}
+body.h5 .drawer-nav .d-children a.active{background:#e4f6f1}
 body.h5 .drawer-nav .d-children a.active{background:#edf9f5;color:#007d6a;font-weight:600}
 body.h5 .drawer-nav .d-children a.active:before{content:'';position:absolute;left:-14px;width:3px;height:18px;border-radius:3px;background:var(--brand)}
 body.h5 .drawer-nav :is(a,button):focus-visible{outline:2px solid #69c8b5;outline-offset:-2px}
@@ -3817,7 +3821,7 @@ function mobileNavigation(active){
 function phoneSpot(){
   if(phoneSpotHidden)return '';
   const app=portfolio.find(v=>v.name==='51视频')||portfolio[0];
-  return `<aside class="phone-spot" aria-label="下载 51 视频 App">${link('download',glyph(app.icon)+'<strong>下载</strong>','spot-link',{app:app.name,from:'products'})}${action('hide-spot','<span>×</span>','spot-close','aria-label="关闭下载提示"')}</aside>`;
+  return `<aside class="phone-spot" aria-label="打开 51 视频 App">${link('download',glyph(app.icon)+'<strong>打开 App</strong>','spot-link',{app:app.name,from:'products'})}${action('hide-spot','<span>×</span>','spot-close','aria-label="关闭 App 提示"')}</aside>`;
 }
 
 // Additional creators have independent post IDs, profiles and browsable work lists.
@@ -6329,7 +6333,8 @@ function tools(phone=false){
   const top=action('top',glyph('ArrowUp'),cls,'aria-label="回到顶部" title="回到顶部"');
   const ranking=phone?link('ranking',glyph('Trophy')+'<span>榜单</span>','wish-fab wish-wall-shortcut ranking-tool','aria-label="榜单" title="榜单"'):'';
   if(phone&&wall.active())return wall.fab();
-  if(phone)return (route==='detail'?action('feedback',icon('comment'),'phone-tool','aria-label="反馈"'):'')+(route!=='download'&&!isOfficial()?phoneSpot():'')+(route==='detail'?'':wishWall)+ranking+downloadBtn+top;
+  if(phone&&route==='detail')return phoneSpot();
+  if(phone)return (route!=='download'&&!isOfficial()?phoneSpot():'')+wishWall+ranking+downloadBtn+top;
   return `<aside class="fixed-tools${wall.active()?' wish-tools':''}">${isOfficial()?'':`<div class="fixed-ad-pair">${action('ad','<small>广告</small><strong>品牌推广位</strong>','floating-ad')}</div>`}<div class="fixed-action-column">${fixedShortcuts()}${historyTool()}${action('feedback',glyph('MessageCircle')+'<span>反馈</span>','tool-button feedback-tool','aria-label="问题反馈"')}${downloadBtn}${top}${wall.active()?wall.fab():''}</div></aside>`;
 }
 function syncNavigation(){
