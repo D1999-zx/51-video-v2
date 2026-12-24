@@ -702,7 +702,7 @@ body.h5 .quick-discovery+.subnav .subnav-inner{min-height:48px;padding-block:6px
 body.h5 .quick-discovery+.subnav+.main{padding-top:14px}
 body.h5 .quick-discovery a{position:relative;white-space:nowrap;min-height:44px}
 body.h5 .quick-discovery a.active::after{position:absolute;content:"";width:18px;height:3px;bottom:0;background:var(--brand);border-radius:4px;left:calc(50% - 9px)}
-.phone-spot{position:relative;width:56px;aspect-ratio:1;box-shadow:0 3px 10px #1a225f24;border-radius:12px}
+.phone-spot{position:relative;width:56px;aspect-ratio:1;box-shadow:0 3px 10px #1a225f24;border-radius:12px}.phone-download-wrap{position:relative;width:48px;height:48px;flex:none}.phone-download-wrap .phone-tool.download-tool{width:48px;height:48px;border-radius:50%;background:#fff;color:#08755f;border:1px solid var(--line);box-shadow:0 3px 10px #1a225f24}.phone-download-wrap .spot-close{top:-7px;right:-7px}
 .spot-link{border-radius:inherit;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;background:linear-gradient(135deg,#8476f3,#3b57cf);color:white;padding-bottom:5px;font-size:11px;gap:1px}
 .spot-link small{position:absolute;left:6px;top:3px;font-size:9px;opacity:.94}
 .spot-link .glyph{width:21px;height:21px}
@@ -2657,7 +2657,7 @@ function drawer(){
   const overlay=$('#overlay');overlay.hidden=false;overlay.className='drawer-overlay';
   overlay.innerHTML=`<aside class="drawer" role="dialog" aria-modal="true" aria-label="侧边导航">
     ${action('close','×','dialog-close','aria-label="关闭侧边导航"')}<div class="logo"><b>51</b> 视频</div>${guestAccess(true)}
-    <nav class="drawer-nav" aria-label="站点导航"><div class="d-group" aria-label="分类浏览"><h2 class="d-caption">分类浏览</h2><div class="d-item"><div class="d-line">${link('tags',glyph('Sparkles')+'<span>标签云</span>','d-link'+(route==='tags'?' active':''))}</div></div>${channels.map(d=>drawerCategory(d,icons)).join('')}</div>${section('更多服务',services,tools)}</nav></aside>`;
+    <nav class="drawer-nav" aria-label="站点导航"><div class="d-group" aria-label="分类浏览"><h2 class="d-caption">分类浏览</h2><div class="d-item"><div class="d-line">${link('ranking',glyph('Trophy')+'<span>榜单</span>','d-link'+(route==='ranking'?' active':''))}</div></div><div class="d-item"><div class="d-line">${link('tags',glyph('Sparkles')+'<span>标签云</span>','d-link'+(route==='tags'?' active':''))}</div></div>${channels.map(d=>drawerCategory(d,icons)).join('')}</div>${section('更多服务',services,tools)}</nav></aside>`;
   document.body.classList.add('overlay-lock');overlay.querySelector('.dialog-close').focus({preventScroll:true});
   revealDrawerRow(overlay.querySelector('[aria-current="page"]'));
 }
@@ -3791,6 +3791,7 @@ document.addEventListener('click',event=>{
 'use strict';
 
 let phoneSpotHidden=false;
+let phoneDownloadHidden=false;
 const mobileTabs=[
   ['home','首页'],['category','每日大赛',{name:'深夜精选',sub:'每日大赛'}],
   ['category','撸片精品',{name:'深夜精选',sub:'撸片精品'}]
@@ -6295,7 +6296,7 @@ function header(){
       <div class="mobile-compact">${goBack}${drawerButton}${brand}${searchButton}${me}</div></header>`;
   }
   const primaryLinks=[link('home','首页','nav-link'+(route==='home'?' active':'')),link('category','每日大赛','nav-link'+(route==='category'&&q.get('sub')==='每日大赛'?' active':''),{name:'深夜精选',sub:'每日大赛'}),link('category','撸片精品','nav-link'+(route==='category'&&q.get('sub')==='撸片精品'?' active':''),{name:'深夜精选',sub:'撸片精品'})].join('');
-  const topLevelLinks=NAV.filter(d=>d.page==='category'&&d.name!=='每日推荐').map(d=>link(d.page,esc(d.name),'nav-link'+(isNavActive(d)?' active':''),navParams(d))).join('')+link('products','精品导航','nav-link'+(route==='products'?' active':''),navParams(NAV.find(d=>d.name==='精品导航')));
+  const topLevelLinks=NAV.filter(d=>d.page==='category'&&d.name!=='每日推荐').map(d=>link(d.page,esc(d.name),'nav-link'+(isNavActive(d)?' active':''),navParams(d))).join('')+link('ranking','榜单','nav-link'+(route==='ranking'?' active':''))+link('tags','标签云','nav-link'+(route==='tags'?' active':''))+link('products','精品导航','nav-link'+(route==='products'?' active':''),navParams(NAV.find(d=>d.name==='精品导航')));
   const links=primaryLinks+topLevelLinks;
   return `<header class="compact-header"><div class="compact-inner">${logo}<nav aria-label="快捷分类">${links}</nav>${searchBox}${me}</div></header>`;
 }
@@ -6323,7 +6324,7 @@ function tools(phone=false){
   const cls=phone?'phone-tool':'tool-button';
   const onHome=route==='home';
   const label=phone||onHome?`<img src="${A.download51}" alt="" width="40" height="25"><span>下载 APP</span>`:glyph('Download')+'<span>下载</span>';
-  const downloadBtn=route==='download'?'':action('download',phone?glyph('Download')+'<span>下载</span>':label,cls+' download-tool'+(onHome?' home-download':''),'aria-label="下载 App" title="下载 51视频 App"');
+  const downloadBtn=route==='download'?'':phone?(phoneDownloadHidden?'':`<aside class="phone-download-wrap" aria-label="下载 51视频 App">${action('download',glyph('Download')+'<span>下载</span>',cls+' download-tool','aria-label="下载 App" title="下载 51视频 App"')}${action('hide-download','<span>×</span>','spot-close','aria-label="关闭下载按钮"')}</aside>`):action('download',label,cls+' download-tool'+(onHome?' home-download':''),'aria-label="下载 App" title="下载 51视频 App"');
   const wishWall=phone?link('category','<i class="wish-send"></i>求瓜','wish-fab wish-wall-shortcut',{name:'官方信息',sub:'求瓜心愿墙'}):'';
   const top=action('top',glyph('ArrowUp'),cls,'aria-label="回到顶部" title="回到顶部"');
   const ranking=phone?link('ranking',glyph('Trophy')+'<span>榜单</span>','wish-fab wish-wall-shortcut ranking-tool','aria-label="榜单" title="榜单"'):'';
@@ -6478,6 +6479,7 @@ function returnFromPage(){
 document.addEventListener('click',event=>{
   const d=event.target.closest('[data-action]')?.dataset;
   if(d?.action==='hide-spot'){phoneSpotHidden=true;event.target.closest('.phone-spot')?.remove();$('#phone-tools .download-tool')?.focus({preventScroll:true})}
+  if(d?.action==='hide-download'){phoneDownloadHidden=true;event.target.closest('.phone-download-wrap')?.remove();$('#phone-tools .ranking-tool')?.focus({preventScroll:true})}
   if(d?.action==='install')modal(`${d.app} · ${d.os}`,`<p>当前离线演示未接入${d.os==='iOS'?' App Store 链接':' Android 安装包'}。</p>${action('close','返回下载页','btn full')}`);
 });
 parseRoute();
