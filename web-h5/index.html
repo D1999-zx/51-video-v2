@@ -82,6 +82,16 @@ body.h5 #phone-tools:not(.show) .phone-tool:not(.download-tool){visibility:hidde
 body.h5 #app-scroll:has(.has-bottom)~#phone-tools{bottom:80px}
 body.h5 .phone-tool{box-shadow:0 2px 9px #1e393813;color:#08755f;width:35px;height:35px;padding:0;border-radius:50%}
 .phone-tool span{display:none}
+body.h5 .wish-promo{--wish-portrait:48px;position:relative;flex:none;width:var(--wish-portrait);height:var(--wish-portrait);margin:6px 2px 6px 0;filter:drop-shadow(0 4px 9px #12302e26) drop-shadow(0 1px 2px #132f3024)}
+body.h5 .wish-window{position:absolute;inset:0 0 0 auto;width:max-content;border-radius:var(--wish-portrait);overflow:hidden;pointer-events:none}
+body.h5 .wish-invite{display:flex;align-items:center;height:var(--wish-portrait);padding:0 calc(var(--wish-portrait) + 8px) 0 15px;color:#fff;font-size:14px;font-weight:500;white-space:nowrap;border-radius:inherit;background:linear-gradient(110deg,#007f6c,#153835 90%);transform:translateX(calc(100% - var(--wish-portrait) + 1px));transition:transform .32s cubic-bezier(.2,.72,.24,1)}
+body.h5 .wish-invite:not([inert]){pointer-events:auto}
+body.h5 .wish-invite small{font-size:10px;color:#d7fff4;border:1px solid #b6ffef87;border-radius:5px;padding:0 4px;line-height:16px;margin-right:8px}
+body.h5 .wish-invite .glyph{width:16px;height:16px;color:#abffe8}
+body.h5 .wish-promo.open .wish-invite{transform:translateX(0)}
+body.h5 .wish-face{display:grid;place-items:center;position:relative;z-index:1;width:100%;height:100%;border:0;border-radius:50%;padding:2px;background:#007f6c;color:#fff;-webkit-tap-highlight-color:transparent}
+body.h5 .wish-face .glyph{width:23px;height:23px;fill:currentColor}
+@media(prefers-reduced-motion:reduce){body.h5 .wish-invite{transition:none}}
 #comments{scroll-margin-top:148px}body.h5 #comments{scroll-margin-top:68px}
 @media(max-width:1040px){.compact-inner{padding:0 10px}.compact-inner .header-search .btn{padding-inline:8px}}
 
@@ -1409,7 +1419,7 @@ body.h5 .support-panel header{padding:10px 14px;gap:10px}body.h5 .support-panel 
 body.h5 .chat-scroll{padding:18px 12px}body.h5 .chat-line{gap:8px}body.h5 .chat-line p{padding:9px 12px;font-size:13px}body.h5 .support-panel form{padding:12px 12px max(12px,env(safe-area-inset-bottom))}
 body.h5 .topic-shortcuts{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}body.h5 .topic-shortcuts button{padding:7px 0;font-size:12px}body.h5 .topic-shortcuts .glyph{display:none}body.h5 .support-panel textarea{min-height:44px;padding:6px;font-size:15px}body.h5 .ticket{font-size:11px}
 body.h5 .support-panel .btn{min-height:36px;padding:7px 14px;font-size:13px}
-body.h5 #app-scroll:has([data-route=account] .message-row,[data-route=account] .message-detail,.unavailable)~#phone-tools :is(.chat-promo,.phone-spot),body.h5 #phone-tools.reading-comments>*{visibility:hidden}
+body.h5 #app-scroll:has([data-route=account] .message-row,[data-route=account] .message-detail,.unavailable)~#phone-tools :is(.chat-promo,.phone-spot),body.h5 #phone-tools.reading-comments>*:not(.wish-promo){visibility:hidden}
 @media(max-width:420px){.auth-dialog.dialog{padding:19px}.auth-dialog .auth-tabs{margin-bottom:12px}.auth-dialog.dialog h2{margin-bottom:10px}.auth-dialog.dialog input:not([type=checkbox]){margin:5px 0 10px}.auth-dialog.dialog .agreement{margin-block:12px}}
 body.h5 #overlay:has(.auth-dialog){padding:12px}
 body.h5 #overlay:has(.dialog:not(.drawer)){padding:12px;box-sizing:border-box;overflow-y:auto}
@@ -1722,7 +1732,7 @@ body.h5 .level-dialog{max-width:370px;padding:22px 16px}.level-dialog h2{font-si
   .demo-chrome:has(#line-demo:not([hidden])) .view-switch button{padding-inline:7px}
   #line-demo{font-size:12px;padding-inline:7px}
 }
-body.h5 #phone-tools.over-player>*{visibility:hidden}
+body.h5 #phone-tools.over-player>*:not(.wish-promo){visibility:hidden}
 
 </style>
   <style>
@@ -6339,7 +6349,10 @@ function tools(phone=false){
   const onHome=route==='home';
   const label=phone||onHome?`<img src="${A.download51}" alt="" width="40" height="25"><span>下载 APP</span>`:glyph('Download')+'<span>下载</span>';
   const downloadBtn=route==='download'?'':action('download',label,cls+' download-tool'+(onHome?' home-download':''),'aria-label="下载 App" title="下载 51视频 App"');
-  const wishWall=phone?`<a class="phone-tool wish-wall-tool" href="${href('category',{name:'官方信息',sub:'求瓜心愿墙'})}" aria-label="求瓜心愿墙" title="求瓜心愿墙">${glyph('Heart')}</a>`:'';
+  const wishWall=phone?`<aside class="wish-promo" aria-label="求瓜心愿墙">
+    <button type="button" class="wish-face" data-action="toggle-wish" aria-expanded="false" aria-controls="wish-invite" aria-label="展开求瓜心愿墙"><span>${glyph('Heart')}</span></button>
+    <div class="wish-window"><a id="wish-invite" inert href="${href('category',{name:'官方信息',sub:'求瓜心愿墙'})}" class="wish-invite"><small>快捷入口</small>想看什么内容？去心愿墙喊一声${glyph('ChevronRight')}</a></div>
+  </aside>`:'';
   const top=action('top',glyph('ArrowUp'),cls,'aria-label="回到顶部" title="回到顶部"');
   if(phone&&wall.active())return wall.fab();
   if(phone)return (route==='detail'?action('feedback',icon('comment'),'phone-tool','aria-label="反馈"'):'')+(route!=='download'&&!isOfficial()?phoneSpot():'')+wishWall+top;
@@ -6491,6 +6504,13 @@ function returnFromPage(){
 }
 document.addEventListener('click',event=>{
   const d=event.target.closest('[data-action]')?.dataset;
+  if(d?.action==='toggle-wish'){
+    const promo=event.target.closest('.wish-promo');
+    if(promo){
+      const open=!promo.classList.contains('open'),button=promo.querySelector('.wish-face'),message=promo.querySelector('.wish-invite');
+      promo.classList.toggle('open',open);button?.setAttribute('aria-expanded',String(open));button?.setAttribute('aria-label',open?'收起求瓜心愿墙':'展开求瓜心愿墙');if(message)message.inert=!open;
+    }
+  }
   if(d?.action==='hide-spot'){phoneSpotHidden=true;event.target.closest('.phone-spot')?.remove();$('#phone-tools .download-tool')?.focus({preventScroll:true})}
   if(d?.action==='install')modal(`${d.app} · ${d.os}`,`<p>当前离线演示未接入${d.os==='iOS'?' App Store 链接':' Android 安装包'}。</p>${action('close','返回下载页','btn full')}`);
 });
