@@ -6339,9 +6339,10 @@ function tools(phone=false){
   const onHome=route==='home';
   const label=phone||onHome?`<img src="${A.download51}" alt="" width="40" height="25"><span>下载 APP</span>`:glyph('Download')+'<span>下载</span>';
   const downloadBtn=route==='download'?'':action('download',label,cls+' download-tool'+(onHome?' home-download':''),'aria-label="下载 App" title="下载 51视频 App"');
+  const wishWall=phone?`<a class="phone-tool wish-wall-tool" href="${href('category',{name:'官方信息',sub:'求瓜心愿墙'})}" aria-label="求瓜心愿墙" title="求瓜心愿墙">${glyph('Heart')}</a>`:'';
   const top=action('top',glyph('ArrowUp'),cls,'aria-label="回到顶部" title="回到顶部"');
   if(phone&&wall.active())return wall.fab();
-  if(phone)return (route==='detail'?action('feedback',icon('comment'),'phone-tool','aria-label="反馈"'):'')+(route!=='download'&&!isOfficial()?phoneSpot():'')+top;
+  if(phone)return (route==='detail'?action('feedback',icon('comment'),'phone-tool','aria-label="反馈"'):'')+(route!=='download'&&!isOfficial()?phoneSpot():'')+wishWall+top;
   return `<aside class="fixed-tools${wall.active()?' wish-tools':''}">${isOfficial()?'':`<div class="fixed-ad-pair">${action('ad','<small>广告</small><strong>品牌推广位</strong>','floating-ad')}</div>`}<div class="fixed-action-column">${fixedShortcuts()}${historyTool()}${action('feedback',glyph('MessageCircle')+'<span>反馈</span>','tool-button feedback-tool','aria-label="问题反馈"')}${downloadBtn}${top}${wall.active()?wall.fab():''}</div></aside>`;
 }
 function syncNavigation(){
