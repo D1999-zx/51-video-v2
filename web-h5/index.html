@@ -75,13 +75,13 @@ body.h5 .mobile-compact .back-btn{font-size:26px;line-height:1;padding-right:4px
 .tool-button{justify-content:center;flex-direction:column;width:46px;min-height:46px;gap:2px;padding:7px;color:#386c62;box-shadow:0 3px 12px #173c3410;font-size:11px}
 .tool-button:hover{border-color:var(--brand)}.tool-button .glyph{width:20px;height:20px}
 .tool-button.download-tool{background:var(--brand);border-color:var(--brand);color:white}
-body.h5 #phone-tools{bottom:calc(16px + env(safe-area-inset-bottom));right:6px;gap:6px;pointer-events:none}
+body.h5 #phone-tools{bottom:calc(30px + env(safe-area-inset-bottom));right:8px;gap:7px;pointer-events:none}
 body.h5 #phone-tools>*{pointer-events:auto}
 /* Keep the download and ad fixed when the scroll tools appear. */
 body.h5 #phone-tools:not(.show) .phone-tool:not(.download-tool){visibility:hidden}
 body.h5 #app-scroll:has(.has-bottom)~#phone-tools{bottom:80px}
-body.h5 .phone-tool{box-shadow:0 2px 9px #1e393813;color:#08755f;width:35px;height:35px;padding:0;border-radius:50%}
-.phone-tool span{display:none}
+body.h5 .phone-tool{box-shadow:0 2px 9px #1e393813;color:#08755f;width:48px;height:48px;padding:0;border-radius:50%}
+.phone-tool span{display:none}body.h5 .phone-tool.ranking-tool{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:9px;line-height:11px}body.h5 .phone-tool.ranking-tool .ico{width:20px;height:20px}body.h5 .phone-tool.download-tool{width:48px;height:48px;border-radius:50%;background:#fff;color:#08755f;border:1px solid var(--line);box-shadow:0 2px 9px #1e393813}body.h5 .phone-tool.download-tool .ico{width:22px;height:22px}body.h5 .phone-tool.download-tool span{display:block;font-size:9px;font-weight:600;line-height:11px}body.h5 .phone-tool[data-action=top]{width:48px;height:48px;font-size:20px}body.h5 .phone-tool[data-action=top] .ico{width:23px;height:23px}
 body.h5 .wish-wall-shortcut{flex:none;margin:6px 2px 6px 0}
 #comments{scroll-margin-top:148px}body.h5 #comments{scroll-margin-top:68px}
 @media(max-width:1040px){.compact-inner{padding:0 10px}.compact-inner .header-search .btn{padding-inline:8px}}
@@ -2657,7 +2657,7 @@ function drawer(){
   const overlay=$('#overlay');overlay.hidden=false;overlay.className='drawer-overlay';
   overlay.innerHTML=`<aside class="drawer" role="dialog" aria-modal="true" aria-label="侧边导航">
     ${action('close','×','dialog-close','aria-label="关闭侧边导航"')}<div class="logo"><b>51</b> 视频</div>${guestAccess(true)}
-    <nav class="drawer-nav" aria-label="站点导航"><div class="d-item"><div class="d-line">${link('tags',glyph('Sparkles')+'<span>标签云</span>','d-link'+(route==='tags'?' active':''))}</div></div><div class="d-group" aria-label="分类浏览"><h2 class="d-caption">分类浏览</h2>${channels.map(d=>drawerCategory(d,icons)).join('')}</div>${section('更多服务',services,tools)}</nav></aside>`;
+    <nav class="drawer-nav" aria-label="站点导航"><div class="d-group" aria-label="分类浏览"><h2 class="d-caption">分类浏览</h2><div class="d-item"><div class="d-line">${link('tags',glyph('Sparkles')+'<span>标签云</span>','d-link'+(route==='tags'?' active':''))}</div></div>${channels.map(d=>drawerCategory(d,icons)).join('')}</div>${section('更多服务',services,tools)}</nav></aside>`;
   document.body.classList.add('overlay-lock');overlay.querySelector('.dialog-close').focus({preventScroll:true});
   revealDrawerRow(overlay.querySelector('[aria-current="page"]'));
 }
@@ -6323,12 +6323,12 @@ function tools(phone=false){
   const cls=phone?'phone-tool':'tool-button';
   const onHome=route==='home';
   const label=phone||onHome?`<img src="${A.download51}" alt="" width="40" height="25"><span>下载 APP</span>`:glyph('Download')+'<span>下载</span>';
-  const downloadBtn=route==='download'?'':action('download',label,cls+' download-tool'+(onHome?' home-download':''),'aria-label="下载 App" title="下载 51视频 App"');
+  const downloadBtn=route==='download'?'':action('download',phone?glyph('Download')+'<span>下载</span>':label,cls+' download-tool'+(onHome?' home-download':''),'aria-label="下载 App" title="下载 51视频 App"');
   const wishWall=phone?link('category','<i class="wish-send"></i>求瓜','wish-fab wish-wall-shortcut',{name:'官方信息',sub:'求瓜心愿墙'}):'';
   const top=action('top',glyph('ArrowUp'),cls,'aria-label="回到顶部" title="回到顶部"');
-  const ranking=phone?link('ranking',glyph('Trophy'),'phone-tool ranking-tool','aria-label="榜单" title="榜单"'):'';
+  const ranking=phone?link('ranking',glyph('Trophy')+'<span>榜单</span>','wish-fab wish-wall-shortcut ranking-tool','aria-label="榜单" title="榜单"'):'';
   if(phone&&wall.active())return wall.fab();
-  if(phone)return (route==='detail'?action('feedback',icon('comment'),'phone-tool','aria-label="反馈"'):'')+(route!=='download'&&!isOfficial()?phoneSpot():'')+(route==='detail'?'':wishWall)+ranking+top;
+  if(phone)return (route==='detail'?action('feedback',icon('comment'),'phone-tool','aria-label="反馈"'):'')+(route!=='download'&&!isOfficial()?phoneSpot():'')+(route==='detail'?'':wishWall)+ranking+downloadBtn+top;
   return `<aside class="fixed-tools${wall.active()?' wish-tools':''}">${isOfficial()?'':`<div class="fixed-ad-pair">${action('ad','<small>广告</small><strong>品牌推广位</strong>','floating-ad')}</div>`}<div class="fixed-action-column">${fixedShortcuts()}${historyTool()}${action('feedback',glyph('MessageCircle')+'<span>反馈</span>','tool-button feedback-tool','aria-label="问题反馈"')}${downloadBtn}${top}${wall.active()?wall.fab():''}</div></aside>`;
 }
 function syncNavigation(){
