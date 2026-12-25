@@ -7048,6 +7048,14 @@ body.h5 .search-main .kind-filters{margin-bottom:14px}
 body.h5 .kind-filters small{font-size:11px}
 body.h5 .view-brief .site-footer{padding-bottom:24px}
 body.h5 .view-brief .comment-form{scroll-margin-bottom:85px}
+/* Keep the label and amount intact when the account sidebar is narrow. */
+body:not(.h5) .account-nav .account-balance{flex-wrap:wrap;gap:4px 6px}
+body:not(.h5) .account-nav .account-balance>*{white-space:nowrap}
+body:not(.h5) .account-nav .member-profile{container:member-summary / inline-size}
+@container member-summary (max-width:165px){
+  .account-nav .account-balance{padding-inline:2px}
+  .account-nav .center-owner:not(:has(.visitor-login)){flex-wrap:wrap;gap:6px}
+}
 
 </style>
 <script>
