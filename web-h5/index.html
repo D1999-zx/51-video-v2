@@ -2581,6 +2581,10 @@ function parseRoute(snapshot){if($('#toast').dataset.origin!==location.hash)$('#
   if(!Object.hasOwn(routeViews,route)||(state.mode==='h5'&&route==='discover')||route==='category'&&q.get('name')==='关注'){
     route=DEFAULT_PAGE;q=new URLSearchParams();history.replaceState(history.state,'',href(route));
   }
+  if(route==='category'&&channelLists.has(q.get('name'))&&!q.has('sub')){
+    const first=[...channelLists.get(q.get('name')).keys()].find(name=>name!=='全部');
+    if(first){q.set('sub',first);history.replaceState(history.state,'',href(route,q))}
+  }
   if(route==='detail'&&q.get('from')==='daily'&&!q.has('id')){q.set('id',editorPicks()[0].id);history.replaceState(history.state,'',href('detail',q))}
   if(route==='community'&&q.get('channel')==='官方活动'){
     route='category';q=new URLSearchParams({name:'官方信息',sub:'官方活动'});history.replaceState(history.state,'',href(route,q));
@@ -2626,10 +2630,11 @@ function drawerCategory(d,icons){
   const id='drawer-sub-'+NAV.indexOf(d);
   const current=d.page==='acg'?(selections[currentSelection()]?.params.type||'小说'):d.name==='官方信息'?'官方公告':'全部';
   const selected=active?(q.get('sub')||current):null;
-  const labels=hasChildren&&channelLists.has(d.name)?['全部',...d.items]:d.items||[];
+  const labels=hasChildren&&channelLists.has(d.name)?d.items:d.items||[];
+  const parentParams=hasChildren&&d.page==='category'?{...navParams(d),sub:d.items[0]}:navParams(d);
   const toggle=hasChildren?action('drawer-toggle',glyph('ChevronRight'),'d-expand',`aria-expanded="true" aria-controls="${id}" aria-label="${esc(d.name)}子分类"`):'';
   const children=labels.map(t=>{const target=d.page==='products'?href('download',{app:t,from:'products'}):href(d.page,navParams(d,t==='全部'?undefined:t));return `<a href="${target}"${t===selected?' class="active" aria-current="page"':''}>${esc(t)}</a>`}).join('');
-  return `<div class="d-item${active?' d-selected':''}"><div class="d-line"><a class="d-link" href="${href(d.page,navParams(d))}"${active&&!hasChildren?' aria-current="page"':''}>${icons[d.name]||glyph('LayoutGrid')}<span>${esc(d.name)}</span></a>${toggle}</div>
+  return `<div class="d-item${active?' d-selected':''}"><div class="d-line"><a class="d-link" href="${href(d.page,parentParams)}"${active&&!hasChildren?' aria-current="page"':''}>${icons[d.name]||glyph('LayoutGrid')}<span>${esc(d.name)}</span></a>${toggle}</div>
     ${hasChildren?`<div class="d-children" id="${id}">${children}</div>`:''}</div>`;
 }
 function drawerService(page,label,icon,params={}){
@@ -2874,7 +2879,9 @@ function home(){
   if(daily)list=editorPicks();
   else if(name&&channelLists.has(name))list=channelLists.get(name).get(sub)||channelLists.get(name).get('全部');
   const heading=sub||name;
-  const headingBar=heading?`<div class="between section-heading"><h2>${esc(heading)}</h2></div>`:'';
+  const introMap={'每日大赛':'每日更新精选内容，看看今天哪些作品正在被更多人关注。','撸片精品':'精选高质量作品与创作内容，持续发现值得收藏的片段。','吃瓜爆料':'汇集公开资讯与热点线索，按主题浏览近期讨论。','明星黑料':'围绕公开动态与作品资讯整理的专题内容。','网红黑料':'浏览创作者相关的公开话题与内容更新。','网黄合集':'按主题整理的成人向内容导航与作品精选。','奇趣百科':'轻松有趣的知识与见闻，带你发现日常里的新鲜事。','看片娱乐':'影视娱乐资讯、作品推荐与幕后内容。','超前点播':'持续更新的精选内容，提前发现近期新作。'};
+  const intro=route==='category'&&sub?introMap[sub]:'';
+  const headingBar=heading?`<div class="between section-heading"><h2>${esc(heading)}</h2></div>${intro?`<div class="category-intro">${esc(intro)}</div>`:''}`:'';
   return `${categoryNav()}<main class="main feed-main">
     <div class="home-layout"><section>${headingBar}
     ${postList(list,daily)}</section>${phone?'':hotPanel()}</div></main>`;
@@ -3502,8 +3509,8 @@ function detail(){const p=currentPost(),isArticle=articleIds.has(p.id),city=p.id
   const body=drama?`<h3>剧情简介</h3><p>${esc(p.summary)}</p>`:`<h3>${p.body[0]}</h3><p>${p.body[1]}</p><p>${p.body[2]}</p>`;
   const afterword=isArticle?esc(p.afterword):drama?'点击下方视频，观看短剧片段。':city?'从远景的城市轮廓，到近处的一束暖光，画面中的每一个转场，都在回应同一个问题：我们熟悉的地方，是否还有从未认真看过的一面？点击下方视频，跟随镜头完整走过这段夜行路线。':'每一个值得记录的瞬间，都有属于它的故事。点击下方视频，继续探索镜头背后的创作过程。';
   return `<main class="main detail-main"><div class="breadcrumb">${drama?pickReturn('‹ AI短剧'):(daily?link('category','‹ 每日推荐','brand',{name:'每日推荐'}):link('home','首页'))+' &gt; '+link('category',p.category.split('·')[0],'',{name:p.category.split('·')[0]})+' &gt; '+esc(p.category.split('·')[1])}</div><article class="panel article">
-    <h1>${esc(postHeading(p))}</h1>
-    <div class="article-meta">${isArticle?'<span class="chip">文章</span>':''}${detailAuthor(p)}${identity(p.author)}<time>${p.time}</time></div>
+    <header class="article-heading"><h1>${esc(postHeading(p))}</h1>
+    <div class="article-meta">${isArticle?'<span class="chip">文章</span>':''}${detailAuthor(p)}${identity(p.author)}<time>${p.time}</time></div></header>
     <div class="article-promo">${postLead(p)}</div>
     <div class="article-copy">${body}</div>
     <figure class="article-figure">${action('image',`<img src="${figure}" alt="${esc(p.summary)}">`,'',`data-src="${figure}" aria-label="放大正文图片" style="padding:0;width:100%"`)}<figcaption>图 / ${city?'城市夜色与街角光影':drama?'短剧封面':'原创内容精选'}</figcaption></figure>
@@ -3805,20 +3812,21 @@ const mobileTabs=[
 ];
 function isTrendPage(){return route==='search'&&q.has('trends')&&!(q.get('q')||'').trim()}
 function homeChannel(){
-  if(route==='category'){
-    const name=q.get('name');
-    if(name==='每日推荐')return route;
-    if(name==='深夜精选'&&['每日大赛','撸片精品'].includes(q.get('sub')))return route;
-    if(name==='AI短剧'||channelLists.has(name))return 'home';
-    return '';
-  }
+  if(route==='category')return 'home';
   if(route==='search')return isTrendPage()?route:'';
   if(mobileTabs.some(([page])=>page===route))return route;
   return '';
 }
 function mobileNavigation(active){
-  const links=mobileTabs.map(([page,label,params])=>
-    `<a href="${href(page,params)}"${(page===active&&(page!=='category'||q.get('sub')===params?.sub))?' class="active" aria-current="page"':''}>${label}</a>`);
+  const tabs=[...mobileTabs.slice(0,1),...NAV.filter(d=>d.name!=='首页'&&d.name!=='每日推荐'&&d.name!=='求瓜心愿墙').map(d=>{
+    const label=state.mode==='web'?(d.name==='每日大赛'?'榜单':d.name==='撸片精品'?'标签云':d.name):d.name;
+    const params=d.page==='category'&&d.items?.length?{name:d.name,sub:d.items[0]}:navParams(d);
+    return [d.page,label,params,d];
+  })];
+  const links=tabs.map(([page,label,params,d])=>{
+    const selected=d?isNavActive(d):page===active;
+    return `<a href="${href(page,params)}"${selected?' class="active" aria-current="page"':''}>${label}</a>`;
+  });
   return `<nav aria-label="主导航" class="quick-discovery">${links.join('')}</nav>`;
 }
 function phoneSpot(){
@@ -4512,7 +4520,8 @@ const chatPromo=(()=>{
     const tools=$(phone?'#phone-tools':'.fixed-tools');
     const adPair=phone?null:tools.querySelector('.fixed-ad-pair');
     if(adPair)adPair.append(box);
-    else tools.insertBefore(box,phone?tools.firstChild:tools.querySelector('.history-tool'));
+    else if(phone)(tools.querySelector('.phone-ad-stack')||tools).prepend(box);
+    else tools.insertBefore(box,tools.querySelector('.history-tool'));
     if(phone&&fresh)slide(true,true,true);
     else if(!phone){motion?.cancel();expanded(false)}
   }
@@ -6302,8 +6311,12 @@ function header(){
     return `<header class="mobile-header"><div class="mobile-default">${action('back','‹ 返回','back-btn')}<h2>${title}</h2>${link('home','首页','home-btn')}</div>
       <div class="mobile-compact">${goBack}${drawerButton}${brand}${searchButton}${me}</div></header>`;
   }
-  const primaryLinks=[link('home','首页','nav-link'+(route==='home'?' active':'')),link('category','每日大赛','nav-link'+(route==='category'&&q.get('sub')==='每日大赛'?' active':''),{name:'深夜精选',sub:'每日大赛'}),link('category','撸片精品','nav-link'+(route==='category'&&q.get('sub')==='撸片精品'?' active':''),{name:'深夜精选',sub:'撸片精品'})].join('');
-  const topLevelLinks=NAV.filter(d=>d.page==='category'&&d.name!=='每日推荐').map(d=>link(d.page,esc(d.name),'nav-link'+(isNavActive(d)?' active':''),navParams(d))).join('')+link('ranking','榜单','nav-link'+(route==='ranking'?' active':''))+link('tags','标签云','nav-link'+(route==='tags'?' active':''))+link('products','精品导航','nav-link'+(route==='products'?' active':''),navParams(NAV.find(d=>d.name==='精品导航')));
+  const primaryLinks=link('home','首页','nav-link'+(route==='home'?' active':''));
+  const topLevelLinks=NAV.filter(d=>d.name!=='首页'&&d.name!=='每日推荐'&&d.name!=='求瓜心愿墙').map(d=>{
+    const label=state.mode==='web'?(d.name==='每日大赛'?'榜单':d.name==='撸片精品'?'标签云':d.name):d.name;
+    const params=d.page==='category'&&d.items?.length?{name:d.name,sub:d.items[0]}:navParams(d);
+    return link(d.page,esc(label),'nav-link'+(isNavActive(d)?' active':''),params);
+  }).join('');
   const links=primaryLinks+topLevelLinks;
   return `<header class="compact-header"><div class="compact-inner">${logo}<nav aria-label="快捷分类">${links}</nav>${searchBox}${me}</div></header>`;
 }
@@ -6336,8 +6349,10 @@ function tools(phone=false){
   const top=action('top',glyph('ArrowUp'),cls,'aria-label="回到顶部" title="回到顶部"');
   const ranking=phone?link('ranking',glyph('Trophy')+'<span>榜单</span>','wish-fab wish-wall-shortcut ranking-tool','aria-label="榜单" title="榜单"'):'';
   if(phone&&wall.active())return wall.fab();
-  if(phone&&route==='detail')return phoneSpot();
-  if(phone)return (route!=='download'&&!isOfficial()?phoneSpot():'')+wishWall+ranking+downloadBtn+top;
+  if(phone){
+    const functionLinks=wishWall+ranking+downloadBtn;
+    return `<div class="phone-ad-stack">${route!=='download'&&!isOfficial()?phoneSpot():''}</div><section class="phone-function-entry" aria-label="功能入口"><button type="button" class="phone-function-toggle" data-action="phone-functions" aria-expanded="true" aria-controls="phone-function-links">${glyph('LayoutGrid')}<span>功能入口</span>${glyph('ChevronRight')}</button><div class="phone-function-links" id="phone-function-links">${functionLinks}</div></section>${top}`;
+  }
   if(route==='detail')return `<aside class="fixed-tools detail-fixed-tools"><div class="fixed-ad-pair">${action('ad','<small>广告</small><strong>品牌推广位</strong>','floating-ad')}</div></aside>`;
   return `<aside class="fixed-tools${wall.active()?' wish-tools':''}">${isOfficial()?'':`<div class="fixed-ad-pair">${action('ad','<small>广告</small><strong>品牌推广位</strong>','floating-ad')}</div>`}<div class="fixed-action-column">${fixedShortcuts()}${historyTool()}${action('feedback',glyph('MessageCircle')+'<span>反馈</span>','tool-button feedback-tool','aria-label="问题反馈"')}${downloadBtn}${top}${wall.active()?wall.fab():''}</div></aside>`;
 }
@@ -6347,6 +6362,7 @@ function syncNavigation(){
     if(wall.active())wall.placeFab();
     if(infoHub.active())infoHub.placeTools();
     const threshold=60,y=scrollYNow();
+    $('.phone-function-entry')?.classList.toggle('collapsed',y>=threshold);
     const head=$('.mobile-header'),row=head?.querySelector('.browse-row');
     const compact=route==='ranking'||(route!=='account'&&y>=threshold);
     head?.classList.toggle('condensed',compact);
@@ -6487,6 +6503,11 @@ function returnFromPage(){
 }
 document.addEventListener('click',event=>{
   const d=event.target.closest('[data-action]')?.dataset;
+  if(d?.action==='phone-functions'){
+    const entry=event.target.closest('.phone-function-entry'),button=entry?.querySelector('.phone-function-toggle');
+    const open=button?.getAttribute('aria-expanded')!=='true';
+    button?.setAttribute('aria-expanded',String(open));entry?.classList.toggle('collapsed',!open);return;
+  }
   if(d?.action==='hide-spot'){phoneSpotHidden=true;event.target.closest('.phone-spot')?.remove();$('#phone-tools .download-tool')?.focus({preventScroll:true})}
   if(d?.action==='hide-download'){phoneDownloadHidden=true;event.target.closest('.phone-download-wrap')?.remove();$('#phone-tools .ranking-tool')?.focus({preventScroll:true})}
   if(d?.action==='install')modal(`${d.app} · ${d.os}`,`<p>当前离线演示未接入${d.os==='iOS'?' App Store 链接':' Android 安装包'}。</p>${action('close','返回下载页','btn full')}`);
@@ -6494,5 +6515,31 @@ document.addEventListener('click',event=>{
 parseRoute();
 
 </script>
+<style>
+.article-heading{display:grid;gap:12px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.category-intro{margin:-8px 0 16px;padding:12px 15px;border-left:3px solid var(--brand);border-radius:0 9px 9px 0;background:linear-gradient(100deg,#eaf7f3,#f6faf9);color:#4c6863;font-size:13px;line-height:1.65}
+body.h5 .quick-discovery{justify-content:flex-start;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;touch-action:pan-x;white-space:nowrap}
+body.h5 .quick-discovery::-webkit-scrollbar{display:none}
+body.h5 .quick-discovery a{flex:0 0 auto;padding-inline:13px}
+body.h5 #phone-tools{display:flex;flex-direction:column;align-items:center;gap:7px}
+body.h5 #phone-tools .phone-ad-stack{position:absolute;right:0;bottom:calc(100% + 12px);display:flex;flex-direction:column;align-items:flex-end;gap:8px;pointer-events:auto}
+body.h5 #phone-tools .phone-ad-stack .chat-promo{margin:0}
+body.h5 #phone-tools .phone-ad-stack .phone-spot{width:48px;height:48px;border-radius:12px}
+body.h5 #phone-tools .phone-function-entry{display:flex;flex-direction:column;align-items:center;gap:5px}
+body.h5 #phone-tools .phone-function-toggle{width:48px;height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border:1px solid #dce9e5;border-radius:50%;background:#fff;color:#08755f;box-shadow:0 2px 9px #1e393813;font-size:8px;line-height:10px}
+body.h5 #phone-tools .phone-function-toggle .glyph:first-child{width:18px;height:18px}
+body.h5 #phone-tools .phone-function-toggle .glyph:last-child{display:none}
+body.h5 #phone-tools .phone-function-links{display:flex;flex-direction:column;align-items:center;gap:5px;max-height:180px;overflow:hidden;transition:max-height .18s ease,opacity .18s ease}
+body.h5 #phone-tools .phone-function-entry.collapsed .phone-function-links{max-height:0;opacity:0;pointer-events:none}
+body.h5 #phone-tools .phone-function-entry.collapsed .phone-function-toggle .glyph:last-child{display:block;position:absolute;width:12px;height:12px;right:-1px;top:17px;transform:rotate(90deg)}
+body.h5 #phone-tools .phone-function-entry:not(.collapsed) .phone-tool{visibility:visible}
+body.h5 #phone-tools .phone-tool[data-action=top]{visibility:visible;flex:none}
+body.h5 #phone-tools.reading-comments .phone-function-entry,body.h5 #phone-tools.reading-comments .phone-tool[data-action=top],body.h5 #phone-tools.over-player .phone-function-entry,body.h5 #phone-tools.over-player .phone-tool[data-action=top]{visibility:visible}
+body.h5 .article-heading{gap:9px;padding-bottom:16px}
+body.h5 .article-heading h1{font-size:21px;line-height:1.5;color:#172e2b}
+body.h5 .article-heading .article-meta{gap:8px 10px;padding:10px 12px;border-radius:9px;background:#f3f8f6;font-size:12px}
+body.h5 .article-promo{padding:13px;border-radius:10px;background:#f7faf9;border:1px solid #e7efec}
+@media(prefers-reduced-motion:reduce){body.h5 #phone-tools .phone-function-links{transition:none}}
+</style>
 </body>
 </html>
