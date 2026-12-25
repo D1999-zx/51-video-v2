@@ -3818,7 +3818,7 @@ function homeChannel(){
   return '';
 }
 function mobileNavigation(active){
-  const tabs=[...mobileTabs.slice(0,1),...NAV.filter(d=>d.name!=='首页'&&d.name!=='每日推荐'&&d.name!=='求瓜心愿墙').map(d=>{
+  const tabs=[...mobileTabs.slice(0,1),...NAV.filter(d=>d.name!=='首页'&&d.name!=='每日推荐'&&d.name!=='求瓜心愿墙'&&!(state.mode==='h5'&&['榜单','标签云'].includes(d.name))).map(d=>{
     const label=state.mode==='web'?(d.name==='每日大赛'?'榜单':d.name==='撸片精品'?'标签云':d.name):d.name;
     const params=d.page==='category'&&d.items?.length?{name:d.name,sub:d.items[0]}:navParams(d);
     return [d.page,label,params,d];
@@ -6063,7 +6063,8 @@ function editionRail(){
 function selectionList(){
   const key=currentSelection(),s=selections[key],items=pageItems(s.list),communityFeed=key==='community';
   const card=communityFeed?pickCard:editionCard,rail=communityFeed?pickComments:editionRail;
-  return `<main class="main community-main">${pickHeading()}<div class="pick-layout"><section aria-label="${s.name}"><div class="feed-list">${interleavePosts(items,p=>card(p,p===items[0]),'feed-ad')}</div>${pager(s.list)}${pickPrompt()}</section>${state.mode==='h5'?'':rail()}</div></main>`;
+  const classes=communityFeed?'pick-layout community-stream':key==='drama'?'pick-layout drama-grid':'pick-layout';
+  return `<main class="main community-main ${communityFeed?'community-stream-main':key==='drama'?'drama-main':''}">${pickHeading()}<div class="${classes}"><section aria-label="${s.name}"><div class="feed-list">${interleavePosts(items,p=>card(p,p===items[0]),'feed-ad')}</div>${pager(s.list)}${pickPrompt()}</section>${state.mode==='h5'?'':rail()}</div></main>`;
 }
 
 </script>
@@ -6344,13 +6345,14 @@ function tools(phone=false){
   const cls=phone?'phone-tool':'tool-button';
   const onHome=route==='home';
   const label=phone||onHome?`<img src="${A.download51}" alt="" width="40" height="25"><span>下载 APP</span>`:glyph('Download')+'<span>下载</span>';
-  const downloadBtn=route==='download'?'':phone?(phoneDownloadHidden?'':`<aside class="phone-download-wrap" aria-label="下载 51视频 App">${action('download',glyph('Download')+'<span>下载</span>','wish-fab wish-wall-shortcut phone-tool download-tool','aria-label="下载 App" title="下载 51视频 App"')}${action('hide-download','<span>×</span>','spot-close','aria-label="关闭下载按钮"')}</aside>`):action('download',label,cls+' download-tool'+(onHome?' home-download':''),'aria-label="下载 App" title="下载 51视频 App"');
+  const downloadBtn=route==='download'?'':phone?(phoneDownloadHidden?'':action('download',glyph('Download')+'<span>下载</span>','wish-fab wish-wall-shortcut phone-tool download-tool','aria-label="下载 App" title="下载 51视频 App"')):action('download',label,cls+' download-tool'+(onHome?' home-download':''),'aria-label="下载 App" title="下载 51视频 App"');
   const wishWall=phone?link('category','<i class="wish-send"></i>求瓜','wish-fab wish-wall-shortcut',{name:'官方信息',sub:'求瓜心愿墙'}):'';
   const top=action('top',glyph('ArrowUp'),cls,'aria-label="回到顶部" title="回到顶部"');
   const ranking=phone?link('ranking',glyph('Trophy')+'<span>榜单</span>','wish-fab wish-wall-shortcut ranking-tool','aria-label="榜单" title="榜单"'):'';
+  const submit=phone?link('category',glyph('PenLine')+'<span>投稿</span>','wish-fab wish-wall-shortcut submit-tool',{name:'官方信息',sub:'求瓜投稿'}):'';
   if(phone&&wall.active())return wall.fab();
   if(phone){
-    const functionLinks=wishWall+ranking+downloadBtn;
+    const functionLinks=wishWall+ranking+downloadBtn+submit;
     return `<div class="phone-ad-stack">${route!=='download'&&!isOfficial()?phoneSpot():''}</div><section class="phone-function-entry" aria-label="功能入口"><button type="button" class="phone-function-toggle" data-action="phone-functions" aria-expanded="true" aria-controls="phone-function-links">${glyph('LayoutGrid')}<span>功能入口</span>${glyph('ChevronRight')}</button><div class="phone-function-links" id="phone-function-links">${functionLinks}</div></section>${top}`;
   }
   if(route==='detail')return `<aside class="fixed-tools detail-fixed-tools"><div class="fixed-ad-pair">${action('ad','<small>广告</small><strong>品牌推广位</strong>','floating-ad')}</div></aside>`;
@@ -6426,6 +6428,10 @@ function render(preserve=false){
   app.innerHTML=adminMode?trendAdminPage():header()+channels+(missing?missingPage(missing):(routeViews[route]||home)())+pageTail;
   if(phone){
     const active=$('.subnav-inner .active'),strip=active?.parentElement;
+    const quickActive=$('.quick-discovery .active'),quick=quickActive?.parentElement;
+    if(quickActive&&quick){
+      requestAnimationFrame(()=>quick.scrollTo({left:Math.max(0,quickActive.offsetLeft-(quick.clientWidth-quickActive.offsetWidth)/2),behavior:'smooth'}));
+    }
     if(strip&&strip.scrollWidth>strip.clientWidth){
       strip.scrollLeft=active.getBoundingClientRect().left-strip.getBoundingClientRect().left-(strip.clientWidth-active.offsetWidth)/2;
     }
@@ -6505,7 +6511,7 @@ document.addEventListener('click',event=>{
   const d=event.target.closest('[data-action]')?.dataset;
   if(d?.action==='phone-functions'){
     const entry=event.target.closest('.phone-function-entry'),button=entry?.querySelector('.phone-function-toggle');
-    const open=button?.getAttribute('aria-expanded')!=='true';
+    const open=entry?.classList.contains('collapsed');
     button?.setAttribute('aria-expanded',String(open));entry?.classList.toggle('collapsed',!open);return;
   }
   if(d?.action==='hide-spot'){phoneSpotHidden=true;event.target.closest('.phone-spot')?.remove();$('#phone-tools .download-tool')?.focus({preventScroll:true})}
@@ -6533,12 +6539,27 @@ body.h5 #phone-tools .phone-function-links{display:flex;flex-direction:column;al
 body.h5 #phone-tools .phone-function-entry.collapsed .phone-function-links{max-height:0;opacity:0;pointer-events:none}
 body.h5 #phone-tools .phone-function-entry.collapsed .phone-function-toggle .glyph:last-child{display:block;position:absolute;width:12px;height:12px;right:-1px;top:17px;transform:rotate(90deg)}
 body.h5 #phone-tools .phone-function-entry:not(.collapsed) .phone-tool{visibility:visible}
+body.h5 #phone-tools .phone-function-entry:not(.collapsed) .phone-function-toggle{display:none}
 body.h5 #phone-tools .phone-tool[data-action=top]{visibility:visible;flex:none}
 body.h5 #phone-tools.reading-comments .phone-function-entry,body.h5 #phone-tools.reading-comments .phone-tool[data-action=top],body.h5 #phone-tools.over-player .phone-function-entry,body.h5 #phone-tools.over-player .phone-tool[data-action=top]{visibility:visible}
 body.h5 .article-heading{gap:9px;padding-bottom:16px}
 body.h5 .article-heading h1{font-size:21px;line-height:1.5;color:#172e2b}
 body.h5 .article-heading .article-meta{gap:8px 10px;padding:10px 12px;border-radius:9px;background:#f3f8f6;font-size:12px}
 body.h5 .article-promo{padding:13px;border-radius:10px;background:#f7faf9;border:1px solid #e7efec}
+body.h5 .mobile-related{display:none}
+body.h5 .community-stream .feed-list,body.h5 .drama-grid .feed-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+body.h5 .community-stream .pick-post,body.h5 .drama-grid .pick-post{border-radius:10px;min-width:0}
+body.h5 .community-stream .pick-post .open-discussion,body.h5 .drama-grid .pick-post .open-discussion{display:flex;flex-direction:column;padding:0;gap:0;min-height:0}
+body.h5 .community-stream .pick-post .pick-media,body.h5 .drama-grid .pick-post .pick-media{order:0;width:100%;height:118px;border-radius:0}
+body.h5 .community-stream .pick-post .pick-copy,body.h5 .drama-grid .pick-post .pick-copy{order:1;padding:9px 9px 36px}
+body.h5 .community-stream .pick-post .pick-copy h2,body.h5 .drama-grid .pick-post .pick-copy h2{font-size:14px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+body.h5 .community-stream .pick-post .pick-copy p,body.h5 .drama-grid .pick-post .pick-copy p{font-size:11px;-webkit-line-clamp:2;margin-top:4px}
+body.h5 .community-stream .pick-post .pick-byline,body.h5 .drama-grid .pick-post .pick-byline{left:9px;right:9px;bottom:7px;font-size:10px;gap:6px}
+body.h5 .community-stream .pick-post .pick-owner,body.h5 .drama-grid .pick-post .pick-owner{max-width:7em;overflow:hidden;text-overflow:ellipsis}
+body.h5 .community-stream .pick-lead,body.h5 .drama-grid .pick-lead{grid-column:1/-1}
+body.h5 .community-stream .pick-lead .open-discussion,body.h5 .drama-grid .pick-lead .open-discussion{display:flex;min-height:220px;padding:70px 15px 42px}
+body.h5 .community-stream .pick-lead .pick-media,body.h5 .drama-grid .pick-lead .pick-media{position:absolute;height:auto;inset:0}
+body.h5 .community-stream .pick-lead .pick-copy,body.h5 .drama-grid .pick-lead .pick-copy{padding:0}
 @media(prefers-reduced-motion:reduce){body.h5 #phone-tools .phone-function-links{transition:none}}
 </style>
 </body>
