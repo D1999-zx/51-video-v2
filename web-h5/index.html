@@ -3634,7 +3634,10 @@ function initLibrary(){
     if(state.historyDates[id])state.historyDates['p'+id]=state.historyDates[id];
     return 'p'+id;
   });
-  if(!isDemo())return;
+  if(isDemo())initLegacyDemoRecords();
+  if(identityKey==='guest'||isDemo())seedLibrarySamples();
+}
+function initLegacyDemoRecords(){
   const now=beijingTime(),today=now.slice(0,10);
   const examples={history:['p1','p3','b100','c1','b7','p5','c3','b101','p16','b4','p0','c5'],favorites:['p4','p16','c2','b102','b1','p7','b104','c4','p9','b5','c7','p12']};
   for(const [tab,ids] of Object.entries(examples)){
@@ -3652,6 +3655,46 @@ function initLibrary(){
       Object.assign(state.chapters,{b100:12,b7:36,b101:8,b4:17});save('chapters',state.chapters)}
     save(tab,ids);save(tab==='history'?'historyDates':'favoriteDates',dates);
   }
+}
+// Add samples once per profile, including visitors who used the earlier demo.
+// These are normal records: viewing, moving, removing and clearing work as usual.
+function seedLibrarySamples(){
+  if(read('librarySamplesV1',false))return;
+  const now=beijingTime(),today=now.slice(0,10),yesterday=dayOffset(today,-1);
+  const minutes=Number(now.slice(11,13))*60+Number(now.slice(14));
+  const recent=ago=>{
+    const m=Math.max(0,minutes-ago);
+    return today+' '+String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+  };
+  // Stable post key, Beijing time and optional playback position / duration.
+  const samples={
+    history:[
+      ['p15',recent(3),83,204],['p280',recent(8),9,24],
+      ['p6',recent(16)],['p290',recent(25),18,24],
+      ['p19',yesterday+' 21:38',146,204],['p281',yesterday+' 21:17',24,24],
+      ['p10',yesterday+' 19:42'],['p292',yesterday+' 19:31',6,24]
+    ],
+    favorites:[
+      ['p291',recent(6)],['p14',recent(12)],
+      ['p282',recent(18)],['p3',recent(31)],
+      ['p294',yesterday+' 20:45'],['p5',yesterday+' 20:10'],
+      ['p297',yesterday+' 18:28'],['p18',yesterday+' 17:50']
+    ]
+  };
+  let saved=true;
+  for(const [tab,items] of Object.entries(samples)){
+    const browsing=tab==='history',list=state[tab],dates=libraryDates(tab);
+    for(const [key,at,seconds,duration] of items){
+      if(browsing&&list.length>=100)break;
+      if(list.includes(key))continue;
+      list.push(key);
+      dates[key]=at;
+      if(seconds&&!state.watchProgress[key])state.watchProgress[key]={seconds,duration,at};
+    }
+    list.sort((a,b)=>(dates[b]||'').localeCompare(dates[a]||''));
+    if(!save(browsing?'historyDates':'favoriteDates',dates)||!save(tab,list))saved=false;
+  }
+  if(save('watchProgress',state.watchProgress)&&saved)save('librarySamplesV1',true);
 }
 function rememberVisit(){
   let key;
@@ -7134,6 +7177,7 @@ body.h5 .kind-filters .selected:after{width:52px;left:50%;right:auto;transform:t
   .drama-shelf,.feed-list.drama-shelf{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 body.h5 #viewport:has(.search-results .drama-shelf) #phone-tools.movable.folded .rail-edge{width:16px;height:44px}
+.record-list .drama-shelf:has(>.shelf-card:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
 body.h5 .drama-shelf{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .drama-shelf>.feed-ad{grid-column:1/-1}
 .drama-shelf .shelf-card{display:flex;flex-direction:column;position:relative;min-width:0;min-height:0;overflow:hidden;padding:0;border:1px solid #e0e9e9;background:#fff;border-radius:12px;transition:box-shadow .18s}
