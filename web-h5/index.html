@@ -2843,6 +2843,7 @@ function coverBadge(p,cls='hot-badge'){
   return hot||fresh?`<span class="${cls} ${hot?'hot-mark':'fresh-mark'}">${hot?'热搜':'新作'}</span>`:'';
 }
 function videoCard(p,editorial=false){
+  if(dramaPicks.includes(p))return seriesCard(p);
   return `<article class="feed-post">${link('detail',`<div class="video-surface"><img class="cover" src="${p.cover}" alt=""><span class="shade"></span>
     ${coverBadge(p)}${articleIds.has(p.id)?'':'<span class="play">'+icon('play')+'</span>'}
     <div class="video-info"><h3>${markedTitle(p.title)}</h3><div class="video-meta"><span class="category">${esc(p.category)}</span>
@@ -2935,7 +2936,7 @@ const normalizeSearch=s=>String(s??'').replace(/\s/g,'').toLowerCase();
 function searchEntries(){
   const row=(item,...fields)=>({item,text:fields.map(normalizeSearch).join('\0')});
   return {
-    found:POSTS.map(p=>row(p,p.title,p.detailTitle,p.category,p.author,p.summary,...(p.topics||[]))),
+    found:POSTS.map(p=>row(p,p.title,p.detailTitle,p.category,p.genre,p.episodes?'全'+p.episodes+'集 原创':p.author,p.summary,...(p.topics||[]))),
     posts:[...state.posts,...mySamples].map(p=>row(p,p.title,p.text,p.body,p.author,p.category,...(p.tags||[]))),
     books:[]
   };
@@ -3040,14 +3041,14 @@ function recommendedWorks(word,hints,kind){
   const relatedTopics=new Set(hints.flatMap(t=>searchMatches(t).found.slice(0,2).flatMap(p=>p.topics||[])).map(normalizeSearch));
   const ranked=[];
   for(const p of pool){
-    if(kind!=='all'&&kind!==suggestionKind(p))continue;
+    if(kind!=='all'&&kind!==contentKind(p))continue;
     const fields=[p.title,...(p.topics||p.tags||[]),p.author,p.genre,p.category].map(normalizeSearch);
     const score=fields.reduce((best,field,i)=>{
       const hint=corrected.findIndex(k=>field.includes(k));
       const shared=pairs.filter(pair=>field.includes(pair)).length;
       return Math.max(best,(hint<0?0:100-hint*15)+shared*(i?3:5)+(relatedTopics.has(field)?2:0));
     },0);
-    const caption=score?'与你的搜索相近':trendPosts.includes(p)?'实时热点':latestWorks.includes(p)?'最新发布':p.author;
+    const caption=dramaPicks.includes(p)?p.genre+' · 全'+p.episodes+'集':score?'与你的搜索相近':trendPosts.includes(p)?'实时热点':latestWorks.includes(p)?'最新发布':p.author;
     ranked.push({p,score,caption});
   }
   const ordered=ranked.sort((a,b)=>b.score-a.score),covers=new Set(),choices=[];
@@ -3081,12 +3082,15 @@ function search(){
 
   const {found,posts,books,key}=searchMatches(word);
   const all=[...found,...posts,...books].sort((a,b)=>Number(normalizeSearch(b.title).includes(key))-Number(normalizeSearch(a.title).includes(key)));
-  const results=all;
+const kind=chosenKind();
+  const results=kind==='all'?all:all.filter(p=>contentKind(p)===kind);
   const card=p=>p.type==='小说'||p.type==='漫画'?bookRow(p):p.type?communityPost(p):videoCard(p);
-  const row=p=>card(p);
-  const empty=results.length?'':searchEmpty(word,'all');
+  const empty=results.length?'':kind==='all'?searchEmpty(word,kind):
+    `<section class="panel search-empty kind-empty">${glyph('Search')}<h2>没有找到相关${libraryKinds[kind]}内容</h2>
+      <p>换个关键词试试，或查看全部搜索结果。</p>${link('search','查看全部结果','btn soft',{q:word})}</section>`;
   return `<main class="main search-main search-results"><div class="home-layout"><section><div class="result-heading"><h2>搜索结果</h2><p>“${esc(word)}” · 找到 ${results.length} 条相关内容</p></div>
-    ${results.length?`<div class="feed-list">${interleavePosts(pageItems(results),row,'feed-ad')}</div>${pager(results)}`:empty}</section>${phone?'':hotPanel()}</div></main>`;
+    ${kindFilters(kind,all,contentKind,word)}
+    ${results.length?`<div class="feed-list">${interleavePosts(pageItems(results),card,'feed-ad')}</div>${pager(results)}`:empty}</section>${phone?'':hotPanel()}</div></main>`;
 }
 function closeSearchMenu(){const menu=$('.search-popover');if(menu)menu.hidden=true;}
 function openSearchMenu(){
@@ -3115,7 +3119,7 @@ document.addEventListener('click',e=>{
     const panel=e.target.closest('.smart-suggestions'),word=q.get('q')||'';
     const suggestionOffset=((history.state?.suggestionOffset||0)+4)%Number(panel.dataset.total);
     history.replaceState({...history.state,suggestionOffset},'');
-    const kind=Object.hasOwn(libraryKinds,q.get('kind'))?q.get('kind'):'all';
+    const kind=chosenKind();
     panel.outerHTML=smartSuggestions(word,$('.kind-empty')?[]:searchHints(word),kind);
     $('.smart-suggestions button')?.focus({preventScroll:true});
   }
@@ -3503,16 +3507,16 @@ function detail(){
     <div class="breadcrumb">${link('home','首页')} <span> / </span> ${before}</div>
     <article class="panel article">
       <header class="article-heading">
-        <div class="story-kicker">${glyph(isArticle?'Newspaper':'Video')}${isArticle?'图文':'视频'}<i></i>${esc(child||parent)}</div>
+        <div class="story-kicker">${esc(p.category)}</div>
         <h1>${esc(postHeading(p))}</h1>
-        <div class="article-meta"><time>${esc(p.time)}</time><span>${glyph('Flame')}${p.heat.toFixed(1)} 万热度</span>${action('comments',glyph('MessageCircle')+'<span>'+totalComments(p)+' 条评论</span>','story-count')}</div>
+        <div class="article-meta"><time>${esc(p.time)}</time>${action('comments',glyph('MessageCircle')+'<span>'+totalComments(p)+' 条评论</span>','story-count')}</div>
       </header>
+      <div class="article-promo">${postLead(p)}</div>
       ${intro}
       <figure class="article-figure">${visual}${city?'<figcaption>城市夜色与街角光影</figcaption>':''}</figure>
       <section class="article-copy">${section('01',subtitle)}${p.body.slice(1).filter(text=>!intro||text!==p.summary).map(text=>'<p>'+esc(text)+'</p>').join('')}${after}</section>
       ${isArticle?'':`<section class="story-film">${section('02','现场视频')}${videoDemo.markup(video)}</section>`}
       ${articleTopics(p)}
-      <details class="article-promo"><summary>${glyph('Compass')}推广与服务<span>展开查看</span>${glyph('ChevronRight')}</summary>${postLead(p)}</details>
       ${state.mode==='h5'?`<section class="mobile-related">${relatedPanel(matches)}</section>`:''}
       <div class="adjacent">${adjacentLinks(p,daily)}</div>
       ${postCopyright(p)}${postNotice(p)}
@@ -3564,7 +3568,26 @@ function author(){
 'use strict';
 
 // Existing history contains numeric video IDs. Keep the original post and book keys.
-const libraryKinds={all:'全部'};
+const libraryKinds={all:'全部',gossip:'吃瓜',drama:'短剧'};
+const contentKind=p=>dramaPicks.includes(p)?'drama':p.type?'other':'gossip';
+const chosenKind=()=>Object.hasOwn(libraryKinds,q.get('kind'))?q.get('kind'):'all';
+function kindFilters(active,items,getKind,searchWord){
+  const counts={all:items.length,gossip:0,drama:0};
+  for(const item of items){
+    const kind=getKind(item);
+    if(Object.hasOwn(counts,kind))counts[kind]++;
+  }
+  const options=Object.entries(libraryKinds).map(([kind,label])=>{
+    const selected=kind===active,cls=selected?'selected':'';
+    const title=label+'<small>'+counts[kind]+'</small>';
+    if(searchWord){
+      const url=href('search',kind==='all'?{q:searchWord}:{q:searchWord,kind});
+      return `<a class="${cls}" href="${url}" data-value="${kind}" ${selected?'aria-current="page"':''}>${title}</a>`;
+    }
+    return action('record-kind',title,cls,`data-value="${kind}" aria-pressed="${selected}"`);
+  });
+  return `<nav class="kind-filters" aria-label="内容分类">${options.join('')}</nav>`;
+}
 const librarySize=5;
 const articleIds=new Set([3,6,7,10,13,16,18]);
 const beijingTime=()=>new Date(Date.now()+8*3600000).toISOString().slice(0,16).replace('T',' ');
@@ -3585,7 +3608,7 @@ function libraryEntry(key){
   const num=Number(key.slice(1));
   if(key.startsWith('p')){
     const p=POSTS[num];if(!p)return;
-    return {key,kind:articleIds.has(num)?'article':'video',title:p.detailTitle||p.title,author:p.author,cover:p.cover,category:p.category.split('·')[0],url:href('detail',{id:num}),...watchData(key,href('detail',{id:num}))};
+    return {key,kind:contentKind(p),title:p.detailTitle||p.title,author:p.episodes?'':p.author,cover:p.cover,category:p.episodes?p.genre+' · 全'+p.episodes+'集':p.category.split('·')[0],url:href('detail',{id:num}),...watchData(key,href('detail',{id:num}))};
   }
   if(key.startsWith('b')){
     const b=[...BOOKS,...COMICS].find(book=>book.id===num);if(!b)return;
@@ -3664,13 +3687,13 @@ function changeFavorite(key,refresh=true){
   if(refresh)render(true);toast(on?'已加入我的收藏':'已取消收藏');
 }
 function recentEntries(){
-  return state.history.map(libraryEntry).filter(Boolean).slice(0,5).map(item=>`<a href="${item.resume||item.url}" class="recent-entry">${recordCover(item)}<span><b>${esc(item.title)}</b><small>${item.at?`<em>${item.watchLabel}</em> · ${item.position} · ${esc(item.at.slice(5))}`:`${esc(item.author)} · ${esc((state.historyDates[item.key]||'').slice(5))}`}</small></span></a>`).join('');
+  return state.history.map(libraryEntry).filter(Boolean).slice(0,5).map(item=>`<a href="${item.resume||item.url}" class="recent-entry">${recordCover(item)}<span><b>${esc(item.title)}</b><small>${item.at?`<em>${item.watchLabel}</em> · ${item.position} · ${esc(item.at.slice(5))}`:`${esc(item.author||item.category)} · ${esc((state.historyDates[item.key]||'').slice(5))}`}</small></span></a>`).join('');
 }
 initLibrary();
 
 function recordFilters(){
   const cleanDate=s=>/^\d{4}-\d\d-\d\d$/.test(s)&&Number.isFinite(Date.parse(s))?s:'';
-  return {tab:q.get('tab'),kind:'all',from:cleanDate(q.get('from')||q.get('date')),to:cleanDate(q.get('to')||q.get('date'))};
+  return {tab:q.get('tab'),kind:chosenKind(),from:cleanDate(q.get('from')||q.get('date')),to:cleanDate(q.get('to')||q.get('date'))};
 }
 function rangeLabel(from,to){
   return `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M7 14h2m3 0h2m-7 3h2"/></svg><span>${from?dayText(from):'开始日期'}</span><i>至</i><span>${to?dayText(to):'结束日期'}</span>`;
@@ -3690,10 +3713,11 @@ function libraryPanel(){
   const {tab,kind,from,to}=recordFilters(),dates=libraryDates(tab),browsing=tab==='history';
   const today=beijingTime().slice(0,10),yesterday=dayOffset(today,-1);
   const all=state[tab].map(libraryEntry).filter(Boolean);
-  const rows=all.filter(item=>{
+  const matched=all.filter(item=>{
     const date=(dates[item.key]||'').slice(0,10);
-    return (browsing||inFolder(item.key,currentFolder()))&&(kind==='all'||kind===item.kind)&&(!from||date>=from)&&(!to||date&&date<=to);
+    return (browsing||inFolder(item.key,currentFolder()))&&(!from||date>=from)&&(!to||date&&date<=to);
   });
+  const rows=kind==='all'?matched:matched.filter(item=>kind===item.kind);
   const total=Math.max(1,Math.ceil(rows.length/librarySize)),pageNum=Math.min(total,Math.max(1,Math.floor(Number(q.get('page'))||1)));
   const shown=rows.slice((pageNum-1)*librarySize,pageNum*librarySize);
   let lastDay=null,list='';
@@ -3705,12 +3729,13 @@ function libraryPanel(){
     }
     list+=recordRow(item,tab,time,label);
   }
-  if(!shown.length)list=`<div class="empty record-empty">${icon(browsing?'history':'heart')}<h3>${all.length?'没有符合条件的记录':browsing?'暂无浏览记录':'还没有收藏内容'}</h3><p>${all.length?'试试其他时间范围':browsing?'看过的内容会出现在这里':'点击内容详情里的收藏按钮，方便下次查看'}</p>${all.length?action('reset-account-filter','查看全部','btn soft'):link('home','回首页看看','btn soft')}</div>`;
+  if(!shown.length)list=`<div class="empty record-empty">${icon(browsing?'history':'heart')}<h3>${kind!=='all'?'暂无'+libraryKinds[kind]+(browsing?'浏览记录':'收藏') :all.length?'没有符合条件的记录':browsing?'暂无浏览记录':'还没有收藏内容'}</h3><p>${all.length?'可切换分类或调整筛选条件':browsing?'看过的内容会出现在这里':'点击内容详情里的收藏按钮，方便下次查看'}</p>${all.length?action('reset-account-filter','查看全部','btn soft'):link('home','回首页看看','btn soft')}</div>`;
   const first=all.length?(dates[all.at(-1).key]||'').slice(0,10):'';
   const last=all.length?(dates[all[0].key]||'').slice(0,10):'';
   const start=from||(!to&&first&&last?first:''),end=to||(!from&&first&&last?last:'');
   return `<section class="records" aria-label="${browsing?'浏览记录':'收藏记录'}">
     ${browsing?'':folderTools(shown)}
+    ${kindFilters(kind,matched,item=>item.kind)}
     <div class="record-tools"><span class="range-title">${browsing?'浏览':'收藏'}时间</span>
       <button type="button" class="range-field" data-action="record-range" aria-expanded="false" aria-controls="range-calendar" data-from="${from}" data-to="${to}">${rangeLabel(start,end)}</button>
       ${action('record-apply','筛选','btn')}${action('reset-account-filter','重置','btn white')}
@@ -3730,7 +3755,7 @@ function setRecordFilters(params){
     if(!params.page)collectionSelection.clear();
     const folder=params.folder||currentFolder();if(folder!=='all')next.set('folder',folder);
   }
-  for(const key of ['from','to','page'])if(params[key]&&params[key]!=='all')next.set(key,params[key]);
+  for(const key of ['kind','from','to','page'])if(params[key]&&params[key]!=='all')next.set(key,params[key]);
   q=next;history.replaceState(history.state,'',href('account',q));
   $('.records').outerHTML=libraryPanel();
   const panel=$('.records');if(panel.getBoundingClientRect().top<0)panel.scrollIntoView({block:'start'});
@@ -4513,7 +4538,7 @@ const chatPromo=(()=>{
     if(adPair)adPair.append(box);
     else if(phone)(tools.querySelector('.phone-ad-stack')||tools).prepend(box);
     else tools.insertBefore(box,tools.querySelector('.history-tool'));
-    if(phone&&$('.pick-grid,.products-main')){motion?.cancel();message.style.transform=tucked;expanded(false)}
+    if(phone&&$('.pick-grid,.products-main,.search-results')){motion?.cancel();message.style.transform=tucked;expanded(false)}
     else if(phone&&fresh)slide(true,true,true);
     else if(!phone){motion?.cancel();expanded(false)}
   }
@@ -5901,6 +5926,9 @@ function discover(){
 'use strict';
 // Match the original numeric IDs, including the chapter history and saved positions.
 const dramaPicks=indices(PAGE_SIZE).flatMap(i=>dramaSeries.map(list=>list[i]));
+const dramaKinds=['科幻悬疑','奇幻冒险','时间循环','治愈漫剧','都市奇幻','森林童话','星际旅行','东方幻想','未来都市','月夜奇遇','密室悬疑','深海奇境','都市奇遇','星空物语','平行时空','蒸汽幻想','都市悬疑','国风漫剧','时光回溯','山海奇谭'];
+// Demo totals in the same order as the interleaved drama catalog.
+const dramaEpisodes=[24,16,13,18,12,20,16,24,12,18,15,20,12,24,18,16,10,20,12,16];
 const editionArt={...A.picks,...A.editions};
 const dramaScenes='mirror letter books sail city cabin bridge market cinema train window books cafe city record flowers letter bridge petals coast'.split(' ');
 const dramaNotes=[
@@ -5927,6 +5955,7 @@ const dramaNotes=[
 ];
 dramaPicks.forEach((p,i)=>{
   p.cover=editionArt[dramaScenes[i]];p.title=p.body[0];p.summary=dramaNotes[i];p.category='AI短剧·精选';
+  p.genre=dramaKinds[i];p.episodes=dramaEpisodes[i];
 });
 const readingArt=[
  'street letter mirror window bridge city cabin coast cinema books train flowers cafe train books cabin city sail window petals',
@@ -6022,17 +6051,38 @@ function pickPrompt(){
   return `<div class="pick-prompt"><span class="pick-app-icon">${glyph(s.mark)}${s===selections.community?'<b>51</b>':''}</span><div><strong>${s.heading}</strong><p>${s.note}</p></div>${pickDownload('下载 APP')}</div>`;
 }
 const volumeText=b=>(b.complete?'已完结 · 全':'连载至第')+b.chapters+(b.type==='小说'?'章':'话');
+// One source for series metadata in the feed, search results and player.
+function originalSeal(){
+  return '<span class="series-original"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="m12 1 3.2 2.1 3.9.3 1.3 3.7 2.3 3.1-.9 3.8.1 3.7-3.5 1.8-2.6 2.9-3.8-.9-3.8.9-2.6-2.9-3.5-1.8.1-3.7-.9-3.8 2.3-3.1 1.3-3.7 3.9-.3Z"/><path d="m7.8 11.7 2.9 2.9 5.7-6" fill="none" stroke="#865325" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.4"/></svg>原创</span>';
+}
+function previewLikes(p){
+  return (p.likes??Math.round(p.heat*57))+Number(state.likes.includes(shortKey(p)));
+}
+function seriesCard(p,lead=false){
+  const hero=lead||route==='search';
+  const liked=state.likes.includes(shortKey(p)),likes=fmt(previewLikes(p)),count=totalComments(p);
+  const facts=`<span class="series-facts"><span>${p.genre}</span><span>全${p.episodes}集</span></span>`;
+  const body=`<div class="series-poster"><img src="${p.cover}" alt="">${originalSeal()}
+        ${hero?'<span class="series-play">'+glyph('CirclePlay')+'</span>':facts}</div>
+      <div class="series-copy"><h2>${markedTitle(p.title)}</h2><p>${esc(p.summary)}</p>
+        <div class="series-stats">${hero?facts:''}
+          <span aria-label="${count} 条评论">${glyph('MessageCircle')}${count}</span>
+          <span class="${liked?'has-like':''}" aria-label="${likes} 个赞">${glyph('Heart')}${likes}</span>
+        </div>
+      </div>`;
+  return `<article class="pick-post edition-post series-card${hero?' pick-lead':''}" data-post="p${p.id}">
+    ${link('detail',body,'edition-open series-link',{id:p.id})}</article>`;
+}
 function editionCard(p,lead){
-  const isBook=!!p.type,unit=p.type==='小说'?'章':'话',chapter=isBook&&state.chapters['b'+p.id];
-  const desc=isBook?p.intro:p.summary,label=isBook?volumeText(p):'短剧试看';
-  const mark=isBook?(p.type==='小说'?'BookOpen':'Images'):'CirclePlay';
-  const media=`<div class="pick-media"><img src="${p.cover}" alt="">${coverBadge(p)}<span class="pick-kind">${glyph(mark)}${label}</span>${lead?`<span class="pick-play">${glyph(mark)}</span>`:''}</div>`;
-  const copy=`<div class="pick-copy"><h2>${esc(p.title)}</h2><p>${esc(desc)}</p></div>`;
-  const count=isBook?p.views+'万阅读':p.heat.toFixed(1)+'万热度';
-  const next=isBook?link('reader',(chapter?'续读第'+chapter+unit:'试读第1'+unit)+glyph('ChevronRight'),'edition-go',{id:p.id,chapter:chapter||1}):link('detail','看短剧'+glyph('ChevronRight'),'edition-go',{id:p.id});
-  return `<article class="pick-post edition-post${lead?' pick-lead':''}" data-post="${isBook?'b':'p'}${p.id}">
-    ${link(isBook?'book':'detail',media+copy,'open-discussion edition-open',{id:p.id})}
-    <div class="pick-byline">${isBook?`<span class="edition-author">${p.author}</span>`:link('author',esc(p.author),'edition-author',{name:p.author})}<span>${count}</span>${next}</div></article>`;
+  if(!p.type)return seriesCard(p,lead);
+  const unit=p.type==='小说'?'章':'话',chapter=state.chapters['b'+p.id];
+  const mark=p.type==='小说'?'BookOpen':'Images';
+  const media=`<div class="pick-media"><img src="${p.cover}" alt="">${coverBadge(p)}<span class="pick-kind">${glyph(mark)}${volumeText(p)}</span>${lead?`<span class="pick-play">${glyph(mark)}</span>`:''}</div>`;
+  const copy=`<div class="pick-copy"><h2>${esc(p.title)}</h2><p>${esc(p.intro)}</p></div>`;
+  const next=link('reader',(chapter?'续读第'+chapter+unit:'试读第1'+unit)+glyph('ChevronRight'),'edition-go',{id:p.id,chapter:chapter||1});
+  return `<article class="pick-post edition-post${lead?' pick-lead':''}" data-post="b${p.id}">
+    ${link('book',media+copy,'open-discussion edition-open',{id:p.id})}
+    <div class="pick-byline"><span class="edition-author">${esc(p.author)}</span><span>${p.views}万阅读</span>${next}</div></article>`;
 }
 // Four illustrated panels accompany each comic excerpt, including the first reading shortcut.
 function comicPanelArt(book,ch,i){
@@ -6049,7 +6099,7 @@ function editionRail(){
   return `<section class="panel pick-comments edition-rail"><h2>${glyph(s.mark)}${title}</h2>${pageItems(s.list).slice(1,4).map(p=>{
     const first=book?chapterData(p,1):null;
     const text=book?first.lines[0]:p.summary;
-    const quote=`<div class="edition-line">${book?(p.type==='漫画'?'第 1 话':'第 1 章')+' · '+esc(first.title):glyph('CirclePlay')+esc(p.title)}</div><p>${esc(text)}</p><span class="pick-source"><img src="${p.cover}" alt=""><span>${book?esc(p.title):'观看短剧'}</span>${glyph('ChevronRight')}</span>`;
+    const quote=`<div class="edition-line">${book?(p.type==='漫画'?'第 1 话':'第 1 章')+' · '+esc(first.title):glyph('CirclePlay')+esc(p.title)}</div><p>${esc(text)}</p><span class="pick-source"><img src="${p.cover}" alt=""><span>${book?esc(p.title):p.genre+' · 全'+p.episodes+'集'}</span>${glyph('ChevronRight')}</span>`;
     return link(book?'reader':'detail',quote,'pick-quote',book?{id:p.id,chapter:1}:{id:p.id});
   }).join('')}</section>`;
 }
@@ -6374,7 +6424,7 @@ function syncNavigation(){
   if(phone){
     if(wall.active())wall.placeFab();
     const threshold=60,y=scrollYNow();
-    setPhoneFunctions($('.phone-function-entry'),y<threshold&&route!=='detail');
+    setPhoneFunctions($('.phone-function-entry'),y<threshold&&route!=='detail'&&!(route==='search'&&q.has('q')&&$('#viewport').clientHeight<680));
     const head=$('.mobile-header'),row=head?.querySelector('.browse-row');
     const compact=route==='ranking'||(route!=='account'&&y>=threshold);
     head?.classList.toggle('condensed',compact);
@@ -6434,12 +6484,12 @@ function render(preserve=false){
   const cinema=!missing&&article&&dramaPicks.includes(currentPost());
   const brief=!missing&&route==='discussion'&&isCommunityPick(currentDiscussion());
   const special=(cinema||brief)&&!adminMode,immersive=phone&&special;
-  const app=$('#app');app.dataset.route=route;app.classList.toggle('has-bottom',phone&&article&&!cinema);
+  const app=$('#app');app.dataset.route=route;app.classList.toggle('has-bottom',phone&&(brief||article&&!cinema));
   app.classList.toggle('view-reel',phone&&cinema);
   app.classList.toggle('view-brief',phone&&brief);
   const channel=phone&&homeChannel(),previousNav=$('.quick-discovery');
   const channels=channel?mobileNavigation():'',previousLeft=previousNav?.scrollLeft||0;
-  const pageTail=special?(phone?'':footer()):help||mobileAccount||adminMode||route==='contact'?'':(showFooterAds()&&!missing?footerAds():'')+footer()+(phone?'':tools());
+  const pageTail=brief&&!adminMode?footerAds()+footer():special?(phone?'':footer()):help||mobileAccount||adminMode||route==='contact'?'':(showFooterAds()&&!missing?footerAds():'')+footer()+(phone?'':tools());
   app.innerHTML=adminMode?trendAdminPage():(immersive?'':header())+channels+(missing?missingPage(missing):(routeViews[route]||home)())+pageTail;
   if(phone){
     const active=$('.subnav-inner .active'),strip=active?.parentElement;
@@ -6651,8 +6701,6 @@ body.h5 #phone-tools .phone-function-links .wish-fab:active{transform:scale(.94)
 .story .article-heading{gap:13px;border:0;padding:0}
 .story-kicker,.story .article-meta,.story .article-meta span,.story-count,.story-label{display:flex;align-items:center}
 .story .story-kicker{font-weight:650;gap:7px;font-size:13px;color:#007d69}
-.story-kicker i{width:3px;height:3px;border-radius:50%;background:currentColor}
-.story-kicker .glyph{width:17px;height:17px}
 .story .article-heading h1{font-size:clamp(26px,2.2vw,34px);color:#122a2a;line-height:1.37;letter-spacing:-.025em;text-wrap:pretty;font-weight:750;margin:0}
 .story .article .article-meta{font-size:13px;color:#667979;gap:8px 18px;line-height:1.5}
 .story .article-meta :is(span,button){gap:4px}
@@ -6669,15 +6717,6 @@ body.h5 #phone-tools .phone-function-links .wish-fab:active{transform:scale(.94)
 .story .story-film h2{margin-bottom:14px}
 .story-film,.story .article-topics,.story .mobile-related{border-top:1px solid var(--line);padding-top:21px}
 .story .story-tail{font-size:.95em;color:#54706d}
-.story .article-promo,body.h5 .story .article-promo{background:#f7faf9;padding:0 14px;border:1px solid #e6efec;border-radius:9px}
-.story .article-promo summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;color:#486760;padding-block:14px;font-size:14px;font-weight:600}
-.story .article-promo summary::-webkit-details-marker{display:none}
-.story .article-promo summary .glyph{width:17px;height:17px}
-.story .article-promo summary span{margin-left:auto;color:var(--muted);font-size:12px;font-weight:400}
-.story .article-promo[open] summary span{font-size:0}
-.story .article-promo[open] summary span:after{content:"收起";font-size:12px}
-.story .article-promo[open] summary .glyph:last-child{transform:rotate(90deg)}
-.story .article-promo .post-lead{padding-bottom:14px}
 .story .related-works h3{display:flex;align-items:center;gap:8px;font-size:17px}
 .story .related-works h3:before{content:"";width:4px;height:16px;border-radius:5px;background:var(--brand)}
 body.h5 .story .breadcrumb{margin:0 0 13px;font-size:12px}
@@ -6845,7 +6884,7 @@ body.h5 .sheet-body .comments{margin:0;box-shadow:none;border:none;padding:10px 
   .studio-info .social-row{gap:15px}
 }
 /* Mobile updates */
-body.h5 .brief-note{padding-bottom:calc(76px + env(safe-area-inset-bottom));background:white;min-height:100%;color:#202f34}
+body.h5 .brief-note{background:white;min-height:100%;color:#202f34}
 .note-head{position:sticky;top:0;z-index:12;height:58px;gap:8px;padding:6px 10px 6px 7px;background:#fffffff7;backdrop-filter:blur(14px)}
 .note-head>button{flex:none}
 .note-head>button:last-child .glyph{width:21px;height:21px}
@@ -6928,6 +6967,87 @@ body.h5 .sheet-top button .glyph{width:20px;height:20px}
   body.h5 #viewport:has(.pick-grid) .phone-ad-stack .chat-promo{--portrait:42px}
   body.h5 #viewport:has(.pick-grid) .pick-heading .pick-download{margin-right:48px}
 }
+/* Drama cards */
+.series-card .series-link{display:grid;grid-template-columns:max(34%,130px) minmax(0,1fr);min-height:161px;padding:14px;gap:16px;align-items:stretch}
+.series-poster{position:relative;isolation:isolate;background:#152839;overflow:hidden;border-radius:9px}
+.series-poster img{position:absolute;width:100%;height:100%;inset:0;object-fit:cover;transition:filter .25s}
+.series-card .series-link:hover img{filter:brightness(1.08)}
+.series-card .series-link:focus-visible{outline-offset:-4px}
+.series-original,.series-facts,.series-stats,.series-stats>span,.series-play{display:inline-flex;align-items:center;white-space:nowrap}
+.series-original,.studio-facts .series-original{font-size:11px;font-weight:650;color:#ffe6aa;gap:3px;padding:4px 7px 4px 5px;line-height:1.15;border-radius:6px;background:linear-gradient(105deg,#423327,#171f2aed);box-shadow:0 1px 3px #071f2b18}
+.series-poster .series-original{position:absolute;top:10px;left:10px}
+.series-facts{font-size:12px;gap:7px;line-height:1.5;font-weight:500}
+.series-facts span+span{display:flex;align-items:center;gap:7px}
+.series-facts span+span:before{content:"";height:10px;width:1px;background:currentColor;opacity:.52}
+.series-poster .series-facts{position:absolute;bottom:0;left:0;width:100%;padding:25px 10px 8px;background:linear-gradient(0deg,#041725da,transparent);color:#fff}
+.series-copy{display:flex;flex-direction:column;min-width:0;padding:5px 0 2px}
+.series-copy h2{font-size:18px;line-height:1.45;font-weight:650;text-wrap:pretty}
+.series-copy p{margin:6px 0 12px;font-size:13px;line-height:1.65;color:#637781;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.series-stats{margin-top:auto;gap:20px;color:#657682;font-size:13px;line-height:1.6;font-variant-numeric:tabular-nums}
+.series-stats>span{gap:5px}
+.series-stats .glyph{width:16px;height:16px;stroke-width:1.85}
+.series-stats .has-like .glyph{color:#ff6076;fill:currentColor}
+.series-card.pick-lead .series-link{display:flex;position:relative;align-items:flex-end;padding:78px 24px 22px;min-height:clamp(215px,39cqw,325px)}
+.pick-lead .series-poster{position:absolute;inset:0;border-radius:0;z-index:-1}
+.pick-lead .series-poster img{object-position:50% 28%}
+.pick-lead .series-poster:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#041828f7,#04182a85 48%,transparent 85%),linear-gradient(45deg,#03152288,transparent 70%);z-index:0}
+.pick-lead .series-original,.series-play{z-index:1}
+.pick-lead .series-original{left:22px;top:18px;font-size:12px;padding:5px 8px 5px 6px}
+.series-play{position:absolute;right:20px;top:16px;justify-content:center;border-radius:50%;width:34px;height:34px;background:#07243570;color:#fff}
+.series-play .glyph{width:32px;height:32px;stroke-width:1.6}
+.pick-lead .series-copy{padding:0}
+.pick-lead .series-copy h2{font-size:clamp(21px,4.2cqw,30px);color:white}
+.pick-lead .series-copy p{color:#f5f8fa;max-width:34em;font-size:14px}
+.pick-lead .series-stats{color:#fff}
+.pick-lead .series-facts{border-radius:5px;background:#cdfff525;padding:3px 8px;color:#bcffeb}
+.pick-lead .series-stats .series-facts{gap:7px}
+.clip-tag .series-original{font-size:11px;padding:3px 6px}
+.studio-facts{flex-wrap:wrap}
+body.h5 .series-card:not(.pick-lead) .series-link{display:flex;flex:1;flex-direction:column;gap:0;padding:0;min-height:0}
+body.h5 .series-card:not(.pick-lead) .series-poster{aspect-ratio:1.3;width:100%;max-height:164px;border-radius:0}
+body.h5 .series-poster .series-original{top:7px;left:7px;font-size:10px;padding:3px 5px 3px 4px}
+body.h5 .series-poster .series-original svg{width:12px;height:12px}
+body.h5 .series-poster .series-facts{font-size:11px;gap:6px;padding:23px 8px 5px}
+body.h5 .series-card:not(.pick-lead) .series-copy{flex:1;padding:8px 9px 10px}
+body.h5 .series-copy h2{font-size:14px}
+body.h5 .series-copy p{font-size:11px;margin:4px 0 8px;line-height:1.6}
+body.h5 .series-stats{gap:14px;font-size:11px;line-height:1.6}
+body.h5 .series-stats>span{gap:4px}
+body.h5 .series-stats .glyph{width:14px;height:14px}
+body.h5 .series-card.pick-lead .series-link{padding:68px 54px 14px 14px;min-height:210px}
+body.h5 .series-card.pick-lead h2{font-size:20px}
+body.h5 .pick-lead .series-poster .series-original{top:14px;left:14px;font-size:11px;padding:4px 7px}
+body.h5 .pick-lead .series-play{right:55px;top:12px;width:29px;height:29px}
+body.h5 .series-play .glyph{width:27px;height:27px}
+body.h5 .pick-lead .series-copy p{font-size:12px;margin:5px 0 12px}
+body.h5 .pick-lead .series-facts{font-size:11px;line-height:1.5;padding:3px 7px}
+@media(max-width:355px){
+  body.h5 .series-stats{gap:10px}
+  body.h5 .series-card.pick-lead .series-link{padding-left:12px}
+  body.h5 .series-card:not(.pick-lead) .series-copy{padding-inline:7px}
+}
+@container (max-width:365px){
+  .series-stats{flex-wrap:wrap}
+}
+/* Search and library share the same filter controls. */
+.kind-filters{display:flex;align-items:stretch;gap:25px;margin:0 0 18px;border-bottom:1px solid var(--line)}
+.kind-filters>a,.records .kind-filters button{display:inline-flex;position:relative;align-items:center;justify-content:center;gap:6px;min-height:42px;border:0;color:#647581;background:none;font-size:15px;font-weight:500;padding:0 4px 5px}
+.kind-filters small{font-size:12px;font-weight:500;font-variant-numeric:tabular-nums}
+.kind-filters a.selected,.records .kind-filters button.selected{font-weight:650;color:#008574;background:none}
+.kind-filters .selected:after{content:"";position:absolute;bottom:-1px;left:10%;right:10%;height:3px;background:var(--brand);border-radius:3px}
+.kind-filters a:hover{color:#008574}
+.search-main .result-heading{margin-bottom:10px}
+.records .kind-filters{margin:15px 0 0}
+.records .record-tools{margin-top:15px}
+.kind-empty>.glyph{color:#568881;width:32px;height:32px}
+.kind-empty .btn{margin-top:14px}
+body.h5 .kind-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+body.h5 .kind-filters .selected:after{left:24%;right:24%}
+body.h5 .kind-filters>a,body.h5 .records .kind-filters button{font-size:14px;gap:5px;padding-inline:0}
+body.h5 .search-main .kind-filters{margin-bottom:14px}
+body.h5 .kind-filters small{font-size:11px}
+body.h5 .view-brief .site-footer{padding-bottom:24px}
+body.h5 .view-brief .comment-form{scroll-margin-bottom:85px}
 
 </style>
 <script>
@@ -7088,7 +7208,6 @@ function ui(n){
 function control(key,label,body,cls='',extra=''){
   return `<button type="button" class="${cls}" data-play="${key}" aria-label="${esc(label)}" title="${esc(label)}" ${extra}>${body}</button>`;
 }
-const dramaKinds=['科幻悬疑','奇幻冒险','时间循环','治愈漫剧','都市奇幻','森林童话','星际旅行','东方幻想','未来都市','月夜奇遇','密室悬疑','深海奇境','都市奇遇','星空物语','平行时空','蒸汽幻想','都市悬疑','国风漫剧','时光回溯','山海奇谭'];
 const storyTurns=[
   ['我用昨天，换了一次重来的机会。','可门外的那个人，为什么长得和我一样？'],
   ['退回的信封上，竟然是我的笔迹。','这一次，我得赶在岛消失前找到你。'],
@@ -7115,7 +7234,7 @@ const stamp=sec=>'00:'+String(Math.floor(sec)).padStart(2,'0');
 const shortKey=p=>typeof p.id==='number'?'p'+p.id:p.id;
 function socialButtons(p,side=false,brief=false){
   const key=shortKey(p),liked=state.likes.includes(key),saved=state.favorites.includes(key);
-  const count=(p.likes??Math.round(p.heat*57))+Number(liked);
+  const count=previewLikes(p);
   const item=(act,label,ic,value,pressed)=>control(act,label,ui(ic)+`<span>${value}</span>`,'social-act',pressed===undefined?'':`aria-pressed="${pressed}"`);
   return `<div class="social-row${side?' social-side':''}">
     ${item('heart','点赞','Heart',fmt(count),liked)}
@@ -7143,7 +7262,7 @@ function filmList(p,count=8){
   const i=dramaPicks.indexOf(p);
   return Array.from({length:count},(_,n)=>{
     const k=(i+n+1)%dramaPicks.length,d=dramaPicks[k];
-    return link('detail',`<span class="film-thumb"><img src="${d.cover}" alt=""><small>00:24</small></span><span><strong>${esc(d.title)}</strong><em>${dramaKinds[k]}</em><small>${d.heat.toFixed(1)} 万热度</small></span>`,'film-link',{id:d.id});
+    return link('detail',`<span class="film-thumb"><img src="${d.cover}" alt=""><small>00:24</small></span><span><strong>${esc(d.title)}</strong><em>${dramaKinds[k]}</em><small>全${d.episodes}集</small></span>`,'film-link',{id:d.id});
   }).join('');
 }
 function theatreView(p){
@@ -7153,7 +7272,7 @@ function theatreView(p){
       ${clipPlayer(p,true)}
       <header class="reel-head">${control('back','返回',ui('back'))}<strong>AI短剧</strong>${control('lineup','短剧列表',ui('list'))}</header>
       <div class="reel-actions">${socialButtons(p,true)}</div>
-      <div class="reel-copy"><div class="clip-tag"><b>试看</b>${kind}</div><h1>${name}</h1><p>${esc(p.summary)}</p>
+      <div class="reel-copy"><div class="clip-tag">${originalSeal()}${kind} · 全${p.episodes}集</div><h1>${name}</h1><p>${esc(p.summary)}</p>
         ${link('download',ui('Smartphone')+'打开 App 看全集'+ui('ChevronRight'),'reel-cta',pickDownloadParams())}
       </div>
     </div>
@@ -7167,7 +7286,7 @@ function theatreView(p){
   return `<main class="studio-page"><div class="studio-crumb">${pickReturn('AI短剧')} ${ui('ChevronRight')} ${kind}</div>
     <div class="studio-cols"><section class="studio-content">
       ${clipPlayer(p)}
-      <article class="studio-info"><h1>${name}</h1><div class="studio-facts"><span>${ui('Flame')}${p.heat.toFixed(1)} 万热度</span><time>${p.time}</time><span>${kind}</span></div>
+      <article class="studio-info"><h1>${name}</h1><div class="studio-facts">${originalSeal()}<span>全${p.episodes}集</span><time>${p.time}</time><span>${kind}</span></div>
       <div class="studio-tools">${socialButtons(p)}${pickDownload('在 App 看全集')}</div>
       <div class="film-synopsis"><h2>剧情简介</h2><p>${esc(p.summary)}</p></div></article>
       ${comments(p)}</section>
@@ -7425,7 +7544,7 @@ window.addEventListener('pageshow',()=>{if(!$('.reel-sheet:not([hidden])'))playe
 function mountFloatRail(enabled){
   const dock=$('#phone-tools');
   dock.classList.remove('folded','float-left','movable');
-  if(!enabled||!dock.querySelector('.phone-function-entry')||!$('.pick-grid,.products-main,.official-main,.ih-main,.story'))return;
+  if(!enabled||!dock.querySelector('.phone-function-entry')||!$('.pick-grid,.products-main,.official-main,.ih-main,.story,.search-results'))return;
   dock.classList.add('movable');
   dock.insertAdjacentHTML('beforeend','<button class="rail-edge" type="button" title="收起悬浮栏" aria-label="收起悬浮栏" aria-expanded="true">'+ui('ChevronRight')+'</button>');
   const edge=dock.querySelector('.rail-edge');
