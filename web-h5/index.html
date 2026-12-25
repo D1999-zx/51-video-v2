@@ -2518,7 +2518,7 @@ COMICS[2].intro='星空杂志社的时装编辑接到了一项特别的委托。
 COMICS[5].intro='城市入夜，电台主持人收到了一段没有署名的录音。她和搭档顺着熟悉的旋律，找回十年前消失的深夜节目。';
 function bookLabels(b){return '<span class="book-labels">'+[b.genre,...(b.tags||[])].map(chip).join('')+'</span>'}
 function bookCover(b){return '<img class="book-cover" alt="" src="'+b.cover+'">'}
-function bookRow(b){return link('book',`${bookCover(b)}<div class="book-info grow"><h3>${markedTitle(b.title)}</h3>${route==='search'?'':bookLabels(b)}<p>${b.complete?'已完结':'连载中'} · 共${b.chapters}${b.type==='漫画'?'话':'章'}</p><div class="book-stats"><span>${icon('eye')} 浏览 ${b.views}万</span><span>收藏 ${b.saved}万</span></div></div>`,'book-row',{id:b.id});}
+function bookRow(b){return link('book',`${bookCover(b)}<div class="book-info grow"><h3>${esc(b.title)}</h3>${route==='search'?'':bookLabels(b)}<p>${b.complete?'已完结':'连载中'} · 共${b.chapters}${b.type==='漫画'?'话':'章'}</p><div class="book-stats"><span>${icon('eye')} 浏览 ${b.views}万</span><span>收藏 ${b.saved}万</span></div></div>`,'book-row',{id:b.id});}
 function getBook(){
   const id=q.get('id');
   if(!/^(0|[1-9]\d*)$/.test(id))return null;
@@ -2846,7 +2846,7 @@ function videoCard(p,editorial=false){
   if(dramaPicks.includes(p))return seriesCard(p);
   return `<article class="feed-post">${link('detail',`<div class="video-surface"><img class="cover" src="${p.cover}" alt=""><span class="shade"></span>
     ${coverBadge(p)}${articleIds.has(p.id)?'':'<span class="play">'+icon('play')+'</span>'}
-    <div class="video-info"><h3>${markedTitle(p.title)}</h3><div class="video-meta"><span class="category">${esc(p.category)}</span>
+    <div class="video-info"><h3>${esc(p.title)}</h3><div class="video-meta"><span class="category">${esc(p.category)}</span>
     <div class="byline"><span>${p.author}</span><time>${postTime(p)}</time>${icon('commentDark')}<span>${totalComments(p)}</span></div></div></div></div>
     ${editorial?`<p class="editor-note"><b>推荐理由</b>${esc(editorNotes[p.id][1])}</p>`:''}`,'video-card',editorial?{id:p.id,from:'daily'}:{id:p.id})}</article>`;
 }
@@ -2867,7 +2867,7 @@ function home(){
   if(daily)list=editorPicks();
   else if(name&&channelLists.has(name))list=channelLists.get(name).get(sub)||channelLists.get(name).get('全部');
   const heading=sub||name;
-  const introMap={'每日大赛':'每日更新精选内容，看看今天哪些作品正在被更多人关注。','撸片精品':'精选高质量作品与创作内容，持续发现值得收藏的片段。','吃瓜爆料':'汇集公开资讯与热点线索，按主题浏览近期讨论。','明星黑料':'围绕公开动态与作品资讯整理的专题内容。','网红黑料':'浏览创作者相关的公开话题与内容更新。','网黄合集':'按主题整理的成人向内容导航与作品精选。','奇趣百科':'轻松有趣的知识与见闻，带你发现日常里的新鲜事。','看片娱乐':'影视娱乐资讯、作品推荐与幕后内容。','超前点播':'持续更新的精选内容，提前发现近期新作。'};
+  const introMap={'51原创':'从街头见闻到拍摄幕后，收录 51 创作者的原创影像。','PMV混剪':'跟着音乐节奏，看创作者用镜头剪出新的故事。','每日大赛':'每日更新精选内容，看看今天哪些作品正在被更多人关注。','撸片精品':'精选高质量作品与创作内容，持续发现值得收藏的片段。','吃瓜爆料':'汇集公开资讯与热点线索，按主题浏览近期讨论。','明星黑料':'围绕公开动态与作品资讯整理的专题内容。','网红黑料':'浏览创作者相关的公开话题与内容更新。','网黄合集':'按主题整理的成人向内容导航与作品精选。','奇趣百科':'轻松有趣的知识与见闻，带你发现日常里的新鲜事。','看片娱乐':'影视娱乐资讯、作品推荐与幕后内容。','超前点播':'持续更新的精选内容，提前发现近期新作。'};
   const intro=route==='category'&&sub?introMap[sub]:'';
   const headingBar=heading?`<div class="between section-heading"><h2>${esc(heading)}</h2></div>${intro?`<div class="category-intro">${esc(intro)}</div>`:''}`:'';
   return `${categoryNav()}<main class="main feed-main">
@@ -2891,7 +2891,7 @@ function hotPanel(table=false){
     ${batch.map(({p,heat,change},i)=>{
       const rank=start+i+1,status=trendStatus(p.id);
       return link('detail',`<span class="hot-rank ${rank<=3?'top':''}">${rank}</span>${table?`<img src="${p.cover}" alt="">`:''}<span class="hot-title">${esc(p.title)}</span>
-        ${table?'':status}<span class="hot-heat">${trendFormatHeat(heat)}</span>${table?status:''}`,'hot-row',{id:p.id});
+        <span class="hot-heat">${trendFormatHeat(heat)}</span>${status}`,'hot-row',{id:p.id});
     }).join('')||'<div class="empty">暂时没有符合条件的热点</div>'}
   </aside>`;
 }
@@ -3082,15 +3082,16 @@ function search(){
 
   const {found,posts,books,key}=searchMatches(word);
   const all=[...found,...posts,...books].sort((a,b)=>Number(normalizeSearch(b.title).includes(key))-Number(normalizeSearch(a.title).includes(key)));
-const kind=chosenKind();
-  const results=kind==='all'?all:all.filter(p=>contentKind(p)===kind);
+  const kind=chosenKind(all,contentKind);
+  const results=all.filter(p=>contentKind(p)===kind);
   const card=p=>p.type==='小说'||p.type==='漫画'?bookRow(p):p.type?communityPost(p):videoCard(p);
-  const empty=results.length?'':kind==='all'?searchEmpty(word,kind):
+  const other=kind==='drama'?'gossip':'drama';
+  const empty=()=>all.length?
     `<section class="panel search-empty kind-empty">${glyph('Search')}<h2>没有找到相关${libraryKinds[kind]}内容</h2>
-      <p>换个关键词试试，或查看全部搜索结果。</p>${link('search','查看全部结果','btn soft',{q:word})}</section>`;
+     ${link('search','查看'+libraryKinds[other]+'结果','btn soft',{q:word,kind:other})}</section>`:searchEmpty(word,kind);
+  const body=results.length?(kind==='drama'?dramaShelf(pageItems(results)):`<div class="feed-list">${interleavePosts(pageItems(results),card,'feed-ad')}</div>`)+pager(results):empty();
   return `<main class="main search-main search-results"><div class="home-layout"><section><div class="result-heading"><h2>搜索结果</h2><p>“${esc(word)}” · 找到 ${results.length} 条相关内容</p></div>
-    ${kindFilters(kind,all,contentKind,word)}
-    ${results.length?`<div class="feed-list">${interleavePosts(pageItems(results),card,'feed-ad')}</div>${pager(results)}`:empty}</section>${phone?'':hotPanel()}</div></main>`;
+    ${kindFilters(kind,all,contentKind,word)}${body}</section>${phone?'':hotPanel()}</div></main>`;
 }
 function closeSearchMenu(){const menu=$('.search-popover');if(menu)menu.hidden=true;}
 function openSearchMenu(){
@@ -3190,7 +3191,7 @@ function communityPost(c,full=false){
   const liked=state.likes.includes(c.id),name=esc(c.author),title=esc(c.title||c.text.slice(0,24));
   return `<article class="panel community-post ${full?'expanded':''}" data-post="${esc(c.id)}">
     <div class="row">${link('author',avatar(c.author),'',{name:c.author})}<div class="grow">${link('author',`<strong>${name}</strong>`,'',{name:c.author})} ${identity(c.author)}<br><small class="muted">${isCommunityPick(c)?'快讯 · ':''}${esc(postedAt(c))}</small></div></div>
-    ${full?`<h1>${title}</h1><p class="post-text">${esc(c.text)}</p>${c.body?`<p class="post-text">${esc(c.body)}</p>`:''}`:link('discussion',`<h3>${markedTitle(c.title||c.text.slice(0,24))}</h3><p class="post-text">${esc(c.text)}</p>`,'open-discussion',{id:c.id})}
+    ${full?`<h1>${title}</h1><p class="post-text">${esc(c.text)}</p>${c.body?`<p class="post-text">${esc(c.body)}</p>`:''}`:link('discussion',`<h3>${esc(c.title||c.text.slice(0,24))}</h3><p class="post-text">${esc(c.text)}</p>`,'open-discussion',{id:c.id})}
     ${communityMedia(c,full)}
     <div class="community-meta"><span>浏览 ${c.views}</span>
     ${full?action('comments','评论 '+totalComments(c)):link('discussion','评论 '+totalComments(c),'',{id:c.id,comments:1})}
@@ -3509,7 +3510,7 @@ function detail(){
       <header class="article-heading">
         <div class="story-kicker">${esc(p.category)}</div>
         <h1>${esc(postHeading(p))}</h1>
-        <div class="article-meta"><time>${esc(p.time)}</time>${action('comments',glyph('MessageCircle')+'<span>'+totalComments(p)+' 条评论</span>','story-count')}</div>
+        <div class="article-meta">${link('author',avatar(p.author)+'<b>'+esc(p.author)+'</b>','story-publisher',{name:p.author})}<time datetime="${esc(relatedTime(p).replace(' ','T'))}">${esc(relatedTime(p))}</time>${action('comments',glyph('MessageCircle')+'<span>'+totalComments(p)+' 条评论</span>','story-count')}</div>
       </header>
       <div class="article-promo">${postLead(p)}</div>
       ${intro}
@@ -3568,11 +3569,15 @@ function author(){
 'use strict';
 
 // Existing history contains numeric video IDs. Keep the original post and book keys.
-const libraryKinds={all:'全部',gossip:'吃瓜',drama:'短剧'};
-const contentKind=p=>dramaPicks.includes(p)?'drama':p.type?'other':'gossip';
-const chosenKind=()=>Object.hasOwn(libraryKinds,q.get('kind'))?q.get('kind'):'all';
+const libraryKinds={gossip:'吃瓜',drama:'短剧'};
+const contentKind=p=>dramaPicks.includes(p)?'drama':'gossip';
+function chosenKind(items=[],getKind=contentKind){
+  const requested=q.get('kind');
+  if(Object.hasOwn(libraryKinds,requested))return requested;
+  return items.length&&items.every(item=>getKind(item)==='drama')?'drama':'gossip';
+}
 function kindFilters(active,items,getKind,searchWord){
-  const counts={all:items.length,gossip:0,drama:0};
+  const counts={gossip:0,drama:0};
   for(const item of items){
     const kind=getKind(item);
     if(Object.hasOwn(counts,kind))counts[kind]++;
@@ -3581,7 +3586,7 @@ function kindFilters(active,items,getKind,searchWord){
     const selected=kind===active,cls=selected?'selected':'';
     const title=label+'<small>'+counts[kind]+'</small>';
     if(searchWord){
-      const url=href('search',kind==='all'?{q:searchWord}:{q:searchWord,kind});
+      const url=href('search',{q:searchWord,kind});
       return `<a class="${cls}" href="${url}" data-value="${kind}" ${selected?'aria-current="page"':''}>${title}</a>`;
     }
     return action('record-kind',title,cls,`data-value="${kind}" aria-pressed="${selected}"`);
@@ -3613,11 +3618,11 @@ function libraryEntry(key){
   if(key.startsWith('b')){
     const b=[...BOOKS,...COMICS].find(book=>book.id===num);if(!b)return;
     const comic=b.type==='漫画',chapter=state.chapters[key];
-    return {key,kind:comic?'comic':'novel',title:b.title,author:b.author,cover:b.cover,category:b.genre,url:href('book',{id:b.id}),
+    return {key,kind:'gossip',title:b.title,author:b.author,cover:b.cover,category:b.genre,url:href('book',{id:b.id}),
       chapter:chapter?'读到第 '+chapter+(comic?' 话':' 章'):'',resume:chapter?href('reader',{id:num,chapter}):''};
   }
   const c=discussions().find(post=>post.id===key);if(!c)return;
-  return {key,kind:'post',title:c.title||c.text.slice(0,36),author:c.author,category:c.category,cover:c.cover||art[3],url:href('discussion',{id:c.id}),...watchData(key,href('discussion',{id:c.id}))};
+  return {key,kind:'gossip',title:c.title||c.text.slice(0,36),author:c.author,category:c.category,cover:c.cover||art[3],url:href('discussion',{id:c.id}),...watchData(key,href('discussion',{id:c.id}))};
 }
 function initLibrary(){
   state.watchProgress=read('watchProgress',{});
@@ -3693,12 +3698,13 @@ initLibrary();
 
 function recordFilters(){
   const cleanDate=s=>/^\d{4}-\d\d-\d\d$/.test(s)&&Number.isFinite(Date.parse(s))?s:'';
-  return {tab:q.get('tab'),kind:chosenKind(),from:cleanDate(q.get('from')||q.get('date')),to:cleanDate(q.get('to')||q.get('date'))};
+  return {tab:q.get('tab'),kind:chosenKind(state[q.get('tab')],key=>libraryEntry(key)?.kind),from:cleanDate(q.get('from')||q.get('date')),to:cleanDate(q.get('to')||q.get('date'))};
 }
 function rangeLabel(from,to){
   return `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M7 14h2m3 0h2m-7 3h2"/></svg><span>${from?dayText(from):'开始日期'}</span><i>至</i><span>${to?dayText(to):'结束日期'}</span>`;
 }
 function recordRow(item,tab,time,dayLabel){
+  if(item.kind==='drama')return dramaTile(POSTS[Number(item.key.slice(1))],{item,tab,time});
   const browsing=tab==='history',remove=browsing?'删除记录':'取消收藏';
   const meta=(browsing&&item.at?[item.position,'上次观看 '+item.at.slice(5)]:[item.author,[dayLabel,time].filter(Boolean).join(' '),browsing?item.chapter:folderName(item.key)]).filter(Boolean).map(text=>'<span>'+esc(text)+'</span>').join('');
   const picking=!browsing&&managing,checked=collectionSelection.has(item.key);
@@ -3717,25 +3723,33 @@ function libraryPanel(){
     const date=(dates[item.key]||'').slice(0,10);
     return (browsing||inFolder(item.key,currentFolder()))&&(!from||date>=from)&&(!to||date&&date<=to);
   });
-  const rows=kind==='all'?matched:matched.filter(item=>kind===item.kind);
+  const rows=matched.filter(item=>kind===item.kind);
   const total=Math.max(1,Math.ceil(rows.length/librarySize)),pageNum=Math.min(total,Math.max(1,Math.floor(Number(q.get('page'))||1)));
   const shown=rows.slice((pageNum-1)*librarySize,pageNum*librarySize);
   let lastDay=null,list='';
+  const shelf=kind==='drama';
   for(const item of shown){
     const [day,time]=(dates[item.key]||'').split(' '),label=day===today?'今天':day===yesterday?'昨天':'';
     if(day!==lastDay){
+      if(shelf&&lastDay!==null)list+='</div>';
       list+=`<h3 class="record-day" data-date="${esc(day)}">${day?(label?label+' · ':'')+dayText(day):'更早'}</h3>`;
+      if(shelf)list+='<div class="drama-shelf">';
       lastDay=day;
     }
     list+=recordRow(item,tab,time,label);
   }
-  if(!shown.length)list=`<div class="empty record-empty">${icon(browsing?'history':'heart')}<h3>${kind!=='all'?'暂无'+libraryKinds[kind]+(browsing?'浏览记录':'收藏') :all.length?'没有符合条件的记录':browsing?'暂无浏览记录':'还没有收藏内容'}</h3><p>${all.length?'可切换分类或调整筛选条件':browsing?'看过的内容会出现在这里':'点击内容详情里的收藏按钮，方便下次查看'}</p>${all.length?action('reset-account-filter','查看全部','btn soft'):link('home','回首页看看','btn soft')}</div>`;
+  if(shelf&&shown.length)list+='</div>';
+  if(!shown.length){
+    const filtered=from||to||(!browsing&&currentFolder()!=='all');
+    const next=filtered?action('reset-account-filter','重置筛选','btn soft'):shelf?link('category','去看短剧','btn soft',{name:'AI短剧'}):link('home','去逛逛','btn soft');
+    list=`<div class="empty record-empty">${icon(browsing?'history':'heart')}<h3>暂无${libraryKinds[kind]}${browsing?'浏览记录':'收藏'}</h3><p>${filtered?'试试其他日期或分组':browsing?'看过的内容会出现在这里':'在详情页收藏喜欢的内容，方便下次查看'}</p>${next}</div>`;
+  }
   const first=all.length?(dates[all.at(-1).key]||'').slice(0,10):'';
   const last=all.length?(dates[all[0].key]||'').slice(0,10):'';
   const start=from||(!to&&first&&last?first:''),end=to||(!from&&first&&last?last:'');
   return `<section class="records" aria-label="${browsing?'浏览记录':'收藏记录'}">
-    ${browsing?'':folderTools(shown)}
     ${kindFilters(kind,matched,item=>item.kind)}
+    ${browsing?'':folderTools(shown)}
     <div class="record-tools"><span class="range-title">${browsing?'浏览':'收藏'}时间</span>
       <button type="button" class="range-field" data-action="record-range" aria-expanded="false" aria-controls="range-calendar" data-from="${from}" data-to="${to}">${rangeLabel(start,end)}</button>
       ${action('record-apply','筛选','btn')}${action('reset-account-filter','重置','btn white')}
@@ -3817,7 +3831,7 @@ document.addEventListener('click',event=>{
     setRecordFilters({kind:btn.dataset.value||recordFilters().kind,from:field.dataset.from,to:field.dataset.to});
   }else if(key==='record-page'){
     setRecordFilters({...recordFilters(),page:btn.dataset.page});$('.records').scrollIntoView({block:'start'});
-  }else if(key==='reset-account-filter')setRecordFilters({folder:'all'});
+  }else if(key==='reset-account-filter')setRecordFilters({folder:'all',kind:recordFilters().kind});
 });
 
 </script>
@@ -4538,7 +4552,7 @@ const chatPromo=(()=>{
     if(adPair)adPair.append(box);
     else if(phone)(tools.querySelector('.phone-ad-stack')||tools).prepend(box);
     else tools.insertBefore(box,tools.querySelector('.history-tool'));
-    if(phone&&$('.pick-grid,.products-main,.search-results')){motion?.cancel();message.style.transform=tucked;expanded(false)}
+    if(phone&&$('.pick-grid,.products-main,.search-results,.category-intro')){motion?.cancel();message.style.transform=tucked;expanded(false)}
     else if(phone&&fresh)slide(true,true,true);
     else if(!phone){motion?.cancel();expanded(false)}
   }
@@ -4993,6 +5007,14 @@ function trendDecayWeight(days){if(days<trendRules.decayDays[0])return 1;if(days
 function trendScore(cohorts,postAgeDays=0){let rawViews=0,recent=0,points=0;for(const {counts} of cohorts){const normalized=counts.slice(0,4),views=normalized[0]||0;rawViews+=views;recent+=views;points+=views*(trendRules.points[0]||0);for(let i=1;i<4;i++)points+=(normalized[i]||0)*(trendRules.points[i]||0)}const weight=trendDecayWeight(postAgeDays),views=Math.round(rawViews*weight);return {views,recent:Math.round(recent*weight),heat:points-(rawViews-views)*(trendRules.points[0]||0)}}
 function sampleTrend(i,cycle,postAgeDays=0){const initial=trendSamples[i],cohorts=[],waves=[.72,.86,1,1.14,1.29,1.46,1.05,.94],volume=waves[((cycle*5+i*3)%waves.length+waves.length)%waves.length];for(let bin=0;bin<12;bin++){const wave=.90+((i*13+bin*17+cycle*19)%21)/100;cohorts.push({days:(11-bin)*5+2,counts:initial.map(v=>Math.round(v*volume*wave/12))})}return trendScore(cohorts,postAgeDays)}
 function rankedTopics(now=trendNow(),limit=trendRules.listLimit){const cycle=Math.max(0,Math.floor((now-trendSnapshot)/(trendRefreshDays*86400000)));return trendPosts.map((p,i)=>{const ageDays=Math.max(0,(now-(Number(p.published)||Number(p.firstRankedAt)||now))/86400000),current=sampleTrend(i,cycle,ageDays),previous=cycle?sampleTrend(i,cycle-1,ageDays).heat:0;return {...current,p,change:trendGrowthPct(current.heat,previous)}}).filter(row=>row.views>=20).sort((a,b)=>b.heat-a.heat||b.recent-a.recent||a.p.id-b.p.id).slice(0,limit)}
+// Seed a few demo badges per batch, without overriding saved editor settings.
+rankedTopics(trendSnapshot).forEach(({p},i)=>{
+  const slot=i%10;
+  if(!Object.hasOwn(trendBoard.tags,p.id)){
+    if(slot===0||slot===5)trendBoard.tags[p.id]={hot:true};
+    if(slot===2||slot===8)trendBoard.tags[p.id]={new:true};
+  }
+});
 function saveTrendBoard(){if(!save('adminTrendBoard',{hidden:trendBoard.hidden.slice(),replacements:{...trendBoard.replacements},heat:{...trendBoard.heat},tags:{...trendBoard.tags}})){toast('保存失败，请检查浏览器空间');return false}return true}
 function adminBoardRows(now=trendNow()){
  const all=rankedTopics(now,trendPosts.length),byId=new Map(all.map(row=>[String(row.p.id),row])),source=rankedTopics(now,trendRules.listLimit),hidden=new Set(trendBoard.hidden.map(String)),replacements=trendBoard.replacements||{},used=new Set(),rows=[];
@@ -5831,7 +5853,7 @@ const currentFolder=()=>q.get('folder')==='loose'?'loose':state.folders.find(f=>
 const inFolder=(key,id)=>id==='all'||(state.filed[key]||'loose')===id;
 function folderTools(shown){
   const current=currentFolder(),selected=collectionSelection.size;
-  const groups=[{id:'all',name:'全部收藏'},{id:'loose',name:'未分组'},...state.folders];
+  const groups=[{id:'all',name:'不限分组'},{id:'loose',name:'未分组'},...state.folders];
   const tabs=groups.map(({id,name})=>action('folder-open',esc(name)+' <small>'+state.favorites.filter(k=>inFolder(k,id)).length+'</small>',current===id?'chosen':'',`data-id="${id}" aria-pressed="${id===current}"`)).join('');
   const btn=(id,text,disable=false)=>action(id,text,'text-btn',disable?'disabled':'');
   const all=shown.length&&shown.every(item=>collectionSelection.has(item.key));
@@ -5897,19 +5919,6 @@ document.addEventListener('click',e=>{
   redrawFavorites();
 });
 
-function markedTitle(title){
-  const word=route==='search'?(q.get('q')||'').trim():'';
-  const i=word?title.toLowerCase().indexOf(word.toLowerCase()):-1;
-  if(i<0)return esc(title);
-  return esc(title.slice(0,i))+'<mark>'+esc(title.slice(i,i+word.length))+'</mark>'+esc(title.slice(i+word.length));
-}
-function matchStrip(item,word,key){
-  const matches=v=>normalizeSearch(v).includes(key);
-  const tags=[...(item.topics||item.tags||[]),item.genre,item.category];
-  const author=item.author||(item.type==='漫画'?'夏日企划组':'海岸线');
-  const match=matches(item.title)||matches(item.detailTitle)?'标题':tags.some(matches)?'关键词':matches(author)?'作者':[item.summary,item.text,item.body].some(matches)?'正文':'关键词';
-  return `<div class="result-reason"><span>${match}匹配 <mark>${esc(word)}</mark></span></div>`;
-}
 function avatarAccess(){
   const count=unread();
   return `<div class="avatar-access${count?' has-unread':''}"><a class="message-shortcut" href="${href('account',{tab:'messages'})}" aria-label="我的消息${count?'，'+count+' 条未读':''}" title="我的消息${count?' · '+count+' 条未读':''}">${glyph('Bell')}</a>${selfAvatar('account-circle')}</div>`;
@@ -6058,13 +6067,51 @@ function originalSeal(){
 function previewLikes(p){
   return (p.likes??Math.round(p.heat*57))+Number(state.likes.includes(shortKey(p)));
 }
+// A poster stays separate from the title in search, history and favorites.
+function dramaTile(p,record){
+  const key=shortKey(p),count=totalComments(p),likes=fmt(previewLikes(p));
+  const item=record?.item,browsing=record?.tab==='history',picking=record&&!browsing&&managing;
+  const progress=browsing&&item.at?`<span class="watch-bar" role="progressbar" aria-label="已观看" aria-valuenow="${Math.round(item.progress)}"><i style="width:${item.progress}%"></i></span>`:'';
+  const checked=collectionSelection.has(key);
+  const tag=picking?'button':'a';
+  const destination=picking?`type="button" data-action="folder-pick" data-id="${key}" aria-pressed="${checked}"`:
+    `href="${browsing&&item.resume||href('detail',{id:p.id})}"`;
+  const indicator=picking?'<i class="pick-circle">'+(checked?glyph('Check'):'')+'</i>':'';
+  const info=browsing?(item.at?item.position:record?.time):record?folderName(key):'';
+  const remove=browsing?'删除记录':'取消收藏';
+  const tools=record&&!picking?`<div class="shelf-tools"><span>${esc(info||'')}</span>${action(browsing?'delete-history':'remove-favorite',remove,'record-remove',`data-id="${key}" aria-label="${remove} ${esc(p.title)}"`)}</div>`:'';
+  return `<article class="series-card shelf-card${record?' record-row':''}" data-post="${key}" data-kind="drama" data-key="${key}">
+    <${tag} class="shelf-open edition-open${record?' record-link':''}" ${destination}>
+      <span class="series-poster">${originalSeal()}<img src="${p.cover}" alt="">
+        <span class="episode-strip">${glyph('CirclePlay')}全${p.episodes}集</span>${progress}
+      </span>
+      <span class="shelf-copy">
+        <span class="genre-line"><span>${glyph('Clapperboard')}短剧</span>${esc(p.genre)}</span>
+        <strong class="shelf-title">${esc(p.title)}</strong>
+        <span class="shelf-note">${esc(p.summary)}</span>
+        <span class="series-stats">
+          <span aria-label="${count} 条评论">${glyph('MessageCircle')}${count}</span>
+          <span class="${state.likes.includes(key)?'has-like':''}" aria-label="${likes} 个赞">${glyph('Heart')}${likes}</span>
+        </span>
+      </span>${indicator}
+    </${tag}>${tools}</article>`;
+}
+function dramaShelf(items){
+  const columns=state.mode==='h5'?2:6;
+  const groups=[];
+  for(let i=0;i<items.length;i+=columns){
+    if(i)groups.push(postAd(i/columns-1,'feed-ad single-ad'));
+    groups.push(items.slice(i,i+columns).map(p=>dramaTile(p)).join(''));
+  }
+  return `<div class="feed-list drama-shelf">${groups.join('')}</div>`;
+}
 function seriesCard(p,lead=false){
-  const hero=lead||route==='search';
+  const hero=lead;
   const liked=state.likes.includes(shortKey(p)),likes=fmt(previewLikes(p)),count=totalComments(p);
   const facts=`<span class="series-facts"><span>${p.genre}</span><span>全${p.episodes}集</span></span>`;
   const body=`<div class="series-poster"><img src="${p.cover}" alt="">${originalSeal()}
         ${hero?'<span class="series-play">'+glyph('CirclePlay')+'</span>':facts}</div>
-      <div class="series-copy"><h2>${markedTitle(p.title)}</h2><p>${esc(p.summary)}</p>
+      <div class="series-copy"><h2>${esc(p.title)}</h2><p>${esc(p.summary)}</p>
         <div class="series-stats">${hero?facts:''}
           <span aria-label="${count} 条评论">${glyph('MessageCircle')}${count}</span>
           <span class="${liked?'has-like':''}" aria-label="${likes} 个赞">${glyph('Heart')}${likes}</span>
@@ -6346,7 +6393,7 @@ function pageLabel(){
 }
 function guestAccess(inDrawer=false){
   const login=inDrawer&&!state.login?action('auth','去登录','visitor-login'):'';
-  return `<div class="guest-access">${selfAvatar('account-circle')}${link('account',esc(myName()),'visitor-name')}${login}</div>`;
+  return `<div class="guest-access">${selfAvatar('account-circle')}${inDrawer||state.mode!=='h5'?link('account',esc(myName()),'visitor-name'):''}${login}</div>`;
 }
 function header(){
   const back=['contact','support','detail','author','account','book','reader','discussion','notice','download','products'].includes(route);
@@ -6408,7 +6455,7 @@ function tools(phone=false){
   const submit=phone?link('category',glyph('PenLine')+'<span>投稿</span>','wish-fab wish-wall-shortcut submit-tool',{name:'官方信息',sub:'求瓜投稿'}):'';
   if(phone&&wall.active())return wall.fab();
   if(phone){
-    const functionLinks=wishWall+ranking+downloadBtn+submit;
+    const functionLinks=wishWall+submit+ranking+downloadBtn;
     return `<div class="phone-ad-stack">${route!=='download'&&!isOfficial()?phoneSpot():''}</div><section class="phone-function-entry" aria-label="功能入口"><button type="button" class="phone-function-toggle" data-action="phone-functions" aria-expanded="true" aria-controls="phone-function-links">${glyph('LayoutGrid')}<span>功能入口</span>${glyph('ChevronRight')}</button><div class="phone-function-links" id="phone-function-links">${functionLinks}</div></section>${top}`;
   }
   if(route==='detail')return `<aside class="fixed-tools detail-fixed-tools"><div class="fixed-ad-pair">${action('ad','<small>广告</small><strong>品牌推广位</strong>','floating-ad')}</div></aside>`;
@@ -6424,7 +6471,7 @@ function syncNavigation(){
   if(phone){
     if(wall.active())wall.placeFab();
     const threshold=60,y=scrollYNow();
-    setPhoneFunctions($('.phone-function-entry'),y<threshold&&route!=='detail'&&!(route==='search'&&q.has('q')&&$('#viewport').clientHeight<680));
+    setPhoneFunctions($('.phone-function-entry'),y<threshold&&route!=='detail'&&!($('.category-intro')&&$('#viewport').clientHeight<620)&&!(route==='search'&&q.has('q')&&$('#viewport').clientHeight<680));
     const head=$('.mobile-header'),row=head?.querySelector('.browse-row');
     const compact=route==='ranking'||(route!=='account'&&y>=threshold);
     head?.classList.toggle('condensed',compact);
@@ -7004,7 +7051,7 @@ body.h5 .sheet-top button .glyph{width:20px;height:20px}
 .clip-tag .series-original{font-size:11px;padding:3px 6px}
 .studio-facts{flex-wrap:wrap}
 body.h5 .series-card:not(.pick-lead) .series-link{display:flex;flex:1;flex-direction:column;gap:0;padding:0;min-height:0}
-body.h5 .series-card:not(.pick-lead) .series-poster{aspect-ratio:1.3;width:100%;max-height:164px;border-radius:0}
+body.h5 .series-card:not(.pick-lead,.shelf-card) .series-poster{aspect-ratio:1.3;width:100%;max-height:164px;border-radius:0}
 body.h5 .series-poster .series-original{top:7px;left:7px;font-size:10px;padding:3px 5px 3px 4px}
 body.h5 .series-poster .series-original svg{width:12px;height:12px}
 body.h5 .series-poster .series-facts{font-size:11px;gap:6px;padding:23px 8px 5px}
@@ -7041,7 +7088,7 @@ body.h5 .pick-lead .series-facts{font-size:11px;line-height:1.5;padding:3px 7px}
 .records .record-tools{margin-top:15px}
 .kind-empty>.glyph{color:#568881;width:32px;height:32px}
 .kind-empty .btn{margin-top:14px}
-body.h5 .kind-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+body.h5 .kind-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
 body.h5 .kind-filters .selected:after{left:24%;right:24%}
 body.h5 .kind-filters>a,body.h5 .records .kind-filters button{font-size:14px;gap:5px;padding-inline:0}
 body.h5 .search-main .kind-filters{margin-bottom:14px}
@@ -7057,6 +7104,99 @@ body:not(.h5) .account-nav .member-profile{container:member-summary / inline-siz
   .account-nav .center-owner:not(:has(.visitor-login)){flex-wrap:wrap;gap:6px}
 }
 
+/* Author and publication date */
+.story .article-heading .article-meta{flex-wrap:wrap;align-items:center;row-gap:7px}
+.story-publisher{display:inline-flex;align-items:center;gap:7px;min-width:0;color:#344947;line-height:1.5}
+.story-publisher b{font-size:14px;font-weight:600;overflow-wrap:anywhere}
+.story-publisher:hover{color:#008574}
+.story .article-meta .story-publisher .avatar{width:28px;height:28px;flex:none;display:inline-grid;place-items:center;background:#dcf5ed;color:#007663;font-size:13px}
+.story .article-meta time,.story .article-meta .story-count{white-space:nowrap;line-height:1.6}
+.story .article-heading{container:story-head / inline-size}
+@container story-head (max-width:330px){
+  .story .article-heading .article-meta{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 8px;font-size:12px}
+  .story .story-publisher{grid-column:1;grid-row:1}
+  .story .story-count{grid-column:2;grid-row:1;justify-self:end}
+  .story .article-heading .article-meta time{grid-column:1/-1;grid-row:2;padding-left:35px}
+}
+body.h5 .story .article-heading .article-meta{font-size:12px}
+body.h5 .category-intro{padding-right:54px;text-wrap:balance}
+.story .article-meta .story-count{margin-left:auto}
+.hot-row .hot-heat{white-space:nowrap;flex:none}
+.hot-row .trend-badges{justify-self:start}
+.hot-panel:not(.trend-table) .hot-row .trend-badges{gap:2px}
+.hot-panel:not(.trend-table) .hot-state{width:16px;height:16px;font-size:11px}
+body.h5 .kind-filters .selected:after{width:52px;left:50%;right:auto;transform:translateX(-50%)}
+.records>.kind-filters+.folders{margin-top:16px}
+/* The same poster grid is used on the three filtered pages. */
+.drama-shelf,.feed-list.drama-shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:stretch;container:posters / inline-size}
+.search-results .home-layout>section:has(.drama-shelf),.record-list:has(.drama-shelf){container:shelf-region / inline-size}
+@container shelf-region (max-width:435px){
+  .drama-shelf,.feed-list.drama-shelf{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+body.h5 #viewport:has(.search-results .drama-shelf) #phone-tools.movable.folded .rail-edge{width:16px;height:44px}
+body.h5 .drama-shelf{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.drama-shelf>.feed-ad{grid-column:1/-1}
+.drama-shelf .shelf-card{display:flex;flex-direction:column;position:relative;min-width:0;min-height:0;overflow:hidden;padding:0;border:1px solid #e0e9e9;background:#fff;border-radius:12px;transition:box-shadow .18s}
+.drama-shelf .shelf-card:hover{box-shadow:0 4px 12px #1632340d}
+.drama-shelf .shelf-card .shelf-open,body.h5 .drama-shelf .record-row .shelf-open{display:flex;flex:1;flex-direction:column;position:relative;align-items:stretch;gap:0;width:100%;min-height:0;min-width:0;padding:0;color:inherit;text-align:left}
+.shelf-card .series-poster{display:block;isolation:isolate;position:relative;width:100%;aspect-ratio:4/5;max-height:252px;overflow:hidden;border-radius:0;background:#183247}
+.shelf-card .shelf-open .series-poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:0;transition:filter .18s}
+.shelf-card .shelf-open:hover .series-poster img{filter:brightness(1.06)}
+.shelf-open:focus-visible{outline:2px solid var(--brand);outline-offset:-3px}
+.shelf-card .series-original{z-index:1}
+.episode-strip{display:flex;align-items:center;gap:5px;position:absolute;left:0;right:0;bottom:0;padding:35px 9px 9px;color:white;font-weight:600;font-size:12px;background:linear-gradient(0deg,#061525ed,transparent);text-shadow:0 1px 4px #001920}
+.episode-strip .glyph{width:16px;height:16px}
+.shelf-copy{min-width:0;display:flex;flex-direction:column;flex:1;align-items:stretch;padding:10px}
+.shelf-title{color:#152d31;font-size:16px;font-weight:650;line-height:1.45;overflow-wrap:anywhere;margin:6px 0}
+.shelf-open:hover .shelf-title{color:#007965}
+.genre-line,.genre-line>span{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.genre-line{color:#6b8083;font-size:11px;font-weight:500}
+.genre-line>span{gap:3px;font-weight:600;background:#e1f6f0;color:#007760;border-radius:5px;padding:3px 5px;line-height:1.3}
+.genre-line .glyph{width:13px;height:13px}
+.shelf-note{font-size:12px;line-height:1.6;color:#576e73;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;margin:0 0 10px}
+.shelf-card .series-stats{margin-top:auto;gap:13px;font-size:12px;flex-wrap:wrap}
+.shelf-card .series-stats .glyph{width:14px;height:14px}
+.shelf-card .series-stats>span{gap:4px}
+.shelf-tools{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;color:#64767c;font-size:11px;line-height:1.6;border-top:1px solid #edf1f1;padding:3px 9px;gap:0 4px}
+.shelf-tools>span{min-width:0;overflow-wrap:anywhere;max-width:100%}
+.shelf-card .shelf-tools .record-remove{position:static;opacity:1;display:block;width:auto;padding:5px 0;font-size:11px;white-space:nowrap;color:#64767c;margin-left:auto}
+.shelf-tools .record-remove:hover{color:#c2334c}
+.shelf-open .pick-circle{position:absolute;z-index:3;top:8px;right:8px;background:#fffe}
+.shelf-open[aria-pressed=true] .pick-circle{background:var(--brand);border-color:white}
+.shelf-card:has([aria-pressed=true]){border-color:var(--brand)}
+.shelf-card:only-child{grid-column:1/-1}
+.drama-shelf .shelf-card:only-child .shelf-open,body.h5 .drama-shelf .record-row:only-child .shelf-open{display:grid;grid-template-columns:clamp(104px,36%,152px) minmax(0,1fr);padding:12px;gap:16px}
+.shelf-card:only-child .series-poster{border-radius:9px;min-height:142px;align-self:stretch;aspect-ratio:auto}
+.shelf-card:only-child .shelf-copy{padding:5px 0;justify-content:center}
+.shelf-card:only-child .shelf-title{font-size:20px;margin:8px 0}
+.shelf-card:only-child .shelf-note{font-size:14px;-webkit-line-clamp:3}
+.shelf-card:only-child .shelf-open:has(.pick-circle) .genre-line{padding-right:28px}
+.shelf-card:only-child .pick-circle{top:10px;right:10px}
+.shelf-card:only-child .shelf-tools{font-size:12px;padding:3px 12px}
+@container posters (max-width:480px){
+  .shelf-copy{padding:9px 8px 10px}
+  .shelf-title{font-size:14px}
+  .shelf-note{font-size:11px;margin-bottom:8px}
+  .drama-shelf .shelf-card:only-child .shelf-open,body.h5 .drama-shelf .record-row:only-child .shelf-open{gap:11px;padding:10px}
+  .shelf-card:only-child .shelf-title{font-size:17px}
+  .shelf-card:only-child .shelf-note{font-size:12px;margin-bottom:13px}
+  .shelf-card:only-child .shelf-copy{padding:4px 0}
+  .shelf-card:only-child .series-poster{min-height:144px}
+  .shelf-card:only-child .pick-circle{top:11px}
+}
+@container posters (max-width:435px){
+  .shelf-card .genre-line{gap:4px}
+  .shelf-card .series-stats{font-size:11px;gap:8px}
+  .shelf-card .shelf-tools{padding:3px 7px}
+  .shelf-card:only-child .shelf-note{-webkit-line-clamp:3}
+}
+@container posters (max-width:300px){
+  .shelf-card .genre-line{flex-wrap:wrap}
+  .shelf-card .shelf-tools{flex-direction:column;align-items:flex-start;padding-top:6px}
+  .shelf-card:only-child .shelf-tools{flex-direction:row;align-items:center;padding-top:3px}
+}
+body.h5 .search-results .drama-shelf>.feed-ad{min-height:84px;height:auto;padding:20px 10px 12px;column-gap:8px}
+body.h5 .search-results .drama-shelf>.feed-ad .promo-cta{padding-inline:6px;font-size:11px}
 </style>
 <script>
 "use strict";
@@ -7556,11 +7696,13 @@ function mountFloatRail(enabled){
   dock.classList.add('movable');
   dock.insertAdjacentHTML('beforeend','<button class="rail-edge" type="button" title="收起悬浮栏" aria-label="收起悬浮栏" aria-expanded="true">'+ui('ChevronRight')+'</button>');
   const edge=dock.querySelector('.rail-edge');
-  edge.addEventListener('click',()=>{
-    const closed=dock.classList.toggle('folded');
+  const setFolded=closed=>{
+    dock.classList.toggle('folded',closed);
     edge.title=closed?'展开悬浮栏':'收起悬浮栏';edge.setAttribute('aria-label',edge.title);
     edge.setAttribute('aria-expanded',String(!closed));
-  });
+  };
+  edge.addEventListener('click',()=>setFolded(!dock.classList.contains('folded')));
+  if($('.search-results .drama-shelf')&&($('#viewport').clientHeight<630||$('.shelf-card + .shelf-card')))setFolded(true);
 }
 (()=>{
   const dock=$('#phone-tools');
