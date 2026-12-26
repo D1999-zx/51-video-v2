@@ -6408,16 +6408,16 @@ function stripAd(p){
 function sponsorLink(label,content,cls){
   return portfolio.some(p=>p.name===label)?link('download',content,cls,{app:label}):action('ad',content,cls,`data-brand="${esc(label)}"`);
 }
-function adBanners(offset,count=10){
-  return `<div class="ad-banners">${indices(count).map(i=>stripAd(portfolio[(i+offset)%portfolio.length])).join('')}</div>`;
+function adBanners(offset){
+  return `<div class="ad-banners">${indices(10).map(i=>stripAd(portfolio[(i+offset)%portfolio.length])).join('')}</div>`;
 }
-function postLead(p,{banners=10,names=24}={}){
-  const tiles=iconSponsors.flat().slice(0,names).map(name=>sponsorLink(name,esc(name),'name-sponsor')).join('');
-  return `<section class="post-lead" aria-label="推广广告">${adBanners(Number(String(p.id).replace(/^c/,''))||0,banners)}
+function postLead(p){
+  const tiles=iconSponsors.flat().slice(0,24).map(name=>sponsorLink(name,esc(name),'name-sponsor')).join('');
+  return `<section class="post-lead" aria-label="推广广告">${adBanners(Number(String(p.id).replace(/^c/,''))||0)}
     <div class="name-sponsors" aria-label="文字广告">${tiles}</div></section>`;
 }
 function studioPromo(p){
-  return `<div class="article-promo studio-promo">${postLead(p,{banners:2,names:6})}</div>`;
+  return `<div class="article-promo studio-promo">${postLead(p)}</div>`;
 }
 const showFooterAds=()=>!isOfficial()&&route!=='products'&&!(route==='category'&&q.get('name')==='精品导航');
 function footerAds(){
@@ -7314,17 +7314,10 @@ body:not(.h5) .main.community-stream-main{
 .note-wall .pick-count{gap:3px;min-height:32px;flex:none}
 .note-wall .pick-count[aria-pressed=true]{color:#d44154}
 .note-wall .pick-count .glyph{width:15px;height:15px}
-/* Compact versions of the post placements, ahead of the body or player. */
-.studio-promo{margin-bottom:18px;min-width:0}
-.studio-promo .post-lead{gap:6px}
-.studio-promo .ad-banners{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
-.studio-page .studio-promo .name-sponsors{grid-template-columns:repeat(6,minmax(0,1fr))}
-.studio-promo .name-sponsors>*{min-height:32px;background:#edf5f2;border:1px solid #e2eeea}
-.studio-promo .name-sponsors>*:hover{background:#d9f4ec}
-.studio-promo .narrow-ad{min-height:40px;padding:6px 22px 6px 38px}
-.wire-story .studio-promo{margin:0 0 19px}
+/* The ads use the post detail layout. Only the surrounding spacing varies. */
+.studio-promo{margin-bottom:18px;min-width:0;color:var(--ink)}
+.note-copy .studio-promo{margin-top:14px}
 .wire-story .wire-meta{border:0;padding:0;margin-bottom:18px}
-.wire-story .name-sponsors>*{font-size:12px;padding-inline:2px}
 </style>
 <script>
 "use strict";
@@ -7599,7 +7592,9 @@ function dispatchView(p){
   const copy=`<div class="brief-body"><p>${esc(p.text)}</p>${p.body?`<p>${esc(p.body)}</p>`:''}</div>`;
   if(state.mode==='h5')return `<main class="brief-note">
     <header class="note-head">${control('back','返回快讯',ui('back'))}${briefByline(p)}${control('share','分享',ui('share'))}</header>
-    <article class="note-copy"><h1>${esc(p.title)}</h1>${copy}${briefMedia(p)}${tags}<div class="note-meta">${meta}</div></article>
+    <article class="note-copy"><h1>${esc(p.title)}</h1>
+      ${studioPromo(p)}
+      ${copy}${briefMedia(p)}${tags}<div class="note-meta">${meta}</div></article>
     ${comments(p)}</main>`;
   const latest=communityPicks.filter(s=>s!==p).sort((a,b)=>postedAt(b).localeCompare(postedAt(a))).slice(0,8);
   return `<main class="studio-page flash-web"><div class="studio-crumb">${link('home','首页')}${ui('ChevronRight')}${pickReturn('快讯')}${ui('ChevronRight')}正文</div>
