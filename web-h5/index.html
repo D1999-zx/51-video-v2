@@ -2310,7 +2310,7 @@ body.h5 .share-icon{width:100%;max-width:36px;aspect-ratio:1;height:auto}
       <option value="home" selected>首页 B 版</option>
       <option value="discover">发现</option><option value="tags">标签云</option><option value="search">搜索</option><option value="search?q=城柿夜航">搜索无结果</option>
       <option value="ranking">榜单</option><option value="detail?from=daily">每日推荐 · 帖子详情</option><option value="detail?id=1">帖子详情</option><option value="author">发帖人主页</option><option value="contact?type=wechat">官方微信</option><option value="contact?type=qq">官方 QQ 群</option>
-      <option value="category?name=AI短剧">AI短剧</option><option value="detail?id=280">AI短剧 · 播放</option><option value="community">快讯</option><option value="discussion?id=c3">快讯 · 视频</option><option value="discussion?id=c2">快讯 · 图文</option><option value="category?name=官方信息&sub=求瓜心愿墙">求瓜心愿墙</option>
+      <option value="category?name=AI短剧">AI短剧</option><option value="detail?id=280">AI短剧 · 播放</option><option value="community">快讯</option><option value="discussion?id=c3">快讯 · 视频</option><option value="discussion?id=c2">快讯 · 图片</option><option value="category?name=官方信息&sub=求瓜心愿墙">求瓜心愿墙</option>
       <option value="category?name=官方信息&sub=官方公告">官方公告</option><option value="category?name=官方信息&sub=官方活动">官方活动</option><option value="category?name=官方信息&sub=回家的路">回家的路</option><option value="category?name=官方信息&sub=最新地址">最新地址</option><option value="category?name=官方信息&sub=关于我们">关于我们</option><option value="category?name=官方信息&sub=加入我们">加入我们</option><option value="category?name=官方信息&sub=求瓜投稿">求瓜投稿</option>
       <option value="products">精品导航</option>
       <option value="download">下载 App</option><option value="account">个人中心</option><option value="account?tab=favorites">我的收藏</option><option value="account?tab=history">浏览历史</option>
@@ -2413,7 +2413,7 @@ const POSTS=[
  {id:1,topics:'城市夜景 夜拍 街头摄影 蓝调时刻'.split(' '),title:'城市夜行计划：从落日到凌晨，用 4K 镜头重新发现那些被忽略的街角、人物与光影故事',detailTitle:'城市夜行计划：从落日到凌晨，重新发现街角的故事',category:'原创混剪·51原创',author:'光影记录员',time:'12-07 09:15',comments:86,cover:A.home.img1,heat:94.9,summary:'从城市夜景到深夜街角，记录灯光、行人和生活片刻。',body:['一座城市的另一面，藏在日落之后。','当白天的喧闹逐渐退去，熟悉的街道开始呈现不同的节奏。这一次，我们带着镜头，从落日时分走到夜色深处，记录街角灯光、行人的片刻停留，以及那些容易被忽略的生活细节。','这组影像用光线与色彩串起一段普通的夜行路线。没有刻意安排的情节，只有真实的城市呼吸：一盏刚亮起的路灯、一家尚未打烊的小店，和最后一班车驶过的声音。']},
  {id:2,topics:'平行时空 科幻短片 AI影像 概念预告'.split(' '),title:'当想象照进现实：AI 短剧《平行来信》概念预告',category:'AI短剧·成人短剧',author:'51创作实验室',time:'12-06 21:40',comments:203,cover:A.home.img2,heat:91.2,summary:'一封来自平行世界的信，开启一段关于选择、想象与重逢的故事。',body:['当想象照进现实，每一封来信都有新的可能。','从一个突如其来的灵感，到概念画面的第一次成形，我们尝试用新的创作方式，把平行世界中的故事带到眼前。','门后的光、远方的群山和未寄出的信，组成这个故事的开端。一起走近创作过程，看看那些想象如何成为画面。']}
 ];
-const COMMUNITY=[{id:'c1',author:'街角观察员',avatar:'街',type:'文字',category:'社区日常',text:'今天在街角转了一圈，发现开了几十年的早餐店换上了新招牌。熟悉的味道还在，老板说这条街每年都有变化，但早起打招呼的人还是那些。忍不住记下这份普通又温暖的日常，也想问问大家，你们住处附近有没有记了很久的小店？',tags:['街巷日常','邻里故事'],comments:26,views:'1,284',likes:168},
+const COMMUNITY=[{id:'c1',author:'街角观察员',avatar:'街',type:'图片',category:'社区日常',text:'今天在街角转了一圈，发现开了几十年的早餐店换上了新招牌。熟悉的味道还在，老板说这条街每年都有变化，但早起打招呼的人还是那些。忍不住记下这份普通又温暖的日常，也想问问大家，你们住处附近有没有记了很久的小店？',tags:['街巷日常','邻里故事'],comments:26,views:'1,284',likes:168},
  {id:'c2',author:'早市路过的阿然',avatar:'店',type:'图片',category:'瓜友原创',text:'路过巷口新开的花店，门口摆着一排当季鲜花。老板说每周都会换一批颜色，我挑了几枝带回家，也拍下这份清爽的春日。',tags:['瓜友原创','花店日常'],comments:32,views:'1,860',likes:126},
  {id:'c3',author:'海边散步的人',avatar:'春',type:'视频',category:'今日大瓜',text:'周末去海边走了走，刚好遇见退潮后的礁石和一群慢慢赶路的小螃蟹。阳光落下来时，整片海岸都安静了。分享几张今天的海边颜色。',tags:['海角原创','周末日常'],comments:48,views:'2,506',likes:312}];
 const colors=['#e4f5f0','#e9edfc','#f8eaf1','#f8edde','#e8f1ed','#ede8fa','#f4e9e1','#e8eff6','#f1e8f3','#e4f3ed'];
@@ -3150,7 +3150,7 @@ const names=['街角观察员','早市路过的阿然','海边散步的人','沿
 extraDiscussions.forEach(([title,body,reply,cover,topic],i)=>{
   if(i<3){Object.assign(COMMUNITY[i],{title,body,reply,cover:art[[3,7,4][i]]});return}
   const author=names[i%names.length];
-  COMMUNITY.push({id:'c'+(i+1),title,author,type:['文字','图片','视频'][i%3],text:body,reply,cover:art[cover],category:topic,
+  COMMUNITY.push({id:'c'+(i+1),title,author,type:i%3===2?'视频':'图片',text:body,reply,cover:art[cover],category:topic,
     tags:[topic,['生活记录','随手拍','影像日记'][i%3]],comments:7+i,likes:38+i*5,views:fmt(1076+i*43),time:`12-${String(9-Math.floor(i/3)).padStart(2,'0')}`});
 });
 const mySamples=[
@@ -3179,7 +3179,7 @@ function communityMedia(c,full){
 function communityPost(c,full=false){
   const liked=state.likes.includes(c.id),name=esc(c.author),title=esc(c.title||c.text.slice(0,24));
   return `<article class="panel community-post ${full?'expanded':''}" data-post="${esc(c.id)}">
-    <div class="row">${link('author',avatar(c.author),'',{name:c.author})}<div class="grow">${link('author',`<strong>${name}</strong>`,'',{name:c.author})} ${identity(c.author)}<br><small class="muted">${isCommunityPick(c)?'快讯 · ':''}${esc(postedAt(c))}</small></div></div>
+    <div class="row">${link('author',avatar(c.author),'',{name:c.author})}<div class="grow">${link('author',`<strong>${name}</strong>`,'',{name:c.author})} ${identity(c.author)}<br><small class="muted">${isCommunityPick(c)?'快讯 · '+publicationTime(c):esc(postedAt(c))}</small></div></div>
     ${full?`<h1>${title}</h1><p class="post-text">${esc(c.text)}</p>${c.body?`<p class="post-text">${esc(c.body)}</p>`:''}`:link('discussion',`<h3>${esc(c.title||c.text.slice(0,24))}</h3><p class="post-text">${esc(c.text)}</p>`,'open-discussion',{id:c.id})}
     ${communityMedia(c,full)}
     <div class="community-meta"><span>浏览 ${c.views}</span>
@@ -3200,9 +3200,9 @@ const communityPicks=[
 });
 const isCommunityPick=c=>communityPicks.includes(c);
 function pickCard(c){
-  const liked=state.likes.includes(c.id),type=c.id==='c2'?'3 图':c.type;
-  const mark=c.type==='视频'?'CirclePlay':c.type==='图片'?'Images':'PenLine';
-  const media=`<div class="pick-media"><img src="${c.cover}" alt=""><span class="pick-kind">${glyph(mark)}${type}</span></div>`;
+  const liked=state.likes.includes(c.id);
+  const mark=c.type==='视频'?'CirclePlay':'Images';
+  const media=`<div class="pick-media"><img src="${c.cover}" alt=""><span class="pick-kind">${glyph(mark)}${esc(c.type)}</span></div>`;
   const copy=`<div class="pick-copy"><h2>${esc(c.title)}</h2><p>${esc(c.text)}</p></div>`;
   return `<article class="pick-post" data-post="${c.id}">
     ${link('discussion',media+copy,'open-discussion',{id:c.id})}
@@ -3452,6 +3452,10 @@ function relatedTime(p){
   const time=postedAt(p).trim().replace(/ (\d):/,' 0$1:');
   return /^\d{2}-\d{2}/.test(time)?'2026-'+time:time;
 }
+function publicationTime(p,dateOnly=false){
+  const value=relatedTime(p);
+  return `<time datetime="${esc(value.replace(' ','T'))}">${esc(dateOnly?value.slice(0,10):value)}</time>`;
+}
 function workRow(v,index){
   const popular=index!==undefined;
   const stats=esc(relatedTime(v));
@@ -3491,7 +3495,7 @@ function detail(){
       <header class="article-heading">
         <div class="story-kicker">${esc(p.category)}</div>
         <h1>${esc(postHeading(p))}</h1>
-        <div class="article-meta">${link('author',avatar(p.author)+'<b>'+esc(p.author)+'</b>','story-publisher',{name:p.author})}<time datetime="${esc(relatedTime(p).replace(' ','T'))}">${esc(relatedTime(p))}</time>${action('comments',glyph('MessageCircle')+'<span>'+totalComments(p)+' 条评论</span>','story-count')}</div>
+        <div class="article-meta">${link('author',avatar(p.author)+'<b>'+esc(p.author)+'</b>','story-publisher',{name:p.author})}${publicationTime(p)}${action('comments',glyph('MessageCircle')+'<span>'+totalComments(p)+' 条评论</span>','story-count')}</div>
       </header>
       <div class="article-promo">${postLead(p)}</div>
       ${intro}
@@ -3537,7 +3541,7 @@ function author(){
   };
   const candidates=member?names:[...editors,...(Object.hasOwn(relatedCreators,name)?relatedCreators[name]:names)];
   const others=candidates.filter(n=>n!==name).slice(0,5);
-  const card=v=>v.type?communityPost(v):link('detail',`<img src="${v.cover}" alt=""><div class="grow"><h3>${v.title}</h3><p>${v.summary}</p><div class="work-meta"><span class="brand">${articleIds.has(v.id)?'文章 · ':''}${v.category}</span><span>${v.time} · ${totalComments(v)} 评论</span></div></div>`,'work-row',{id:v.id});
+  const card=v=>v.type?communityPost(v):link('detail',`<img src="${v.cover}" alt=""><div class="grow"><h3>${v.title}</h3><p>${v.summary}</p><div class="work-meta"><span class="brand">${articleIds.has(v.id)?'文章 · ':''}${v.category}</span><span>${dramaPicks.includes(v)?publicationTime(v):esc(v.time)} · ${totalComments(v)} 评论</span></div></div>`,'work-row',{id:v.id});
   const topCard=v=>v.type?communityPost(v):workRow(v,topWorks.indexOf(v));
   return `<main class="main wide profile-main"><section class="panel profile-hero">${avatar(name,'large')}<div class="grow"><h2>${esc(name)} ${identity(name)}</h2>
     <p>${esc(bio)}</p><div class="creator-tags">${tags.split(' ').map(chip).join('')}</div>${authorStats(name,works)}</div></section>
@@ -6868,7 +6872,8 @@ body.h5 #app.view-reel{height:100%;min-height:0;padding:0;overflow:hidden}
 .social-side .social-act[data-play=heart][aria-pressed=true] .glyph{color:#ff4668}
 .social-side .social-act[data-play=save][aria-pressed=true] .glyph{color:#ffc649}
 .reel-copy{bottom:calc(57px + env(safe-area-inset-bottom));left:18px;right:67px;text-shadow:0 1px 6px #0309157f;pointer-events:none}
-.reel-copy .clip-tag{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:500}
+.reel-copy .clip-tag{display:flex;align-items:center;flex-wrap:wrap;gap:4px 7px;font-size:12px;font-weight:500}
+.reel-copy .clip-tag time{font-size:11px;color:#f0f2fa;white-space:nowrap;font-variant-numeric:tabular-nums}
 .clip-tag b{padding:3px 6px;border-radius:4px;font-size:11px;background:#0b937d;color:white;text-shadow:none}
 .reel-copy h1{font-size:24px;line-height:1.35;color:white;margin:9px 0 5px;letter-spacing:.02em}
 .reel-copy p{color:#f0f2fa;line-height:1.62;font-size:14px;margin:0}
@@ -6956,7 +6961,6 @@ body.h5 .sheet-body .comments{margin:0;box-shadow:none;border:none;padding:10px 
 .brief-strip::-webkit-scrollbar{display:none}
 .brief-photo{display:block;scroll-snap-align:start;scroll-snap-stop:always;flex:0 0 100%;width:100%;padding:0;cursor:zoom-in}
 .brief-photo img{width:100%;display:block;aspect-ratio:1.78;object-fit:cover}
-.gallery-index{position:absolute;right:14px;top:14px;padding:5px 10px;background:#0410268f;color:#fff;border-radius:18px;font-size:12px;pointer-events:none}
 .gallery-dots{display:flex;align-items:center;justify-content:center;height:22px}
 .gallery-dots button{padding:6px 3px;display:grid;place-items:center}
 .gallery-dots button:before{content:"";width:6px;height:6px;background:#ced8d8;border-radius:50%}
@@ -7543,7 +7547,7 @@ function theatreView(p){
       ${clipPlayer(p,true)}
       <header class="reel-head">${control('back','返回',ui('back'))}<strong>AI短剧</strong>${control('lineup','短剧列表',ui('list'))}</header>
       <div class="reel-actions">${socialButtons(p,true)}</div>
-      <div class="reel-copy"><div class="clip-tag">${originalSeal()}${kind} · 全${p.episodes}集</div><h1>${name}</h1><p>${esc(p.summary)}</p>
+      <div class="reel-copy"><div class="clip-tag">${originalSeal()}<span>${kind} · 全${p.episodes}集</span>${publicationTime(p,true)}</div><h1>${name}</h1><p>${esc(p.summary)}</p>
         ${link('download',ui('Smartphone')+'打开 App 看全集'+ui('ChevronRight'),'reel-cta',pickDownloadParams())}
       </div>
     </div>
@@ -7558,7 +7562,7 @@ function theatreView(p){
     ${studioPromo(p)}
     <div class="studio-cols"><section class="studio-content">
       ${clipPlayer(p)}
-      <article class="studio-info"><h1>${name}</h1><div class="studio-facts">${originalSeal()}<span>全${p.episodes}集</span><time>${p.time}</time><span>${kind}</span></div>
+      <article class="studio-info"><h1>${name}</h1><div class="studio-facts">${originalSeal()}<span>全${p.episodes}集</span>${publicationTime(p)}<span>${kind}</span></div>
       <div class="studio-tools">${socialButtons(p)}${pickDownload('在 App 看全集')}</div>
       <div class="film-synopsis"><h2>剧情简介</h2><p>${esc(p.summary)}</p></div></article>
       ${comments(p)}</section>
@@ -7576,18 +7580,17 @@ function briefMedia(p){
   if(p.type==='视频')return clipPlayer(p);
   const pictures=p.id==='c2'?[p.cover,A.picks.window,A.picks.petals]:[p.cover];
   if(state.mode==='h5'){
-    if(p.type==='文字')return '';
     return `<figure class="inline-photos">${pictures.map((src,i)=>action('image',`<img src="${src}" alt="${esc(p.title)}，第 ${i+1} 张">`,'',`data-src="${src}" aria-label="放大第 ${i+1} 张图片"`)).join('')}</figure>`;
   }
   return `<figure class="brief-gallery">
     <div class="brief-strip">${pictures.map((src,i)=>action('image',`<img src="${src}" alt="${esc(p.title)}，第 ${i+1} 张">`,'brief-photo',`data-src="${src}" aria-label="放大第 ${i+1} 张图片"`)).join('')}</div>
-    ${pictures.length>1?`<span class="gallery-index">1 / ${pictures.length}</span>
+    ${pictures.length>1?`
       <div class="gallery-dots">${pictures.map((s,i)=>control('frame','第 '+(i+1)+' 张','','',`data-index="${i}" aria-pressed="${!i}"`)).join('')}</div>
       ${control('prev-image','上一张',ui('back'),'slide-prev')+control('next-image','下一张',ui('ChevronRight'),'slide-next')}`:''}
     </figure>`;
 }
 function dispatchView(p){
-  const meta=`<time>${esc(postedAt(p).trim())}</time><span data-comment-total>${totalComments(p)} 条评论</span>`;
+  const meta=`${publicationTime(p)}<span data-comment-total>${totalComments(p)} 条评论</span>`;
   const tags=`<div class="brief-tags">${(p.tags||[]).map(t=>link('search','#'+esc(t),'',{q:t})).join('')}</div>`;
   const copy=`<div class="brief-body"><p>${esc(p.text)}</p>${p.body?`<p>${esc(p.body)}</p>`:''}</div>`;
   if(state.mode==='h5')return `<main class="brief-note">
@@ -7599,14 +7602,14 @@ function dispatchView(p){
   const latest=communityPicks.filter(s=>s!==p).sort((a,b)=>postedAt(b).localeCompare(postedAt(a))).slice(0,8);
   return `<main class="studio-page flash-web"><div class="studio-crumb">${link('home','首页')}${ui('ChevronRight')}${pickReturn('快讯')}${ui('ChevronRight')}正文</div>
     <div class="studio-cols"><section class="studio-content">
-      <article class="wire-story"><div class="wire-brow"><b>快讯</b>${p.type}报道</div><h1>${esc(p.title)}</h1>
+      <article class="wire-story"><div class="wire-brow"><b>快讯</b>${esc(p.type)}</div><h1>${esc(p.title)}</h1>
       <div class="wire-meta">${briefByline(p)}${meta}</div>
       ${studioPromo(p)}
       ${copy}${briefMedia(p)}${tags}
       <div class="wire-tools">${socialButtons(p)}</div></article>
       ${comments(p)}</section>
       <aside class="studio-aside wire-aside"><h2>${ui('Radio')}最新快讯</h2>
-      ${latest.map(s=>link('discussion',`<time>${esc(postedAt(s).trim())}</time><strong>${esc(s.title)}</strong>`,'wire-link',{id:s.id})).join('')}
+      ${latest.map(s=>link('discussion',`${publicationTime(s)}<strong>${esc(s.title)}</strong>`,'wire-link',{id:s.id})).join('')}
       ${pickReturn('查看更多快讯 →','more-briefs')}</aside></div></main>`;
 }
 
@@ -7643,8 +7646,6 @@ function mountPreview(){
   if(gallery){
     gallery.addEventListener('scroll',()=>{
       const i=Math.round(gallery.scrollLeft/gallery.clientWidth);
-      const count=$('.gallery-index');if(!count)return;
-      count.textContent=(i+1)+' / '+gallery.children.length;
       document.querySelectorAll('.gallery-dots button').forEach((a,k)=>a.setAttribute('aria-pressed',String(k===i)));
     },{passive:true});
   }
