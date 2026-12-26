@@ -3206,7 +3206,7 @@ function pickCard(c){
   const copy=`<div class="pick-copy"><h2>${esc(c.title)}</h2><p>${esc(c.text)}</p></div>`;
   return `<article class="pick-post" data-post="${c.id}">
     ${link('discussion',media+copy,'open-discussion',{id:c.id})}
-    <div class="pick-byline">${link('author',avatar(c.author)+esc(c.author),'pick-owner',{name:c.author})}
+    <div class="pick-byline">${link('author',avatar(c.author)+'<span>'+esc(c.author)+'</span>','pick-owner',{name:c.author})}
     ${link('discussion',glyph('MessageCircle')+'<span class="pick-sr">评论</span>'+totalComments(c),'pick-count',{id:c.id,comments:1})}
     ${action('community-like',glyph('Heart')+(c.likes+Number(liked)),'pick-count',`data-id="${c.id}" aria-label="点赞 ${c.likes+Number(liked)}" aria-pressed="${liked}"`)}</div>
   </article>`;
@@ -6174,7 +6174,7 @@ function editionRail(){
     return link('reader',quote,'pick-quote',{id:p.id,chapter:1});
   }).join('')}</section>`;
 }
-// Keep two equal cards in every row and ads between complete rows.
+// Short dramas keep a full-width ad between pairs of cards on H5.
 function mobilePickRows(items,card){
   if(!items.length)return '';
   const rows=[];
@@ -6189,8 +6189,28 @@ function selectionList(){
   const card=communityFeed?pickCard:editionCard,rail=uniform?rankingPanel:editionRail;
   const classes=communityFeed?'pick-layout community-stream':key==='drama'?'pick-layout drama-grid':'pick-layout';
   const twoColumns=state.mode==='h5'&&uniform;
-  const feed=twoColumns?mobilePickRows(items,card):interleavePosts(items,p=>card(p,!uniform&&p===items[0]),'feed-ad');
-  return `<main class="main community-main ${communityFeed?'community-stream-main':key==='drama'?'drama-main':''}">${pickHeading()}<div class="${classes}"><section aria-label="${s.name}"><div class="feed-list${twoColumns?' pick-grid':''}">${feed}</div>${pager(s.list)}${pickPrompt()}</section>${state.mode==='h5'?'':rail()}</div></main>`;
+  const feed=communityFeed?items.map(pickCard).join(''):
+    twoColumns?mobilePickRows(items,card):interleavePosts(items,p=>card(p,!uniform&&p===items[0]),'feed-ad');
+  return `<main class="main community-main ${communityFeed?'community-stream-main':key==='drama'?'drama-main':''}">${pickHeading()}<div class="${classes}"><section aria-label="${s.name}"><div class="feed-list${twoColumns?' pick-grid':communityFeed?' note-wall':''}">${feed}</div>${pager(s.list)}${pickPrompt()}</section>${state.mode==='h5'?'':rail()}</div></main>`;
+}
+// Place each successive brief in the shortest available column, in reading order.
+// Measure before restoring scroll, then follow width, font and line-wrap changes.
+function sizeBriefs(cards){
+  if(!cards.length)return;
+  const gap=parseFloat(getComputedStyle(cards[0].parentElement).columnGap);
+  const spans=cards.map(card=>card.offsetHeight+gap);
+  cards.forEach((card,i)=>card.style.gridRowEnd='span '+spans[i]);
+}
+const briefSizes=new ResizeObserver(entries=>{
+  sizeBriefs(entries.map(entry=>entry.target).filter(card=>card.isConnected));
+});
+function layoutBriefs(){
+  briefSizes.disconnect();
+  const wall=$('.note-wall');
+  if(!wall)return;
+  wall.classList.add('measured');
+  sizeBriefs([...wall.children]);
+  for(const card of wall.children)briefSizes.observe(card,{box:'border-box'});
 }
 
 </script>
@@ -6388,13 +6408,16 @@ function stripAd(p){
 function sponsorLink(label,content,cls){
   return portfolio.some(p=>p.name===label)?link('download',content,cls,{app:label}):action('ad',content,cls,`data-brand="${esc(label)}"`);
 }
-function adBanners(offset){
-  return `<div class="ad-banners">${indices(10).map(i=>stripAd(portfolio[(i+offset)%portfolio.length])).join('')}</div>`;
+function adBanners(offset,count=10){
+  return `<div class="ad-banners">${indices(count).map(i=>stripAd(portfolio[(i+offset)%portfolio.length])).join('')}</div>`;
 }
-function postLead(p){
-  const tiles=iconSponsors.flat().slice(0,24).map(name=>sponsorLink(name,esc(name),'name-sponsor')).join('');
-  return `<section class="post-lead" aria-label="推广广告">${adBanners(p.id)}
+function postLead(p,{banners=10,names=24}={}){
+  const tiles=iconSponsors.flat().slice(0,names).map(name=>sponsorLink(name,esc(name),'name-sponsor')).join('');
+  return `<section class="post-lead" aria-label="推广广告">${adBanners(Number(String(p.id).replace(/^c/,''))||0,banners)}
     <div class="name-sponsors" aria-label="文字广告">${tiles}</div></section>`;
+}
+function studioPromo(p){
+  return `<div class="article-promo studio-promo">${postLead(p,{banners:2,names:6})}</div>`;
 }
 const showFooterAds=()=>!isOfficial()&&route!=='products'&&!(route==='category'&&q.get('name')==='精品导航');
 function footerAds(){
@@ -6622,6 +6645,7 @@ function render(preserve=false){
   if(special)mountPreview();
   if(videoDemo.preset()&&!missing)quick.value='detail?id=1&fault=1';
   if(!missing)growth.focusTask(!preserve);
+  layoutBriefs();
   pairAds();if(wall.active()&&!preserve)wall.onEntry();if(preserve)scrollToY(y);syncNavigation();
 }
 function returnFromPage(){
@@ -7253,6 +7277,54 @@ body.h5 .note-copy .inline-photos{margin:14px 0;display:grid;grid-auto-columns:m
 .inline-photos img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
 .inline-photos button:only-child img{aspect-ratio:2.05;max-height:196px}
 body.h5 .note-copy .clip-player:not(:fullscreen){aspect-ratio:1.42;border-radius:12px;margin-block:14px}
+/* Keep the existing floating rail and footer independent of the wider feed. */
+body:not(.h5) .main.community-stream-main{
+  width:auto;
+  margin-inline:max(clamp(22px,24% - 212px,218px),50% - 730px) max(clamp(194px,15%,218px),50% - 730px);
+  --layout-gap:clamp(16px,1.6vw,26px);
+  --rail:clamp(208px,20vw,296px);
+}
+.community-stream .note-wall{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(226px,1fr));gap:16px;
+  align-items:start;container-type:normal;
+}
+.community-stream .note-wall.measured{grid-auto-rows:1px;row-gap:0}
+.note-wall .pick-post{min-width:0;height:auto;border-radius:15px;border-color:#e4eaec}
+.note-wall .pick-post:hover{box-shadow:0 6px 18px #15353f12}
+.note-wall .pick-post .open-discussion{display:block;padding:0;min-height:0}
+.note-wall .pick-media{aspect-ratio:1.12;border-radius:0}
+.note-wall [data-post=c3] .pick-media{aspect-ratio:.94}
+.note-wall [data-post=c3] img{object-position:72% center}
+.note-wall [data-post=c2] .pick-media,.note-wall [data-post=c12] .pick-media{aspect-ratio:1.35}
+.note-wall [data-post=c1] .pick-media{aspect-ratio:1.15}
+.note-wall [data-post=c1] img{object-position:96% center}
+.note-wall [data-post=c8] .pick-media,.note-wall [data-post=c15] .pick-media{aspect-ratio:.88}
+.note-wall [data-post=c6] .pick-media,.note-wall [data-post=c13] .pick-media,.note-wall [data-post=c16] .pick-media{aspect-ratio:.97}
+.note-wall [data-post=c11] .pick-media,.note-wall [data-post=c10] .pick-media,.note-wall [data-post=c19] .pick-media{aspect-ratio:1.32}
+.note-wall .pick-kind{top:10px;right:10px;bottom:auto;border-radius:20px;font-size:12px;line-height:16px;padding:4px 8px;background:#0d273894}
+.note-wall .pick-copy{padding:11px 12px 4px}
+.note-wall .pick-copy h2{font-size:16px;line-height:1.48;font-weight:650;color:#1a3034;overflow-wrap:anywhere}
+.note-wall .pick-copy p{display:none}
+.note-wall .pick-post .pick-byline{position:static;gap:7px;line-height:1.4;padding:1px 11px 10px;font-size:12px}
+.note-wall .pick-byline .pick-owner{display:flex;align-items:center;min-width:0;max-width:none;gap:5px}
+.note-wall .pick-owner span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.note-wall .pick-owner .avatar{width:22px;height:22px;flex:none;font-size:11px}
+.note-wall .pick-post:nth-child(3n+2) .avatar{background:#fff0de;color:#a04d20}
+.note-wall .pick-post:nth-child(3n) .avatar{background:#eeeafe;color:#624ea7}
+.note-wall .pick-count{gap:3px;min-height:32px;flex:none}
+.note-wall .pick-count[aria-pressed=true]{color:#d44154}
+.note-wall .pick-count .glyph{width:15px;height:15px}
+/* Compact versions of the post placements, ahead of the body or player. */
+.studio-promo{margin-bottom:18px;min-width:0}
+.studio-promo .post-lead{gap:6px}
+.studio-promo .ad-banners{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.studio-page .studio-promo .name-sponsors{grid-template-columns:repeat(6,minmax(0,1fr))}
+.studio-promo .name-sponsors>*{min-height:32px;background:#edf5f2;border:1px solid #e2eeea}
+.studio-promo .name-sponsors>*:hover{background:#d9f4ec}
+.studio-promo .narrow-ad{min-height:40px;padding:6px 22px 6px 38px}
+.wire-story .studio-promo{margin:0 0 19px}
+.wire-story .wire-meta{border:0;padding:0;margin-bottom:18px}
+.wire-story .name-sponsors>*{font-size:12px;padding-inline:2px}
 </style>
 <script>
 "use strict";
@@ -7488,6 +7560,7 @@ function theatreView(p){
       </section>
     </div></main>`;
   return `<main class="studio-page"><div class="studio-crumb">${pickReturn('AI短剧')} ${ui('ChevronRight')} ${kind}</div>
+    ${studioPromo(p)}
     <div class="studio-cols"><section class="studio-content">
       ${clipPlayer(p)}
       <article class="studio-info"><h1>${name}</h1><div class="studio-facts">${originalSeal()}<span>全${p.episodes}集</span><time>${p.time}</time><span>${kind}</span></div>
@@ -7532,7 +7605,9 @@ function dispatchView(p){
   return `<main class="studio-page flash-web"><div class="studio-crumb">${link('home','首页')}${ui('ChevronRight')}${pickReturn('快讯')}${ui('ChevronRight')}正文</div>
     <div class="studio-cols"><section class="studio-content">
       <article class="wire-story"><div class="wire-brow"><b>快讯</b>${p.type}报道</div><h1>${esc(p.title)}</h1>
-      <div class="wire-meta">${briefByline(p)}${meta}</div>${copy}${briefMedia(p)}${tags}
+      <div class="wire-meta">${briefByline(p)}${meta}</div>
+      ${studioPromo(p)}
+      ${copy}${briefMedia(p)}${tags}
       <div class="wire-tools">${socialButtons(p)}</div></article>
       ${comments(p)}</section>
       <aside class="studio-aside wire-aside"><h2>${ui('Radio')}最新快讯</h2>
