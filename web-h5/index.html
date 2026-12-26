@@ -3151,7 +3151,7 @@ extraDiscussions.forEach(([title,body,reply,cover,topic],i)=>{
   if(i<3){Object.assign(COMMUNITY[i],{title,body,reply,cover:art[[3,7,4][i]]});return}
   const author=names[i%names.length];
   COMMUNITY.push({id:'c'+(i+1),title,author,type:i%3===2?'视频':'图片',text:body,reply,cover:art[cover],category:topic,
-    tags:[topic,['生活记录','随手拍','影像日记'][i%3]],comments:7+i,likes:38+i*5,views:fmt(1076+i*43),time:`12-${String(9-Math.floor(i/3)).padStart(2,'0')}`});
+    tags:[topic,['生活记录','随手拍','影像日记'][i%3]],comments:7+i,likes:38+i*5,views:fmt(1076+i*43)});
 });
 const mySamples=[
   ['m51a','周末，给窗外的天空拍了一组延时','一开始只想拍十分钟，后来等到路灯亮起才收好三脚架。把这段时间压缩到十二秒，能看到云影掠过楼顶。',8],
@@ -3189,13 +3189,13 @@ function communityPost(c,full=false){
 function appGatePlayer(cover,label){return `<section class="app-gate-player" aria-label="${esc(label)}视频播放引导"><img src="${esc(cover)}" alt=""><div class="app-gate-shade"><span class="app-gate-mark">${glyph('Download')}</span><strong>下载 APP，体验更多内容</strong><p>打开 51视频 App，继续观看完整内容</p>${action('download','立即下载','btn app-gate-cta')}</div></section>`}
 // An editorial selection is independent of the visitor's own posts and saved history.
 const communityPicks=[
-  ['c3','coast'],['c2','flowers'],['c1','cafe'],['c14','cinema'],['c4','books'],
-  ['c6','city'],['c11','cabin'],['c8','bridge'],['c5','record'],['c18','train'],
-  ['c9','sail'],['c7','city'],['c13','flowers'],['c10','record'],['c20','cafe'],
-  ['c12','bridge'],['c16','cinema'],['c17','books'],['c15','market'],['c19','letter']
-].map(([id,scene])=>{
+  ['c3','coast','12-09 18:36'],['c2','flowers','12-09 12:28'],['c1','cafe','12-09 08:15'],['c14','cinema','12-05 21:36'],['c4','books','12-08 21:05'],
+  ['c6','city','12-08 19:42'],['c11','cabin','12-06 20:06'],['c8','bridge','12-07 16:20'],['c5','record','12-08 18:32'],['c18','train','12-04 22:40'],
+  ['c9','sail','12-07 14:08'],['c7','city','12-07 09:24'],['c13','flowers','12-05 13:47'],['c10','record','12-06 17:50'],['c20','cafe','12-03 10:15'],
+  ['c12','bridge','12-06 10:32'],['c16','cinema','12-04 15:26'],['c17','books','12-04 12:56'],['c15','market','12-05 07:25'],['c19','letter','12-03 09:12']
+].map(([id,scene,time])=>{
   const post=COMMUNITY.find(c=>c.id===id);
-  post.cover=A.picks[scene];post.category='快讯';
+  post.cover=A.picks[scene];post.category='快讯';post.time=time;
   return post;
 });
 const isCommunityPick=c=>communityPicks.includes(c);
@@ -3452,9 +3452,9 @@ function relatedTime(p){
   const time=postedAt(p).trim().replace(/ (\d):/,' 0$1:');
   return /^\d{2}-\d{2}/.test(time)?'2026-'+time:time;
 }
-function publicationTime(p,dateOnly=false){
+function publicationTime(p){
   const value=relatedTime(p);
-  return `<time datetime="${esc(value.replace(' ','T'))}">${esc(dateOnly?value.slice(0,10):value)}</time>`;
+  return `<time datetime="${esc(value.replace(' ','T'))}">${esc(value)}</time>`;
 }
 function workRow(v,index){
   const popular=index!==undefined;
@@ -7547,7 +7547,7 @@ function theatreView(p){
       ${clipPlayer(p,true)}
       <header class="reel-head">${control('back','返回',ui('back'))}<strong>AI短剧</strong>${control('lineup','短剧列表',ui('list'))}</header>
       <div class="reel-actions">${socialButtons(p,true)}</div>
-      <div class="reel-copy"><div class="clip-tag">${originalSeal()}<span>${kind} · 全${p.episodes}集</span>${publicationTime(p,true)}</div><h1>${name}</h1><p>${esc(p.summary)}</p>
+      <div class="reel-copy"><div class="clip-tag">${originalSeal()}<span>${kind} · 全${p.episodes}集</span>${publicationTime(p)}</div><h1>${name}</h1><p>${esc(p.summary)}</p>
         ${link('download',ui('Smartphone')+'打开 App 看全集'+ui('ChevronRight'),'reel-cta',pickDownloadParams())}
       </div>
     </div>
